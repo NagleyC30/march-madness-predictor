@@ -75,20 +75,20 @@ class _Store:
             p.start()
         ct._engine = ct._engine_url = None
         if self.db:
-            os.environ["SUPABASE_DB_URL"] = self.db
+            os.environ["DATABASE_URL"] = self.db
             import sqlalchemy as sa
             eng = sa.create_engine(self.db.replace("postgresql://", "postgresql+psycopg2://"))
             with eng.begin() as c:
                 c.execute(sa.text("DROP TABLE IF EXISTS contest_picks"))
                 c.execute(sa.text("DROP TABLE IF EXISTS slate_drafts"))
         else:
-            os.environ.pop("SUPABASE_DB_URL", None)
+            os.environ.pop("DATABASE_URL", None)
         return self
 
     def __exit__(self, *exc):
         for p in self.patches:
             p.stop()
-        os.environ.pop("SUPABASE_DB_URL", None)
+        os.environ.pop("DATABASE_URL", None)
         ct._engine = ct._engine_url = None
 
 

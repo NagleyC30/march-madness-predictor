@@ -1,5 +1,5 @@
 # Exercises contest.py's storage layer. CSV mode always; Postgres mode when
-# SUPABASE_DB_URL is set (point it at a scratch database — the table is wiped).
+# DATABASE_URL is set (point it at a scratch database — the table is wiped).
 import os, tempfile
 import sqlalchemy as sa
 import contest as ct
@@ -22,11 +22,11 @@ def lifecycle():
     assert len(ct.load_picks()) == 2
     return pid
 
-os.environ.pop("SUPABASE_DB_URL", None) if not os.environ.get("TEST_DB") else None
+os.environ.pop("DATABASE_URL", None) if not os.environ.get("TEST_DB") else None
 url = os.environ.get("TEST_DB")
 
 # ---- CSV mode
-os.environ.pop("SUPABASE_DB_URL", None)
+os.environ.pop("DATABASE_URL", None)
 with tempfile.TemporaryDirectory() as d:
     ct.DATA_DIR, ct.PICKS_FILE = d, os.path.join(d, "p.csv")
     assert ct.storage_backend() == "csv"
@@ -34,10 +34,10 @@ with tempfile.TemporaryDirectory() as d:
 
 # ---- Postgres mode
 if url:
-    os.environ["SUPABASE_DB_URL"] = url
+    os.environ["DATABASE_URL"] = url
     eng = sa.create_engine(url.replace("postgresql://", "postgresql+psycopg2://"))
     with eng.begin() as c: c.execute(sa.text("DROP TABLE IF EXISTS contest_picks"))
-    assert ct.storage_backend() == "supabase"
+    assert ct.storage_backend() == "postgres"
     pid = lifecycle()
     # integrity: settled rows are final, locked fields immutable, no re-settle
     assert not ct.settle_pick(pid, "Duke"), "re-settle must be refused"

@@ -2,7 +2,7 @@
 #
 # The slate itself (the model's 5 frozen picks) is a CSV in data/slates/, written
 # by weekly_slate.py and committed to the repo. YOUR picks for slate games are
-# ordinary Me-vs-Machine contest rows (contest.py → Supabase), tagged with the
+# ordinary Me-vs-Machine contest rows (contest.py → Postgres), tagged with the
 # slate's game id, so they get the same guarantees as manual picks: the
 # database stamps the lock time, the picks can never be edited, a game can be
 # settled once, and the unique index allows exactly one pick per slate game.
@@ -93,7 +93,7 @@ def current_slate_id(slates, today=None):
 
 
 # ──────────────────────────────────────────────────────────────
-# PICKS  (stored through contest.py: Supabase, or the CSV in local dev)
+# PICKS  (stored through contest.py: Postgres, or the CSV in local dev)
 # ──────────────────────────────────────────────────────────────
 
 def slate_picks():

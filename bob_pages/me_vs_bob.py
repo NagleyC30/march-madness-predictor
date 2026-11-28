@@ -5,7 +5,7 @@
 # revealed only after you lock (or the game tips). Results are filled in
 # automatically from the next morning's CBBD finals, so there's nothing to
 # enter by hand. Logic lives in slate_contest.py; picks are stored by
-# contest.py (Supabase in the cloud, a CSV locally).
+# contest.py (Postgres in the cloud, a CSV locally).
 
 from datetime import date
 

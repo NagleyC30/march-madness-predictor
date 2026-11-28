@@ -20,8 +20,10 @@
 # apples-to-apples wager when the human gives a pick but not a probability.
 #
 # Storage (one row per game), chosen at runtime:
-#   * Supabase/Postgres when a connection URL is configured (env var
-#     SUPABASE_DB_URL, or Streamlit secret [supabase] db_url) — durable, and the
+#   * Postgres when a connection URL is configured (env var DATABASE_URL, or
+#     Streamlit secret [database] db_url; the older SUPABASE_DB_URL /
+#     [supabase] db_url names still work). Any Postgres host works (Neon,
+#     Supabase, ...); see README "Durable pick storage". Durable, and the
 #     lock/settle timestamps are set by the database, not the app. A trigger makes
 #     locked fields immutable and settled rows read-only.
 #   * data/contest_picks.csv otherwise (local dev / tests). On an ephemeral cloud
@@ -58,12 +60,14 @@ _engine_url = None
 
 
 def _db_url():
-    """The Postgres URL if one is configured, else None (-> CSV mode)."""
-    url = os.environ.get("SUPABASE_DB_URL")
+    """The Postgres URL if one is configured, else None (-> CSV mode).
+    New names first, then the original Supabase-era names."""
+    url = os.environ.get("DATABASE_URL") or os.environ.get("SUPABASE_DB_URL")
     if not url:
         try:
             import streamlit as st
-            url = st.secrets.get("supabase", {}).get("db_url")
+            url = (st.secrets.get("database", {}).get("db_url")
+                   or st.secrets.get("supabase", {}).get("db_url"))
         except Exception:        # no secrets file / not running under Streamlit
             url = None
     if url:                      # pin the psycopg2 driver we ship in requirements
@@ -75,8 +79,8 @@ def _db_url():
 
 
 def storage_backend():
-    """'supabase' or 'csv' — shown in the UI so you can see where picks live."""
-    return "supabase" if (_db_url() and sa is not None) else "csv"
+    """'postgres' or 'csv' — where picks live."""
+    return "postgres" if (_db_url() and sa is not None) else "csv"
 
 
 _SCHEMA = [
@@ -150,7 +154,7 @@ _SCHEMA = [
 
 
 class StorageUnavailable(RuntimeError):
-    """The Supabase database is configured but can't be reached. ``hint`` is a
+    """The database is configured but can't be reached. ``hint`` is a
     plain-English next step that never contains the password or the URL."""
 
     def __init__(self, hint, detail=""):
@@ -159,7 +163,7 @@ class StorageUnavailable(RuntimeError):
         self.detail = detail
 
 
-# Known psycopg2 / Supabase connection failures → what to do about them.
+# Known psycopg2 connection failures (several are Supabase-specific) → what to do about them.
 _HINTS = [
     (("could not translate host name",),
      "The database host name can't be found. If it starts with `db.` you're using "
@@ -179,15 +183,16 @@ _HINTS = [
      "then update the `db_url` secret."),
     (("timeout", "timed out", "connection refused", "server closed the connection",
       "could not receive data"),
-     "The database isn't answering. Supabase **pauses free projects after a week "
-     "without use**: open your project at supabase.com and click **Restore project**, "
-     "wait a minute or two, then reload this page."),
+     "The database isn't answering. Reload the page in a few seconds (a Neon "
+     "database wakes up on the first connection). On Supabase, free projects "
+     "**pause after a week without use**: open the project at supabase.com and "
+     "click **Restore project**, wait a minute or two, then reload."),
     (("invalid dsn", "invalid integer value", "invalid port"),
-     "The `db_url` secret isn't a valid connection string. Copy it again from Supabase "
-     "(Session pooler) and URL-encode any special characters in the password."),
+     "The `db_url` secret isn't a valid connection string. Copy it again from your "
+     "database provider and URL-encode any special characters in the password."),
 ]
-_GENERIC_HINT = ("Couldn't connect to the Supabase database. Check the `[supabase] db_url` "
-                 "secret and that the Supabase project is running (not paused).")
+_GENERIC_HINT = ("Couldn't connect to the picks database. Check the `[database] db_url` "
+                 "secret and that the database is running.")
 
 
 def _diagnose(err):
@@ -218,7 +223,7 @@ def _get_engine():
         except (sa.exc.OperationalError, sa.exc.ArgumentError,
                 sa.exc.InterfaceError, ValueError) as e:
             detail = str(getattr(e, "orig", e)).strip().splitlines()
-            print(f"[contest] Supabase connection failed: "
+            print(f"[contest] database connection failed: "
                   f"{type(e).__name__}: {detail[0] if detail else ''}", flush=True)
             raise StorageUnavailable(_diagnose(e), detail[0] if detail else "") from e
         _engine, _engine_url = eng, url
@@ -239,7 +244,7 @@ def check_storage():
 
 
 def _use_db():
-    return storage_backend() == "supabase"
+    return storage_backend() == "postgres"
 
 
 def _normalize(df):
