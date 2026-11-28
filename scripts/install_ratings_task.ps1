@@ -20,10 +20,15 @@ $script = Join-Path $PSScriptRoot "refresh_ratings.ps1"
 $action = New-ScheduledTaskAction -Execute "powershell.exe" `
     -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$script`""
 $trigger = New-ScheduledTaskTrigger -Daily -At $At
+# Laptop-friendly: Windows' defaults skip the task on battery (it sits "Queued")
+# and kill it if the charger is unplugged mid-run.
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable `
+    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
     -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
 Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger `
     -Settings $settings -Force `
     -Description "Pulls this morning's Barttorvik ratings for B.O.B. and pushes them to GitHub." | Out-Null
 $next = (Get-ScheduledTask -TaskName $name | Get-ScheduledTaskInfo).NextRunTime
 Write-Output "Installed '$name'. Next run: $next"
+Write-Output "Runs:     $script"
+Write-Output "Log:      $(Join-Path (Split-Path -Parent $PSScriptRoot) 'logs\ratings_refresh.log')"
