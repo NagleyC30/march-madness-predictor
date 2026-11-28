@@ -48,11 +48,14 @@ try {
 
     git add data/ratings.csv data/ratings_as_of.json | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "git add failed" }
-    git diff --cached --quiet
+    # Pathspecs on diff/commit: only these two files, even if other changes are
+    # already staged in this clone (they stay staged, uncommitted).
+    git diff --cached --quiet -- data/ratings.csv data/ratings_as_of.json
     if ($LASTEXITCODE -eq 0) {
         Write-Output "Ratings unchanged; nothing to push."
     } else {
-        git commit -m "Ratings refresh (PC): $(Get-Date -Format yyyy-MM-dd)" | Out-Host
+        git commit -m "Ratings refresh (PC): $(Get-Date -Format yyyy-MM-dd)" -- data/ratings.csv data/ratings_as_of.json | Out-Host
+        if ($LASTEXITCODE -ne 0) { throw "git commit failed" }
         git push | Out-Host
         if ($LASTEXITCODE -ne 0) {
             # The daily Action may have pushed in between: rebase onto it once.
