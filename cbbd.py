@@ -28,6 +28,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 from datetime import date, datetime, time as dtime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -42,7 +43,7 @@ ET = ZoneInfo("America/New_York")
 USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 # One representative line per game, in this order of preference.
-PROVIDER_PREF = ["consensus", "DraftKings", "ESPN Bet", "Bovada",
+PROVIDER_PREF = ["consensus", "Draft Kings", "DraftKings", "ESPN Bet", "Bovada",
                  "William Hill (US)", "Caesars"]
 
 GAME_COLUMNS = ["game_id", "season", "season_type", "date", "tip_et", "start_utc",
@@ -297,6 +298,7 @@ ALIASES = {
     "Southern California": "USC", "Louisiana State": "LSU",
     "Southern Methodist": "SMU", "Texas Christian": "TCU",
     "Nevada-Las Vegas": "UNLV", "UNC Asheville": "UNC Asheville",
+    "South Carolina Upstate": "USC Upstate",
 }
 ALIAS_FILE = os.path.join("data", "team_aliases.csv")
 
@@ -305,7 +307,8 @@ def _key(name):
     """Spelling-insensitive key: lowercase, '&'->'and', 'State'->'st', drop
     punctuation and spaces. 'Kansas State' and 'Kansas St.' collide (good);
     'Saint' is left alone because Barttorvik uses both 'Saint' and 'St.'."""
-    s = str(name).lower().replace("&", " and ")
+    s = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode()
+    s = s.lower().replace("&", " and ")
     s = re.sub(r"\bstate\b", "st", s)
     s = re.sub(r"\buniversity\b|\buniv\b", "", s)
     return re.sub(r"[^a-z0-9]", "", s)
@@ -377,4 +380,4 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--probe":
         _probe(sys.argv[2:])
     else:
-        print(__doc__ or "Usage: python cbbd.py --probe [YYYY-MM-DD]")
+        print("Usage: python cbbd.py --probe [YYYY-MM-DD]")

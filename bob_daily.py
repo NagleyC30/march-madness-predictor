@@ -441,7 +441,7 @@ def run(today=None, slate=None, dry_run=False):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description="BOB daily: settle, freeze, weekly slate")
     ap.add_argument("--date", type=date.fromisoformat, help="run as if today were this date")
     ap.add_argument("--slate", action="store_true", help="also build next week's slate")
     ap.add_argument("--no-slate", action="store_true", help="skip the slate even on Sunday")

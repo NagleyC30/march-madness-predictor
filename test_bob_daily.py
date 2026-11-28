@@ -188,3 +188,16 @@ def test_run_end_to_end_sunday(tmp_path, monkeypatch):
     # a second run the same day changes nothing and keeps the slate frozen
     again = bd.run(today=date(2026, 12, 6))
     assert len(again) == 1
+
+
+def test_matcher_live_name_quirks():
+    """Spellings seen in the live CBBD feed (2026-11-28)."""
+    assert MATCHER.match("San José State") == "San Jose St."
+    assert MATCHER.match("South Carolina Upstate") == "USC Upstate"
+    assert MATCHER.match("TBD") is None
+
+
+def test_lines_live_provider_spelling():
+    raw = [{"gameId": 5, "lines": [{"provider": "Bovada", "spread": -7.5},
+                                   {"provider": "Draft Kings", "spread": -6.5}]}]
+    assert cbbd.normalize_lines(raw).iloc[0]["provider"] == "Draft Kings"
