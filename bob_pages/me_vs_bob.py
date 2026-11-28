@@ -1,16 +1,17 @@
-# slate_page.py — The "This Week's Slate" page (Streamlit). Called from app.py.
+# bob_pages/me_vs_bob.py — Me vs BOB: the weekly 10-game blind contest.
 #
-# Shows the week's 5 model-chosen toss-ups, lets you lock a pick for each game
-# before tip-off, reveals the model's pick only after you've locked (or the game
-# has), lets you record the winner once it's played, and keeps the season
-# scoreboard. Each card also shows the two teams' stats as frozen with the slate
-# (the same numbers the model used), and you can save a draft pick without
-# locking it. Logic lives in slate_contest.py; picks are stored by contest.py.
+# Every Sunday the daily job (bob_daily.py) picks next week's 10 games and
+# freezes BOB's picks. Here you lock yours before each tip-off; BOB's pick is
+# revealed only after you lock (or the game tips). Results are filled in
+# automatically from the next morning's CBBD finals, so there's nothing to
+# enter by hand. Logic lives in slate_contest.py; picks are stored by
+# contest.py (Supabase in the cloud, a CSV locally).
 
 from datetime import date
 
 import streamlit as st
 
+import bob_daily as bd
 import contest as ct
 import slate_contest as sc
 
@@ -19,6 +20,7 @@ STATE_BADGE = {
     "picked": "🔒 Locked in",
     "missed": "⏭️ Missed — dropped",
     "final": "🏁 Final",
+    "void": "🚫 Postponed — dropped",
 }
 
 
@@ -86,8 +88,7 @@ def _game_card(g, stats):
         top, badge = st.columns([4, 2])
         lock_note = ("picks close at tip-off" if g.tip_et
                      else "picks close at 12:00 a.m. ET that day")
-        top.markdown(f"{_matchup(g)}  \n<small>{_when(g)} · {lock_note} · "
-                     f"model uncertainty {g.entropy_bits:.3f} bits</small>",
+        top.markdown(f"{_matchup(g)}  \n<small>{_when(g)} · {lock_note}</small>",
                      unsafe_allow_html=True)
         badge.markdown(f"**{STATE_BADGE[g.state]}**")
         _stats_block(g, stats)
@@ -116,10 +117,10 @@ def _game_card(g, stats):
             if draft:
                 st.caption(f"💾 Draft saved: **{draft}**. It's not locked and won't count "
                            "unless you lock it before tip-off.")
-            st.caption("🤖 The model's pick stays hidden until you lock yours.")
+            st.caption("🏀 BOB's pick stays hidden until you lock yours.")
             return
 
-        model_line = f"🤖 Model: **{g.model_pick}** ({g.model_prob_pick:.1%})"
+        model_line = f"🏀 BOB: **{g.model_pick}** ({g.model_prob_pick:.1%})"
         if g.state in ("picked", "final"):
             you = f"🧑 You: **{g.user_pick}**"
             if g.state == "final":
@@ -133,14 +134,7 @@ def _game_card(g, stats):
                            "so this game doesn't count.")
 
         if g.state == "picked" and g.locked:
-            c1, c2 = st.columns([3, 1])
-            winner = c1.selectbox("Who won?", [g.away, g.home], index=None,
-                                  key=f"win_{g.game_id}", placeholder="Who won?",
-                                  label_visibility="collapsed")
-            if c2.button("Record result", key=f"settle_{g.game_id}",
-                         disabled=winner is None):
-                sc.record_winner(g.pick_id, winner)
-                st.rerun()
+            st.caption("⏳ Scored automatically the morning after the game.")
         elif g.state == "final":
             st.caption(f"Winner: {g.winner}")
 
@@ -149,32 +143,33 @@ def _scoreboard(board):
     sb = sc.scoreboard(board)
     st.subheader("🏆 Slate scoreboard")
     if sb["n"] == 0:
-        st.info("No results yet. Lock your picks, then record each winner on its "
-                "card after the game.")
+        st.info("No results yet. Lock your picks; each game is scored "
+                "automatically the morning after it's played.")
         return
     c1, c2, c3 = st.columns(3)
     c1.metric("🧑 You", f"{sb['user_w']}–{sb['n'] - sb['user_w']}",
               f"{sb['user_w'] / sb['n']:.0%} correct")
-    c2.metric("🤖 Model", f"{sb['model_w']}–{sb['n'] - sb['model_w']}",
+    c2.metric("🏀 BOB", f"{sb['model_w']}–{sb['n'] - sb['model_w']}",
               f"{sb['model_w'] / sb['n']:.0%} correct")
     lead = sb["user_w"] - sb["model_w"]
     c3.metric("Lead", "Even" if lead == 0 else (f"You +{lead}" if lead > 0
-                                                 else f"Model +{-lead}"))
+                                                 else f"BOB +{-lead}"))
     if sb["disagree"]:
         st.markdown(f"**When you disagreed** ({sb['disagree']} games): you were right "
-                    f"**{sb['dis_user']}**, the model **{sb['dis_model']}**. "
+                    f"**{sb['dis_user']}**, BOB **{sb['dis_model']}**. "
                     f"You agreed on {sb['agree']}.")
-    st.caption(f"Missed picks ({sb['missed']}) don't count for either side. "
-               "Slate games also appear in the Me vs Machine page's overall record.")
+    st.caption(f"Missed picks ({sb['missed']}) and postponed games "
+               f"({sb.get('void', 0)}) don't count for either side.")
 
 
 def render():
-    st.title("🗓️ This Week's Slate")
+    st.title("🧑 Me vs 🏀 BOB")
     st.markdown(
-        "Every week the model picks the **5 games it's least sure about** "
-        "(highest entropy, both teams in the national top 75) and freezes its "
-        "picks. You pick the same games blind. Each game locks at **tip-off**; a "
-        "game you don't pick is dropped from both records.")
+        "Every Sunday BOB picks **10 games for the coming week**: a mix of "
+        "coin flips and quality matchups (both teams good, no team twice) and "
+        "freezes its picks. You pick the same games blind. Each game locks at "
+        "**tip-off**; a game you don't pick is dropped from both records. Results "
+        "are scored automatically.")
 
     ok, hint = ct.check_storage()
     if not ok:
@@ -183,19 +178,31 @@ def render():
 
     slates = sc.load_slates()
     if slates.empty:
-        st.info("No slate yet. Run `python weekly_slate.py` on your PC, then "
-                "commit and push `data/slates/` (see the setup guide).")
+        st.info("No slate yet. The daily job builds one every Sunday (or run "
+                "`python bob_daily.py --slate`).")
         return
 
-    board = sc.game_board(slates, sc.slate_picks(), drafts_df=sc.drafts())
+    results = sc.results_from_predictions(
+        bd.load_predictions(int(slates["season"].max())))
+    board = sc.game_board(slates, sc.slate_picks(), drafts_df=sc.drafts(),
+                          results=results)
+    try:
+        if sc.sync_results(board):          # keep the picks store in step
+            board = sc.game_board(slates, sc.slate_picks(), drafts_df=sc.drafts(),
+                                  results=results)
+    except Exception:  # noqa: BLE001 — the board is right either way
+        pass
     weeks = (board.drop_duplicates("slate_id")[["slate_id", "week_start"]]
              .sort_values("week_start", ascending=False))
     current = sc.current_slate_id(slates)
+    today = date.today().isoformat()
+    this_week = set(slates[(slates.week_start <= today)
+                           & (slates.week_end >= today)].slate_id)
     ids = weeks.slate_id.tolist()
     starts = weeks.set_index("slate_id").week_start
     sel = st.selectbox("Week", ids, index=ids.index(current) if current in ids else 0,
                        format_func=lambda s: _week_label(starts[s])
-                       + ("  (this week)" if s == current else ""))
+                       + ("  (this week)" if s in this_week else ""))
 
     week = board[board.slate_id == sel].sort_values(["lock_at", "game_id"])
     snap = sc.load_stats(sel)
@@ -213,12 +220,12 @@ def render():
                     st.error(e)
                 if n and not errors:
                     st.rerun()
-            st.caption("Locks each open game exactly as drafted. The model's picks for "
+            st.caption("Locks each open game exactly as drafted. BOB's picks for "
                        "those games are revealed right after.")
     if not snap.empty:
         as_of = date.fromisoformat(str(snap["as_of"].iloc[0]))
         st.caption(f"Team stats are frozen as of {as_of:%a %b} {as_of.day}, the numbers "
-                   "the model used for its picks. Anything newer (injuries, last night's "
+                   "BOB used for its picks. Anything newer (injuries, last night's "
                    "game) is yours to bring.")
     for g in week.itertuples(index=False):
         _game_card(g, stats)
@@ -226,7 +233,7 @@ def render():
     st.divider()
     _scoreboard(board)
 
-    past = board[board.state.isin(["final", "missed"])]
+    past = board[board.state.isin(["final", "missed", "void"])]
     if not past.empty:
         with st.expander(f"All past slate games ({len(past)})"):
             t = past.assign(
@@ -235,5 +242,5 @@ def render():
                 Result=past.winner.fillna("—"),
                 Status=past.state.map(STATE_BADGE),
             )[["date", "Game", "You", "model_pick", "Result", "Status"]].rename(
-                columns={"date": "Date", "model_pick": "Model"})
+                columns={"date": "Date", "model_pick": "BOB"})
             st.dataframe(t[::-1], hide_index=True, width="stretch")

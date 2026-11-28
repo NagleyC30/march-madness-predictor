@@ -1,5 +1,5 @@
-# Checks for slate.py: gate, constraints, blind-entry safety, parsing, and that
-# the Me vs Machine page renders and the suggest button works end to end.
+# Checks for slate.py: gate, constraints, blind-entry safety and parsing.
+# (The weekly slate's page is covered by test_slate_contest.py.)
 import pandas as pd
 import game_model as gm
 import slate as sl
@@ -41,14 +41,4 @@ assert sl.build_slate(sc, floor=2.0).empty            # shrinks, never pads
 pv = sl.public_view(sl_)
 assert not {"p_a", "p_max", "competitiveness"} & set(pv.columns)
 
-# UI end-to-end
-from streamlit.testing.v1 import AppTest
-at = AppTest.from_file("app.py", default_timeout=180).run()
-at.sidebar.radio[0].set_value("Me vs Machine").run()
-assert not at.exception, at.exception
-at.text_area(key="mvm_candidates").set_value(
-    f"{top[0]} vs {top[1]}\n{top[2]} vs {top[3]}\n{top[4]} at {top[5]}\nbogus line").run()
-at.button(key="mvm_suggest").click().run()
-assert not at.exception, at.exception
-assert len(at.dataframe) >= 1, "suggestion table not shown"
 print("slate tests OK")
