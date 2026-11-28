@@ -7,6 +7,7 @@
 from datetime import date, datetime, timezone
 
 import pandas as pd
+import pytest
 
 import bob_daily as bd
 import cbbd
@@ -147,47 +148,123 @@ def test_implied_prob_vig_free():
     assert abs(p - 0.5) < 1e-9
 
 
-def test_run_end_to_end_sunday(tmp_path, monkeypatch):
-    """bob_daily.run() with the network mocked: freezes today, writes the
-    predictions/unmatched files, refreshes ratings.csv, builds Monday's slate."""
-    import os
-    import shutil
-    import weekly_slate as ws
+TOP = RATINGS.sort_values("barthag", ascending=False).TEAM.tolist()
+TODAY_GAMES = [raw_game(1, "2026-12-06T23:00:00Z", TOP[0], TOP[1]),
+               raw_game(2, "2026-12-06T23:30:00Z", "Michigan State", "Hartford")]
+WEEK = [raw_game(200 + i, f"2026-12-{7 + i % 7:02d}T23:00:00Z",
+                 TOP[2 + 2 * i], TOP[3 + 2 * i]) for i in range(16)]
 
-    top = RATINGS.sort_values("barthag", ascending=False).TEAM.tolist()
-    today_games = [raw_game(1, "2026-12-06T23:00:00Z", top[0], top[1]),
-                   raw_game(2, "2026-12-06T23:30:00Z", "Michigan State", "Hartford")]
-    week = [raw_game(200 + i, f"2026-12-{7 + i % 7:02d}T23:00:00Z",
-                     top[2 + 2 * i], top[3 + 2 * i]) for i in range(16)]
+
+@pytest.fixture
+def offline(tmp_path, monkeypatch):
+    """Point bob_daily at temp files and a fake CBBD. Barttorvik is live by
+    default; call offline.block_barttorvik() to force the cached path."""
+    import shutil
+    import update_current_season as ucs
+    import weekly_slate as ws
 
     def fake_api(path, params, key, retries=3):
         if path != "/games":
             return []
         # the slate asks for a window reaching into next week; the daily run doesn't
-        return week if params["endDateRange"][:10] > "2026-12-08" else today_games
+        return WEEK if params["endDateRange"][:10] > "2026-12-08" else TODAY_GAMES
+
+    def blocked(season):
+        raise OSError("HTTP Error 403: Forbidden")
 
     ratings_csv = tmp_path / "ratings.csv"
     shutil.copy(gm.RATINGS_FILE, ratings_csv)
+    unmatched = str(tmp_path / "season" / "unmatched.csv")
     monkeypatch.setenv("CBBD_API_KEY", "test")
     monkeypatch.setattr(cbbd, "api_get", fake_api)
     monkeypatch.setattr(ws, "team_tables", lambda season: (RATINGS.copy(), RATINGS.copy()))
     monkeypatch.setattr(gm, "RATINGS_FILE", str(ratings_csv))
+    monkeypatch.setattr(ucs, "STAMP_FILE", str(tmp_path / "ratings_as_of.json"))
     monkeypatch.setattr(bd, "SEASON_DIR", str(tmp_path / "season"))
     monkeypatch.setattr(bd, "SLATE_DIR", str(tmp_path / "slates"))
-    monkeypatch.setattr(bd, "UNMATCHED_FILE", str(tmp_path / "season" / "unmatched.csv"))
-    monkeypatch.setattr(bd.write_unmatched, "__defaults__",
-                        (str(tmp_path / "season" / "unmatched.csv"),))
+    monkeypatch.setattr(bd, "UNMATCHED_FILE", unmatched)
+    monkeypatch.setattr(bd.write_unmatched, "__defaults__", (unmatched,))
 
-    store = bd.run(today=date(2026, 12, 6))            # a Sunday
-    assert list(store.game_id) == ["cbbd:1"]
-    assert os.path.exists(tmp_path / "season" / "predictions_2027.csv")
-    assert "Hartford" in open(tmp_path / "season" / "unmatched.csv").read()
-    slate = pd.read_csv(tmp_path / "slates" / "2027_2026-12-07.csv")
+    class Env:
+        path = tmp_path
+        stamp = ucs
+        def block_barttorvik(self):
+            monkeypatch.setattr(ws, "team_tables", blocked)
+    return Env()
+
+
+def test_run_end_to_end_sunday(offline):
+    """bob_daily.run() with the network mocked: freezes today, writes the
+    predictions/unmatched files, refreshes ratings.csv + its stamp, builds
+    Monday's slate."""
+    import os
+    tmp = offline.path
+    store, ok = bd.run(today=date(2026, 12, 6))        # a Sunday
+    assert ok and list(store.game_id) == ["cbbd:1"]
+    assert os.path.exists(tmp / "season" / "predictions_2027.csv")
+    assert "Hartford" in open(tmp / "season" / "unmatched.csv").read()
+    assert offline.stamp.read_stamp()["season"] == 2027      # live pull stamped it
+    slate = pd.read_csv(tmp / "slates" / "2027_2026-12-07.csv")
     assert 0 < len(slate) <= 10 and slate.game_id.str.startswith("cbbd:").all()
-    assert os.path.exists(tmp_path / "slates" / "stats" / "2027_2026-12-07.csv")
+    assert os.path.exists(tmp / "slates" / "stats" / "2027_2026-12-07.csv")
     # a second run the same day changes nothing and keeps the slate frozen
-    again = bd.run(today=date(2026, 12, 6))
-    assert len(again) == 1
+    again, ok = bd.run(today=date(2026, 12, 6))
+    assert ok and len(again) == 1
+
+
+def test_guard_fresh_cached_ratings_freeze(offline):
+    """Barttorvik blocked, but the PC refreshed ratings yesterday: fine."""
+    offline.block_barttorvik()
+    offline.stamp.write_stamp(2027, as_of=date(2026, 12, 5))
+    store, ok = bd.run(today=date(2026, 12, 6), slate=False)
+    assert ok and list(store.game_id) == ["cbbd:1"]
+    assert store.iloc[0]["ratings_as_of"] == "2026-12-05"
+
+
+def test_guard_stale_ratings_freeze_nothing(offline, capsys):
+    offline.block_barttorvik()
+    offline.stamp.write_stamp(2027, as_of=date(2026, 11, 1))
+    store, ok = bd.run(today=date(2026, 12, 6))        # Sunday: slate skipped too
+    assert not ok and store.empty
+    assert not (offline.path / "slates").exists()
+    assert "35 days old" in capsys.readouterr().out
+    # settling still happens: the (empty) predictions file was written
+    assert (offline.path / "season" / "predictions_2027.csv").exists()
+
+
+def test_guard_settles_even_when_stale(offline):
+    """A pending game from yesterday still gets its final on a stale day."""
+    offline.stamp.write_stamp(2027, as_of=date(2026, 12, 5))
+    store, ok = bd.run(today=date(2026, 12, 6), slate=False)
+    assert ok
+    import weekly_slate as ws
+    offline.block_barttorvik()
+    offline.stamp.write_stamp(2027, as_of=date(2026, 11, 1))
+    TODAY_GAMES[0].update(status="final", homePoints=80, awayPoints=70)
+    try:
+        s, ok = bd.run(today=date(2026, 12, 7), slate=False)
+    finally:
+        TODAY_GAMES[0].update(status="scheduled", homePoints=None, awayPoints=None)
+    assert not ok and s.set_index("game_id").at["cbbd:1", "status"] == "final"
+
+
+def test_guard_undated_ratings_are_stale(offline):
+    offline.block_barttorvik()                         # and no stamp file at all
+    _, ok = bd.run(today=date(2026, 12, 6), slate=False)
+    assert not ok
+
+
+def test_guard_allow_stale_overrides(offline):
+    offline.block_barttorvik()
+    store, ok = bd.run(today=date(2026, 12, 6), slate=False, allow_stale=True)
+    assert ok and len(store) == 1 and store.iloc[0]["ratings_as_of"] == "unknown"
+
+
+def test_cli_exit_code_on_stale(offline):
+    offline.block_barttorvik()
+    with pytest.raises(SystemExit) as e:
+        bd.main(["--date", "2026-12-06", "--no-slate"])
+    assert e.value.code == 2
 
 
 def test_matcher_live_name_quirks():

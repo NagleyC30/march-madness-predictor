@@ -31,9 +31,14 @@ the setup checklist.
 ## ⚙️ How the live data flows
 
 ```
+Your PC (scheduled task, 7 a.m.)
+  └─ scripts/refresh_ratings.ps1 → update_current_season.py
+       └─ pushes data/ratings.csv + data/ratings_as_of.json
+          (Barttorvik blocks GitHub's servers, so the ratings come from here)
+
 GitHub Action (bob-daily.yml, ~8 a.m. ET, Nov–Apr)
   └─ bob_daily.py
-       ├─ Barttorvik team_results.csv  → this morning's ratings
+       ├─ ratings from data/ratings.csv → refuses to freeze if > 3 days old
        ├─ CBBD API /games, /lines      → schedule, finals, betting lines
        ├─ settle yesterday, freeze today  → data/season/predictions_2027.csv
        └─ Sundays: pick next week's 10 games → data/slates/
@@ -56,6 +61,8 @@ are the only thing written at runtime (Supabase, below).
 | `slate.py` / `slate_contest.py` / `contest.py` | Slate selection, contest rules, pick storage. |
 | `fetch_data.py`, `backtest_pit.py` | Historical games + the point-in-time backtest. |
 | `mm_model.py`, `model_bakeoff.py`, `backtest_odds.py`, `betting_strategies.py`, … | The finished tournament/betting studies behind the Track Record and Betting Lab pages. |
+| `update_current_season.py` | Pulls this season's Barttorvik ratings into `data/ratings.csv` and date-stamps them. |
+| `scripts/refresh_ratings.ps1`, `scripts/install_ratings_task.ps1` | The PC side: daily ratings refresh as a Windows scheduled task. |
 | `weekly_slate.py` | Old Barttorvik-scraping slate builder; only its ratings/stat helpers are still used. |
 
 ## 🚀 Run locally

@@ -5,9 +5,12 @@
 #
 #   1. RATINGS  Pull Barttorvik's current team_results.csv: the ratings as they
 #               stand this morning (point-in-time, exactly what the model was
-#               trained on). Also refresh this season's rows in data/ratings.csv
-#               so the Predict page uses them. If the download fails, fall back
-#               to the cached rows and say so (ratings_as_of records which).
+#               trained on). Barttorvik blocks GitHub's runners, so in practice
+#               the job uses data/ratings.csv, which your PC refreshes each
+#               morning (scripts/refresh_ratings.ps1), dated by
+#               data/ratings_as_of.json. GUARD: if the ratings are more than
+#               MAX_RATINGS_AGE_DAYS old (or undated), nothing is frozen and the
+#               run exits non-zero; finished games are still settled.
 #   2. SETTLE   Ask CBBD for recent games. Every pending prediction whose game
 #               is final gets its score and winner. Postponed/cancelled games
 #               are voided.
@@ -48,12 +51,17 @@ import pandas as pd
 import cbbd
 import game_model as gm
 import slate as sl
+import update_current_season as ucs
 
 SEASON_DIR = os.path.join(gm.DATA_DIR, "season")
 SLATE_DIR = os.path.join(gm.DATA_DIR, "slates")
 UNMATCHED_FILE = os.path.join(SEASON_DIR, "unmatched_teams.csv")
 SETTLE_LOOKBACK_DAYS = 10        # how far back to look for late finals
 VOID_AFTER_DAYS = 3              # a game still unplayed this long after its date is void
+# Ratings older than this are too stale to predict from: the job still settles
+# finished games but freezes nothing (and the run fails, so it's noticed). A
+# frozen prediction is permanent, so a bad freeze can't be fixed later.
+MAX_RATINGS_AGE_DAYS = 3
 
 PRED_COLUMNS = [
     "game_id", "season", "date", "tip_et", "start_utc", "home", "away", "neutral",
@@ -63,6 +71,11 @@ PRED_COLUMNS = [
     "frozen_utc", "ratings_as_of",
     "status", "home_points", "away_points", "winner", "settled_utc",
 ]
+
+
+TEXT_COLUMNS = ["game_id", "date", "tip_et", "start_utc", "home", "away", "game_type",
+                "tournament", "bob_pick", "rated_pick", "market_pick", "frozen_utc",
+                "ratings_as_of", "status", "winner", "settled_utc"]
 
 
 def season_for(d):
@@ -83,6 +96,10 @@ def load_predictions(season, path=None):
         if c not in df.columns:
             df[c] = None
     df["neutral"] = df["neutral"].astype(str).str.lower().isin(["true", "1"])
+    # An all-empty text column (e.g. `winner` before anything settles) reads as
+    # float64, and pandas then refuses to store a team name in it. Pin them.
+    for c in TEXT_COLUMNS:
+        df[c] = df[c].astype(object).where(df[c].notna(), None)
     return df[PRED_COLUMNS]
 
 
@@ -97,11 +114,14 @@ def save_predictions(df, season, path=None):
 # ──────────────────────────────────────────────────────────────
 
 def live_ratings(season, today):
-    """(ratings, raw, ratings_as_of). Live Barttorvik first, cached fallback."""
+    """(ratings, raw, ratings_as_of, live). Live Barttorvik first; else the
+    rows in data/ratings.csv, dated by data/ratings_as_of.json (refreshed by
+    update_current_season.py, e.g. from your PC). ratings_as_of is an ISO date,
+    or "unknown" if the cached rows carry no stamp for this season."""
     import weekly_slate as ws        # team_tables: the team_results.csv parser
     try:
         ratings, raw = ws.team_tables(season)
-        return ratings, raw, today.isoformat()
+        return ratings, raw, today.isoformat(), True
     except Exception as e:  # noqa: BLE001 — fall back, but loudly
         print(f"  [warning] live Barttorvik ratings failed ({e}); using cached "
               "data/ratings.csv rows", flush=True)
@@ -109,7 +129,17 @@ def live_ratings(season, today):
     cached = cached[cached["YEAR"] == season]
     if cached.empty:
         raise SystemExit(f"No ratings for {season}, live or cached.")
-    return cached, cached.copy(), "cached"
+    stamp = ucs.read_stamp()
+    as_of = stamp["as_of"] if stamp and int(stamp.get("season", 0)) == season else "unknown"
+    return cached, cached.copy(), as_of, False
+
+
+def ratings_age_days(as_of, today):
+    """Days between the ratings date and today; None if the date is unknown."""
+    try:
+        return (today - date.fromisoformat(str(as_of))).days
+    except ValueError:
+        return None
 
 
 def refresh_ratings_file(ratings, season, features):
@@ -123,6 +153,7 @@ def refresh_ratings_file(ratings, season, features):
     new = ratings.assign(YEAR=season)[cols]
     out = pd.concat([cur[cur["YEAR"] != season], new], ignore_index=True)
     out.sort_values(["YEAR", "TEAM"]).to_csv(gm.RATINGS_FILE, index=False)
+    ucs.write_stamp(season, source="barttorvik (daily job)")
 
 
 def rank_map(ratings):
@@ -383,7 +414,9 @@ def build_weekly_slate(key, today, ratings, raw, matcher, model, meta,
 # DRIVER
 # ──────────────────────────────────────────────────────────────
 
-def run(today=None, slate=None, dry_run=False):
+def run(today=None, slate=None, dry_run=False, allow_stale=False):
+    """One daily pass. Returns (store, ok): ok is False when the ratings were
+    too stale to freeze anything (finished games are still settled)."""
     now = datetime.now(timezone.utc)
     today = today or now.astimezone(cbbd.ET).date()
     if today != now.astimezone(cbbd.ET).date():
@@ -400,8 +433,15 @@ def run(today=None, slate=None, dry_run=False):
     features = meta["features"]
 
     print(f"BOB daily — {today} (season {season})", flush=True)
-    ratings, raw, as_of = live_ratings(season, today)
-    print(f"  ratings: {len(ratings)} teams (as of {as_of})", flush=True)
+    ratings, raw, as_of, live = live_ratings(season, today)
+    age = ratings_age_days(as_of, today)
+    stale = age is None or age > MAX_RATINGS_AGE_DAYS
+    print(f"  ratings: {len(ratings)} teams, as of {as_of}"
+          + ("" if age is None else f" ({age} day{'s' if age != 1 else ''} old)")
+          + ("" if live else " [cached]"), flush=True)
+    if stale and allow_stale:
+        print("  [warning] ratings are stale, freezing anyway (--allow-stale)", flush=True)
+        stale = False
     matcher = cbbd.TeamMatcher(ratings["TEAM"], cbbd.load_alias_file())
 
     store = load_predictions(season)
@@ -419,8 +459,10 @@ def run(today=None, slate=None, dry_run=False):
         lines = None
 
     store, n_set, n_void = settle(store, games, lines, today, now)
-    store, n_new = freeze(store, games[games["date"] == today.isoformat()], lines,
-                          ratings, model, features, now, as_of)
+    n_new = 0
+    if not stale:
+        store, n_new = freeze(store, games[games["date"] == today.isoformat()], lines,
+                              ratings, model, features, now, as_of)
     print(f"  settled {n_set}, voided {n_void}, froze {n_new} new predictions "
           f"({len(store)} this season)", flush=True)
     if matcher.unmatched:
@@ -432,12 +474,20 @@ def run(today=None, slate=None, dry_run=False):
     if not dry_run:
         save_predictions(store, season)
         write_unmatched(sorted(matcher.unmatched), today)
-        if as_of != "cached":
+        if live:
             refresh_ratings_file(ratings, season, features)
+    if stale:
+        print(f"\nERROR: ratings are {'of unknown date' if age is None else f'{age} days old'}"
+              f" (limit {MAX_RATINGS_AGE_DAYS}). Froze nothing"
+              + (" and built no slate" if slate else "") + ". Refresh them with "
+              "`python update_current_season.py` (scripts/refresh_ratings.ps1 on "
+              "the PC) and push, then re-run. Settled games were still saved.",
+              flush=True)
+        return store, False
     if slate:
         build_weekly_slate(key, today, ratings, raw, matcher, model, meta, as_of,
                            now, dry_run=dry_run)
-    return store
+    return store, True
 
 
 def main(argv=None):
@@ -446,9 +496,12 @@ def main(argv=None):
     ap.add_argument("--slate", action="store_true", help="also build next week's slate")
     ap.add_argument("--no-slate", action="store_true", help="skip the slate even on Sunday")
     ap.add_argument("--dry-run", action="store_true", help="fetch and print, write nothing")
+    ap.add_argument("--allow-stale", action="store_true",
+                    help=f"freeze even if ratings are over {MAX_RATINGS_AGE_DAYS} days old")
     a = ap.parse_args(argv)
-    run(today=a.date, slate=True if a.slate else (False if a.no_slate else None),
-        dry_run=a.dry_run)
+    _, ok = run(today=a.date, slate=True if a.slate else (False if a.no_slate else None),
+                dry_run=a.dry_run, allow_stale=a.allow_stale)
+    raise SystemExit(0 if ok else 2)
 
 
 if __name__ == "__main__":
