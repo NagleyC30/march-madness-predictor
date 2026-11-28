@@ -45,6 +45,11 @@ headline.
     team listed needs a row in `data/team_aliases.csv` (`cbbd,torvik`).
   - If CBBD's JSON field names differ from the SDK docs, `python cbbd.py --probe`
     (locally, with `.cbbd_key`) prints the real shape.
+- [ ] **Install the ratings refresh on your PC** (Barttorvik blocks GitHub's
+      servers, so your PC pulls the ratings each morning and pushes them):
+      `powershell -ExecutionPolicy Bypass -File scripts\install_ratings_task.ps1`,
+      then test it with `Start-ScheduledTask -TaskName "BOB Ratings Refresh"` and
+      check `logs\ratings_refresh.log`.
 - [ ] Run it again without dry run, and with *Also build next week's slate* ticked
       to get a Me-vs-BOB slate before Sunday.
 - [ ] (Optional) Supabase URL in Streamlit secrets so Me-vs-BOB picks survive
@@ -52,11 +57,17 @@ headline.
 
 ## Known risks
 
-- **Barttorvik may block GitHub's runners** the way the schedule pages did. The
-  job then falls back to the cached ratings in `data/ratings.csv` and stamps
-  `ratings_as_of = cached` on those predictions, so it's visible. If that happens
-  a lot, the fallback is CBBD's own `/ratings/adjusted` endpoint, which would
-  mean retraining the model on its columns.
+- **Barttorvik blocks GitHub's runners** (confirmed 2026-11-28: HTTP 403). So
+  the ratings come from your PC: the "BOB Ratings Refresh" scheduled task runs
+  `update_current_season.py` at 7 a.m. and pushes `data/ratings.csv` plus
+  `data/ratings_as_of.json` (the date stamp). **Guard:** if the ratings the job
+  sees are more than 3 days old (or undated), it freezes nothing, builds no
+  slate, and the run fails (red X in Actions), while finished games are still
+  settled and committed. A frozen prediction is permanent, so it's better to
+  skip a day than to lock in stale picks. `--allow-stale` (or the workflow's
+  *allow_stale* box) overrides it. CBBD's `/ratings/adjusted` is not a drop-in
+  replacement: 3 numbers instead of 34, and no day-by-day history to train
+  point-in-time on.
 - **CBBD free-tier quota** isn't documented. The job makes ~2 calls a day (~4 on
   Sundays), roughly 70/month.
 - The CBBD field names come from its SDK docs, not a live response (the API was

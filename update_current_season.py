@@ -18,9 +18,10 @@
 #   python update_current_season.py 2027     # a specific season
 #   python update_current_season.py --remove 2027   # drop it again
 
+import json
 import os
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 
 import pandas as pd
 
@@ -28,6 +29,9 @@ import fetch_data as fd
 
 DATA_DIR = "data"
 RATINGS_FILE = os.path.join(DATA_DIR, "ratings.csv")
+# When the current season's rows in ratings.csv were last pulled from
+# Barttorvik. bob_daily.py reads it to refuse predicting from stale ratings.
+STAMP_FILE = os.path.join(DATA_DIR, "ratings_as_of.json")
 META = ("YEAR", "TEAM", "CONF")
 
 
@@ -37,6 +41,26 @@ def _base_features(ratings):
 
 def _write(ratings):
     ratings.sort_values(["YEAR", "TEAM"]).to_csv(RATINGS_FILE, index=False)
+
+
+def write_stamp(year, as_of=None, source="barttorvik", path=None):
+    """Record that ``year``'s ratings in ratings.csv are as of ``as_of``."""
+    stamp = {"season": int(year), "as_of": (as_of or date.today()).isoformat(),
+             "source": source,
+             "fetched_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    with open(path or STAMP_FILE, "w") as f:
+        json.dump(stamp, f, indent=2)
+        f.write("\n")
+    return stamp
+
+
+def read_stamp(path=None):
+    """The stamp dict, or None if there isn't one (or it's unreadable)."""
+    try:
+        with open(path or STAMP_FILE) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
 
 
 def remove_season(year):
@@ -84,7 +108,7 @@ def update(year=None):
     except Exception as e:  # noqa: BLE001 — surface a clean message
         print(f"Could not fetch {year} ratings: {e}")
         print("Barttorvik may not have published this season yet — try again later.")
-        return
+        return False
 
     # Align to the committed schema: every model feature must be present; keep
     # exactly those columns so ratings.csv stays uniform for the pickled model.
@@ -92,7 +116,7 @@ def update(year=None):
     if missing:
         print(f"Schema drift — {year} is missing model features {missing}. "
               "Not updating ratings.csv (investigate before forcing).")
-        return
+        return False
     new = new[list(META) + base]
     n_null = int(new[base].isna().sum().sum())
     if n_null:
@@ -101,14 +125,12 @@ def update(year=None):
     # Refresh: drop any prior copy of this season, then append the fresh pull.
     ratings = pd.concat([ratings[ratings["YEAR"] != year], new], ignore_index=True)
     _write(ratings)
+    write_stamp(year)
 
-    has_sked = schedule_available(year)
     print(f"\nMerged {len(new)} teams for {year}. "
           f"ratings.csv now covers {sorted(ratings['YEAR'].unique())}.")
-    print(f"Schedule (super_sked) published for {year}? "
-          f"{'yes' if has_sked else 'not yet (fine — weekly_slate.py uses the daily schedule pages)'}.")
-    print("\nThe Game Predictor page will now offer this season. Re-run any time "
-          "to pull refreshed ratings as the season progresses.")
+    print(f"Stamped {STAMP_FILE} as of {date.today()}.")
+    return True
 
 
 if __name__ == "__main__":
@@ -116,4 +138,4 @@ if __name__ == "__main__":
     if args and args[0] == "--remove":
         remove_season(int(args[1]))
     else:
-        update(int(args[0]) if args else None)
+        sys.exit(0 if update(int(args[0]) if args else None) else 1)

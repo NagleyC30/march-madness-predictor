@@ -106,6 +106,10 @@ def render():
                              format="%d%%", min_value=50, max_value=100),
                          "Line (home)": st.column_config.NumberColumn(format="%+.1f")})
 
+        as_of = sorted(set(t["ratings_as_of"].dropna().astype(str)))
+        if as_of:
+            st.caption(f"Today's picks use Barttorvik ratings as of {', '.join(as_of)}.")
+
     if not n_final:
         return
 

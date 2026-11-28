@@ -5,6 +5,11 @@
 # Needs one repository secret: CBBD_API_KEY (free key from
 # https://collegebasketballdata.com/key) — Settings → Secrets and variables →
 # Actions → New repository secret.
+#
+# Ratings: Barttorvik blocks GitHub's runners, so the job predicts from
+# data/ratings.csv, which the PC refreshes each morning before this runs
+# (scripts/refresh_ratings.ps1). If those ratings are more than 3 days old the
+# job freezes nothing and the run FAILS (settled results are still committed).
 name: BOB daily
 
 on:
@@ -21,6 +26,10 @@ on:
         default: false
       dry_run:
         description: "Dry run: fetch and print, commit nothing."
+        type: boolean
+        default: false
+      allow_stale:
+        description: "Freeze even if the ratings are over 3 days old (not recommended)."
         type: boolean
         default: false
 
@@ -49,18 +58,21 @@ jobs:
           DATE: ${{ github.event.inputs.date }}
           SLATE: ${{ github.event.inputs.slate }}
           DRY: ${{ github.event.inputs.dry_run }}
+          STALE: ${{ github.event.inputs.allow_stale }}
         run: |
           args=""
           if [ -n "$DATE" ]; then args="$args --date $DATE"; fi
           if [ "$SLATE" = "true" ]; then args="$args --slate"; fi
           if [ "$DRY" = "true" ]; then args="$args --dry-run"; fi
+          if [ "$STALE" = "true" ]; then args="$args --allow-stale"; fi
           python bob_daily.py $args
+      # Runs even when "Run BOB" failed on stale ratings: settled results still count.
       - name: Commit data
-        if: github.event.inputs.dry_run != 'true'
+        if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/season data/slates data/ratings.csv
+          git add -A data/
           if git diff --cached --quiet; then
             echo "Nothing new to commit."
           else
