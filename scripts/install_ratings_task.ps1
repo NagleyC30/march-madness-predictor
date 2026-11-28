@@ -1,7 +1,7 @@
 # install_ratings_task.ps1 - Register the "BOB Ratings Refresh" Windows scheduled
 # task. It runs scripts\refresh_ratings.ps1 every day at 7:00 a.m. (local time),
 # ahead of the BOB daily GitHub Action at ~8:07 a.m. ET. If the PC is off or
-# asleep then, it runs as soon as it's next available (StartWhenAvailable); the
+# asleep then (and can't be woken), it runs as soon as it's next available (StartWhenAvailable); the
 # Action accepts ratings up to 3 days old, so a missed morning is fine.
 #
 # Install (once):  powershell -ExecutionPolicy Bypass -File scripts\install_ratings_task.ps1
@@ -21,9 +21,12 @@ $action = New-ScheduledTaskAction -Execute "powershell.exe" `
     -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$script`""
 $trigger = New-ScheduledTaskTrigger -Daily -At $At
 # Laptop-friendly: Windows' defaults skip the task on battery (it sits "Queued")
-# and kill it if the charger is unplugged mid-run.
+# and kill it if the charger is unplugged mid-run. -WakeToRun wakes the PC from
+# sleep at the trigger time, if Windows allows wake timers (Power Options >
+# Sleep > Allow wake timers; check with: powercfg /waketimers). It can't wake a
+# PC that is shut down or hibernating, and some Modern Standby laptops ignore it.
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable `
-    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -WakeToRun `
     -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
 Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger `
     -Settings $settings -Force `
