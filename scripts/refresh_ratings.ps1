@@ -19,8 +19,15 @@ Set-Location $repo
 New-Item -ItemType Directory -Force -Path (Join-Path $repo "logs") | Out-Null
 Start-Transcript -Path (Join-Path $repo "logs\ratings_refresh.log") -Append | Out-Null
 $code = 0
+# Unattended runs have no one to answer a credential prompt: fail instead of hanging.
+$env:GIT_TERMINAL_PROMPT = "0"
 try {
     Write-Output "=== Ratings refresh: $(Get-Date -Format s) ==="
+    # Which copy of the repo is this, and where does it push? (Catches a task
+    # registered from a second clone.)
+    Write-Output "Repo:   $repo"
+    Write-Output "Script: $PSCommandPath"
+    Write-Output "Origin: $(git remote get-url origin)"
     git checkout main | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "git checkout main failed (commit or stash your changes first)" }
     git pull --ff-only | Out-Host
@@ -31,7 +38,16 @@ try {
     & $python update_current_season.py | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "update_current_season.py failed (exit $LASTEXITCODE) - see the output above" }
 
+    # Both files must exist and the stamp must be today's; otherwise "git add"
+    # stages nothing and the run would wrongly report "unchanged".
+    $stampPath = Join-Path $repo "data\ratings_as_of.json"
+    if (-not (Test-Path $stampPath)) { throw "data\ratings_as_of.json was not written" }
+    $today = Get-Date -Format yyyy-MM-dd
+    $asOf = (Get-Content $stampPath -Raw | ConvertFrom-Json).as_of
+    if ($asOf -ne $today) { throw "ratings_as_of.json says as_of=$asOf, expected $today" }
+
     git add data/ratings.csv data/ratings_as_of.json | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "git add failed" }
     git diff --cached --quiet
     if ($LASTEXITCODE -eq 0) {
         Write-Output "Ratings unchanged; nothing to push."
@@ -46,6 +62,13 @@ try {
         }
         Write-Output "Ratings pushed. The BOB daily job will use them."
     }
+    # Confirm origin/main really has today's stamp (whether we pushed now or earlier).
+    git fetch origin main | Out-Host
+    $remoteJson = git show origin/main:data/ratings_as_of.json 2>$null | Out-String
+    $remoteAsOf = if ($remoteJson.Trim()) { ($remoteJson | ConvertFrom-Json).as_of } else { "(missing)" }
+    if ($remoteAsOf -ne $today) { throw "origin/main has ratings_as_of=$remoteAsOf, expected $today" }
+    Write-Output "Verified: origin/main ratings_as_of.json = $remoteAsOf"
+    Write-Output "Log: $(Join-Path $repo 'logs\ratings_refresh.log')"
 } catch {
     Write-Output "FAILED: $_"
     $code = 1
