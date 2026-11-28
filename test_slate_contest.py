@@ -1,5 +1,5 @@
 # test_slate_contest.py — offline checks for the weekly-slate contest
-# (slate_contest.py + slate_page.py on top of contest.py).
+# (slate_contest.py + bob_pages/me_vs_bob.py on top of contest.py).
 #
 #   python test_slate_contest.py                       # CSV storage
 #   TEST_DB=postgresql://… python test_slate_contest.py  # also Postgres (wipes
@@ -63,9 +63,14 @@ class _Store:
         self.tmp, self.db = tmp, db_url
 
     def __enter__(self):
+        # CSV mode stamps picks with contest._now(); pin it to Mon Nov 9 noon ET
+        # (before every lock in the test slate) so the tests don't depend on
+        # today's date. Postgres stamps with now() and isn't affected.
         self.patches = [mock.patch.object(ct, "DATA_DIR", self.tmp),
                         mock.patch.object(ct, "PICKS_FILE",
-                                          os.path.join(self.tmp, "picks.csv"))]
+                                          os.path.join(self.tmp, "picks.csv")),
+                        mock.patch.object(ct, "_now",
+                                          lambda: "2026-11-09T17:00:00+00:00")]
         for p in self.patches:
             p.start()
         ct._engine = ct._engine_url = None
@@ -247,8 +252,37 @@ def check_current_slate_id():
 
 
 def _page_app():
-    import slate_page
-    slate_page.render()
+    from bob_pages import me_vs_bob
+    me_vs_bob.render()
+
+
+def _results(game_id, winner):
+    """A predictions file in which one slate game is final (auto-settled)."""
+    import bob_daily as bd
+    row = {c: None for c in bd.PRED_COLUMNS}
+    row.update(game_id=game_id, status="final", winner=winner, season=2027)
+    return pd.DataFrame([row], columns=bd.PRED_COLUMNS)
+
+
+def check_auto_results(db=None):
+    """Results come from BOB's daily predictions file; no manual entry."""
+    with tempfile.TemporaryDirectory() as d, _Store(d, db):
+        slate = _slate(d)
+        ids = slate.game_id.tolist()
+        early = at("2026-11-09T12:00:00-05:00")
+        sc.lock_pick(slate.iloc[0].to_dict(), "Houston", early)
+        sc.lock_pick(slate.iloc[1].to_dict(), "Kansas", early)
+        res = pd.concat([_results(ids[0], "VCU"), _results(ids[1], "Kansas")])
+        res.loc[res.game_id == ids[1], "status"] = "void"
+        b = sc.game_board(slate, sc.slate_picks(), at("2026-11-14T12:00:00-05:00"),
+                          results=sc.results_from_predictions(res)).set_index("game_id")
+        assert b.loc[ids[0], "state"] == "final" and b.loc[ids[0], "winner"] == "VCU"
+        assert not b.loc[ids[0], "user_correct"] and b.loc[ids[0], "model_correct"]
+        assert b.loc[ids[1], "state"] == "void"
+        sb = sc.scoreboard(b.reset_index())
+        assert sb["n"] == 1 and sb["void"] == 1
+        assert sc.sync_results(b.reset_index()) == 1
+        assert ct.load_picks().set_index("slate_game_id").loc[ids[0], "status"] == "settled"
 
 
 def check_page(db=None):
@@ -257,15 +291,18 @@ def check_page(db=None):
         slate = _slate(d)
         sc.lock_pick(slate.iloc[0].to_dict(), "Houston", at("2026-11-09T12:00:00-05:00"))
         frozen = at("2026-11-10T20:00:00-05:00")       # Tue 8 p.m.: game 1 tipped
+        import bob_daily as bd
         with mock.patch.object(sc, "SLATE_DIR", os.path.join(d, "slates")), \
-                mock.patch.object(sc, "now_utc", lambda: frozen):
+                mock.patch.object(sc, "now_utc", lambda: frozen), \
+                mock.patch.object(bd, "load_predictions",
+                                  lambda season: _results(slate.game_id[0], "Houston")):
             app = AppTest.from_function(_page_app)
             app.run(timeout=60)
             assert not app.exception, app.exception
             text = " ".join(m.value for m in app.markdown)
-            assert "Model: **VCU**" in text, "locked game reveals the model"
-            for hidden in ("Model: **Kansas**", "Model: **TCU**",
-                           "Model: **Louisville**", "Model: **Miami FL**"):
+            assert "BOB: **VCU**" in text, "locked game reveals the model"
+            for hidden in ("BOB: **Kansas**", "BOB: **TCU**",
+                           "BOB: **Louisville**", "BOB: **Miami FL**"):
                 assert hidden not in text, f"leaked {hidden}"
             assert "Next lock: Wed Nov 11, 8:30 PM ET" in text, text
             assert "| Adj. offense | 118.4 (#12) |" in text and "| T-Rank | #7 | #21 |" in text
@@ -277,7 +314,7 @@ def check_page(db=None):
             app.button(key=f"draft_{gid[2]}").click().run()
             assert not app.exception, app.exception
             text = " ".join(m.value for m in app.markdown)
-            assert "Model: **TCU**" not in text, "saving a draft must not reveal"
+            assert "BOB: **TCU**" not in text, "saving a draft must not reveal"
             assert "Draft saved: **SMU**" in " ".join(c.value for c in app.caption)
             assert ct.load_picks().slate_game_id.tolist() == [gid[0]]
             assert any("Lock all saved drafts (1)" in b.label for b in app.button)
@@ -285,13 +322,11 @@ def check_page(db=None):
             app.button(key=f"lock_{gid[1]}").click().run()
             assert not app.exception, app.exception
             text = " ".join(m.value for m in app.markdown)
-            assert "Model: **Kansas**" in text, "revealed right after locking"
-            # game 1 has tipped: record the winner on its card
-            app.selectbox(key=f"win_{gid[0]}").set_value("Houston").run()
-            app.button(key=f"settle_{gid[0]}").click().run()
-            assert not app.exception, app.exception
+            assert "BOB: **Kansas**" in text, "revealed right after locking"
+            # game 1 was auto-settled from the predictions file
+            assert "Winner: Houston" in " ".join(c.value for c in app.caption)
             p = ct.load_picks().set_index("slate_game_id")
-            assert p.loc[gid[0], "status"] == "settled"
+            assert p.loc[gid[0], "status"] == "settled", "synced to the store"
             assert p.loc[gid[1], "user_pick"] == "Michigan"
             assert "🧑 You" in " ".join(m.label for m in app.metric)
 
@@ -300,7 +335,8 @@ if __name__ == "__main__":
     db = os.environ.get("TEST_DB")
     plain = [check_lock_time, check_current_slate_id]
     stored = [check_board_with_no_picks, check_lock_pick_rules,
-              check_board_states_and_scoreboard, check_drafts, check_page]
+              check_board_states_and_scoreboard, check_drafts, check_auto_results,
+              check_page]
     for t in plain:
         t(); print(f"ok  {t.__name__}")
     for t in stored:

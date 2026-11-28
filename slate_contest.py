@@ -159,6 +159,16 @@ def lock_saved_drafts(board, at=None):
     return n, errors
 
 
+def sync_results(board):
+    """Write auto-settled winners back to the picks store, so the database
+    agrees with the board. Returns how many picks were settled."""
+    todo = board[(board["state"] == "final") & board["pick_id"].notna()
+                 & ~board["status"].eq("settled")]
+    for r in todo.itertuples():
+        ct.settle_pick(int(r.pick_id), r.winner)
+    return len(todo)
+
+
 def record_winner(pick_id, winner):
     """Settle a slate game once it's over (same as Me vs Machine's Settle)."""
     return ct.settle_pick(int(pick_id), winner)
@@ -168,11 +178,25 @@ def record_winner(pick_id, winner):
 # GAME STATE + SCOREBOARD
 # ──────────────────────────────────────────────────────────────
 
-def game_board(slates, picks, at=None, drafts_df=None):
+def results_from_predictions(preds):
+    """game_id -> (status, winner) from BOB's daily predictions file, which the
+    daily job settles automatically from CBBD finals."""
+    if preds is None or preds.empty:
+        return pd.DataFrame(columns=["game_id", "result_status", "result_winner"])
+    r = preds[preds["status"].isin(["final", "void"])]
+    return pd.DataFrame({"game_id": r["game_id"].values,
+                         "result_status": r["status"].values,
+                         "result_winner": r["winner"].values})
+
+
+def game_board(slates, picks, at=None, drafts_df=None, results=None):
     """One row per slate game with what the page needs:
-    state ∈ open | picked | missed | final; reveal (may we show the model's
-    pick?); correctness once final; draft_pick (saved, not locked — never
-    counts and never reveals anything)."""
+    state ∈ open | picked | missed | final | void; reveal (may we show the
+    model's pick?); correctness once final; draft_pick (saved, not locked —
+    never counts and never reveals anything).
+
+    ``results`` (see results_from_predictions) settles games automatically; a
+    winner recorded by hand in the picks store still counts for old slates."""
     at = at or now_utc()
     if slates.empty:
         return slates
@@ -192,15 +216,25 @@ def game_board(slates, picks, at=None, drafts_df=None):
     locked = pd.Series([at >= lk for lk in b["lock_at"]], index=b.index)
     has_pick = b["user_pick"].notna()
 
+    if results is None or results.empty:
+        results = pd.DataFrame(columns=["game_id", "result_status", "result_winner"])
+    b = b.merge(results, on="game_id", how="left")
+    manual = b["status"].eq("settled") & b["actual_winner"].notna() \
+        & (b["actual_winner"].astype(str) != "")
+    auto = b["result_status"].eq("final")
+    winner = b["actual_winner"].astype(object).where(manual, None)
+    winner = winner.where(manual, b["result_winner"].astype(object).where(auto, None))
+
     state = pd.Series("open", index=b.index)
     state[has_pick] = "picked"
     state[locked & ~has_pick] = "missed"
-    state[has_pick & b["status"].eq("settled")] = "final"
+    state[has_pick & winner.notna()] = "final"
+    state[b["result_status"].eq("void")] = "void"
     b["state"] = state
     b["locked"] = locked
     b["reveal"] = has_pick | locked
     final = b["state"] == "final"
-    b["winner"] = b["actual_winner"].astype(object).where(final, None)
+    b["winner"] = winner.where(final, None)
     # plain object comparisons: None/NaN never equal a team, and never raise
     b["model_correct"] = final & (b["winner"] == b["model_pick"].astype(object))
     b["user_correct"] = final & (b["winner"] == b["user_pick"])
@@ -225,4 +259,5 @@ def scoreboard(board):
         "dis_user": int(dis["user_correct"].sum()),
         "dis_model": int(dis["model_correct"].sum()),
         "missed": int((board["state"] == "missed").sum()),
+        "void": int((board["state"] == "void").sum()),
     }

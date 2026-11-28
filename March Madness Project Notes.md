@@ -1,3 +1,5 @@
+> **Superseded 2026-11-28 by [BOB_PLAN.md](BOB_PLAN.md)** (the current direction, decisions and setup). The notes below are the project history.
+
 March Madness Project Notes
 
 

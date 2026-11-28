@@ -1,89 +1,86 @@
 # 🏀 B.O.B. — Betting on Basketball
 
-**B.O.B.** is a machine-learning model that predicts NCAA men's basketball games
-from **KenPom** and **Barttorvik** team-efficiency ratings, wrapped in an
-interactive [Streamlit](https://streamlit.io) dashboard — built to ask one
-question: **can it beat the market?**
+**B.O.B.** predicts NCAA men's basketball games, regular season and tournament,
+from Barttorvik team-efficiency ratings, and measures itself honestly. Two kinds
+of evidence back every number:
 
-The model is validated **walk-forward**: to predict any game, it only trains on
-games that happened *before* it — no looking into the future. Across 2009–2025 it
-reaches roughly **71% per-game accuracy**. The dashboard has a swappable colour
-**theme** (pick one in the sidebar) and a logo slot (`assets/` — see its README).
+- **Backtest:** walk-forward, point-in-time. Each season is predicted by a
+  model trained only on earlier seasons, using each team's ratings *as of the
+  morning of the game*. 2018–2026: **72.3%** over 46,964 games (Brier 0.181),
+  vs 63.4% for "pick the home team".
+- **Live season:** a daily GitHub Action freezes a prediction for every D1 game
+  before tip-off and scores it the next morning. The 2026–27 record builds
+  up on the home page, next to three baselines (home team, better-rated team,
+  betting favorite).
 
-## ✨ Features
+And once a week you get to play against it: **Me vs BOB**.
 
-- **Bracket Predictions** — the upcoming tournament's bracket predicted by **all
-  five training-window models**, with their champions and Final Fours compared
-  side by side, plus each model's full bracket.
-- **Head-to-Head** — pick any two teams from a season for a live prediction with
-  win probabilities and an implied moneyline.
-- **Game Predictor** — predict *any* D1 game (regular season or tournament) from
-  a separate model trained on ~100k games since 2008. Covers completed seasons
-  **and the in-progress 2026–27 season** using Barttorvik's live/preseason
-  ratings (refreshed with `python update_current_season.py`).
-- **Model Accuracy** — walk-forward accuracy by training window, year, and round.
-- **Betting Lab** (the flagship) — hypothetical P&L against **real historical
-  closing lines** (2009–2019, 2021): a confidence-threshold sweep (moneyline vs
-  flip-to-spread vs model-implied) staking **$100** a bet, plus a **strategy lab**
-  that bets **value / +EV** spots (where the model's probability beats the price,
-  on either side) with flat vs **fractional-Kelly** staking and compares ROI,
-  drawdown and bankroll curves. Educational, not betting advice.
-- **Me vs Machine** — an everlasting, blind-locked contest of your picks vs. the
-  model's, with a symmetric flat-bet P&L.
-- **Custom Metric** — upload your own metric (`YEAR, TEAM, <numeric columns>`) and
-  the app retrains with and without it, reporting the accuracy change and the
-  metric's **permutation importance** ranked against the built-in features.
-- **Data Explorer** — browse the underlying team-season ratings.
+See **[BOB_PLAN.md](BOB_PLAN.md)** for the direction, the design decisions and
+the setup checklist.
+
+## ✨ The site (5 pages)
+
+| Page | What it does |
+|---|---|
+| **This Season** | BOB's live record vs baselines, today's picks, week-by-week accuracy, calibration. |
+| **Predict** | Any two teams, any season, home or neutral (tournament games are neutral). |
+| **Me vs BOB** | Each Sunday, 10 games for the week. Pick blind before tip-off, then BOB's pick is revealed. Scored automatically. |
+| **Track Record** | The backtest, the model study (6 algorithms, 5 training windows: why one model), and how it works. |
+| **Betting Lab** | Can the picks beat real closing lines? (Tournament study; secondary.) |
+
+## ⚙️ How the live data flows
+
+```
+GitHub Action (bob-daily.yml, ~8 a.m. ET, Nov–Apr)
+  └─ bob_daily.py
+       ├─ Barttorvik team_results.csv  → this morning's ratings
+       ├─ CBBD API /games, /lines      → schedule, finals, betting lines
+       ├─ settle yesterday, freeze today  → data/season/predictions_2027.csv
+       └─ Sundays: pick next week's 10 games → data/slates/
+  └─ commits data/ → Streamlit Cloud redeploys
+```
+
+The site never calls an API; it reads the committed files. Your Me-vs-BOB picks
+are the only thing written at runtime (Supabase, below).
 
 ## 🗂️ Project layout
 
 | File | Purpose |
 |------|---------|
-| `app.py` | Streamlit dashboard (the deployed app). |
-| `mm_model.py` | Importable, side-effect-free modeling core. |
-| `precompute.py` | Runs the heavy walk-forward once, writes result CSVs to `data/`. |
-| `predict_all_windows.py` | Forecasts the upcoming bracket with every training window → `data/bracket_all_windows.csv`. |
-| `update_current_season.py` | Pulls the in-progress season's Barttorvik ratings into `data/ratings.csv` for the Game Predictor. |
-| `fetch_odds.py` | Downloads & parses real historical sportsbook moneylines → `data/odds.csv`. |
-| `fetch_cbb_lines.py` | Fetches real spreads/moneylines/totals from CollegeBasketballData.com (free API key) → `data/lines_cbbd.csv`. Real book lines, 2022–present. |
-| `backtest_odds.py` | Settles the model's picks at those real odds (moneyline + flip-to-spread); also emits the per-game table `data/bet_games.csv`. |
-| `betting_strategies.py` | Strategy lab — value/+EV & Kelly strategies over `bet_games.csv` (imported live by the app). |
-| `margin_model.py` | Regression on point margin; bets the spread (ATS) vs real closing lines, point-in-time vs season-aggregate. |
-| `data/` | Precomputed results the app loads instantly. |
-| `KenPom Barttorvik.csv` | Source team-season efficiency ratings (2008–2026). |
-| `requirements.txt` | Python dependencies for Streamlit Community Cloud. |
-
-The dashboards read precomputed CSVs so the app loads instantly on Streamlit
-Cloud's limited resources. The **Head-to-Head** predictor and **Custom Metric**
-page train a model live (cached per selection).
+| `app.py` | Streamlit router (5 pages). |
+| `bob_pages/` | One module per page (+ the study tabs and shared loaders). |
+| `bob_daily.py` | The daily job: ratings → settle → freeze → weekly slate. |
+| `cbbd.py` | CollegeBasketballData.com client + CBBD→Barttorvik team-name matcher. |
+| `season_stats.py` | Scores the live predictions vs baselines (pure pandas). |
+| `game_model.py` | **The** BOB model: gradient boosting on rating differences + home court. |
+| `slate.py` / `slate_contest.py` / `contest.py` | Slate selection, contest rules, pick storage. |
+| `fetch_data.py`, `backtest_pit.py` | Historical games + the point-in-time backtest. |
+| `mm_model.py`, `model_bakeoff.py`, `backtest_odds.py`, `betting_strategies.py`, … | The finished tournament/betting studies behind the Track Record and Betting Lab pages. |
+| `weekly_slate.py` | Old Barttorvik-scraping slate builder; only its ratings/stat helpers are still used. |
 
 ## 🚀 Run locally
 
 ```bash
-python -m venv venv
-venv\Scripts\activate            # Windows  (use: source venv/bin/activate on macOS/Linux)
+python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-python precompute.py             # generate data/*.csv  (one-time, a few minutes)
 streamlit run app.py
+
+# the daily job, by hand (needs a CBBD key: echo <key> > .cbbd_key)
+python bob_daily.py --dry-run
 ```
 
-Then open http://localhost:8501.
+Tests: `python -m pytest test_bob_daily.py test_season.py -q`,
+`python test_slate_contest.py`, `python test_app.py`.
 
 ## ☁️ Deploy to Streamlit Community Cloud
 
-1. Push this repo to GitHub (must be **public** for the free tier).
-2. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
-3. **Create app → Deploy a public app from GitHub**.
-4. Select this repo, branch `main`, main file `app.py`, and click **Deploy**.
-
-Streamlit installs `requirements.txt` and serves `app.py` automatically. Commit
-the `data/` CSVs (produced by `precompute.py`) so the dashboards work without
-re-running the heavy training in the cloud.
+Main file `app.py`, Python 3.12 or 3.13 (3.14 wheels crash on boot). The app
+reads the committed `data/` files, so no keys are needed in the cloud except the
+optional Supabase URL below.
 
 ## 🗄️ Durable pick storage (Supabase)
 
-The **Me vs Machine** contest writes to a local CSV by default, which a cloud host
+The **Me vs BOB** contest writes to a local CSV by default, which a cloud host
 wipes on restart. To make picks permanent, point the app at a free Supabase
 Postgres database:
 
@@ -100,7 +97,7 @@ Postgres database:
    - **Locally:** put the same block in `.streamlit/secrets.toml` (git-ignored), or
      `export SUPABASE_DB_URL=...`.
 4. Reload the app. The first run creates the `contest_picks` table and its guard
-   trigger automatically; the Me vs Machine page footer says where picks live.
+   trigger automatically; the Me vs BOB page says where picks live.
 
 The database enforces the contest's integrity: lock timestamps are set by Postgres,
 locked fields (teams, both picks, lines) can't be edited, a pending game can be
@@ -108,7 +105,10 @@ settled exactly once, and settled games are read-only. Run `python
 test_contest_store.py` for the CSV path; set `TEST_DB` to a scratch Postgres URL to
 test the database path too (it drops the `contest_picks` table).
 
-## 🔬 How the model works
+## 🔬 The tournament-model study (historical)
+
+Before BOB settled on one game model, the project built a tournament-only model
+(`mm_model.py`). Its results live on the Track Record and Betting Lab pages.
 
 1. **Reconstruct history** — every tournament game in the dataset is rebuilt into
    a matchup (higher seed vs. lower seed) with the actual winner.

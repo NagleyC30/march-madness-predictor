@@ -1,17 +1,13 @@
-# Smoke test: run every page of app.py via Streamlit's AppTest and assert no
-# exception is raised. Not committed as a unit test suite — just a boot check.
+# Smoke test: render every page of app.py via Streamlit's AppTest and assert
+# no exception is raised.   python test_app.py
 from streamlit.testing.v1 import AppTest
 
-PAGES = ["Overview", "Betting Lab", "This Week's Slate", "Me vs Machine", "Bracket Predictions",
-         "Head-to-Head", "Game Predictor", "Model Accuracy",
-         "Backtest & Calibration", "Model Bake-off", "How the Models Work",
-         "Custom Metric", "Data Explorer"]
+PAGES = ["This Season", "Predict", "Me vs BOB", "Track Record", "Betting Lab"]
 
 for page in PAGES:
     at = AppTest.from_file("app.py", default_timeout=180)
     at.run()
-    assert not at.exception, f"Overview load failed: {at.exception}"
-    # switch sidebar radio to the target page
+    assert not at.exception, f"first load failed: {at.exception}"
     at.sidebar.radio[0].set_value(page).run()
     assert not at.exception, f"{page} raised: {at.exception}"
     print(f"  OK: {page}")

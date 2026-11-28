@@ -1,0 +1,190 @@
+# test_bob_daily.py — offline checks for the CBBD client + BOB's daily pipeline.
+# No network: CBBD responses are synthetic, ratings are the committed 2027 rows,
+# the model is the committed game_model.joblib.
+#
+#   python -m pytest test_bob_daily.py -q
+
+from datetime import date, datetime, timezone
+
+import pandas as pd
+
+import bob_daily as bd
+import cbbd
+import game_model as gm
+
+UTC = timezone.utc
+ART = gm.load_model()
+MODEL, FEATURES = ART["model"], ART["meta"]["features"]
+RATINGS = gm.load_ratings().query("YEAR == 2027").reset_index(drop=True)
+MATCHER = cbbd.TeamMatcher(RATINGS["TEAM"])
+
+
+def raw_game(gid, start, home, away, status="scheduled", hp=None, ap=None,
+             neutral=False, conf=False, tournament=None):
+    return {"id": gid, "season": 2027, "seasonType": "regular", "startDate": start,
+            "startTimeTbd": False, "neutralSite": neutral, "conferenceGame": conf,
+            "tournament": tournament, "status": status, "homeTeam": home,
+            "awayTeam": away, "homePoints": hp, "awayPoints": ap}
+
+
+DAY = [
+    raw_game(1, "2026-12-05T17:00:00.000Z", "Kansas", "Duke"),             # noon ET
+    raw_game(2, "2026-12-06T00:30:00.000Z", "UConn", "Ole Miss"),          # 7:30 PM ET Dec 5
+    raw_game(3, "2026-12-05T19:00:00.000Z", "Michigan State", "Hartford"),  # non-D1
+    raw_game(4, "2026-12-05T21:00:00.000Z", "Gonzaga", "Saint Mary's", neutral=True),
+]
+LINES = [{"gameId": 1, "lines": [{"provider": "DraftKings", "spread": -2.5,
+                                  "overUnder": 151.5, "homeMoneyline": -140,
+                                  "awayMoneyline": 120}]},
+         {"gameId": 2, "lines": [{"provider": "consensus", "spread": 4.0,
+                                  "homeMoneyline": 150, "awayMoneyline": -180}]}]
+
+
+def games_df(raw=DAY):
+    return MATCHER.map_games(cbbd.normalize_games(raw))
+
+
+def test_normalize_games_times_and_ids():
+    g = cbbd.normalize_games(DAY)
+    assert list(g.game_id) == ["cbbd:1", "cbbd:2", "cbbd:3", "cbbd:4"]
+    # 00:30 UTC Dec 6 is 7:30 PM ET Dec 5 — the ET date is what counts
+    r = g.set_index("game_id").loc["cbbd:2"]
+    assert r.date == "2026-12-05" and r.tip_et == "07:30 PM"
+
+
+def test_normalize_accepts_snake_case():
+    snake = [{"id": 9, "season": 2027, "start_date": "2026-12-05T17:00:00Z",
+              "home_team": "Kansas", "away_team": "Duke", "neutral_site": True}]
+    g = cbbd.normalize_games(snake)
+    assert len(g) == 1 and bool(g.neutral.iloc[0])
+
+
+def test_lines_pick_preferred_provider():
+    l = cbbd.normalize_lines(LINES).set_index("game_id")
+    assert l.at["cbbd:1", "spread_home"] == -2.5
+    assert l.at["cbbd:2", "provider"] == "consensus"
+
+
+def test_matcher_maps_espn_names_and_reports_unknowns():
+    g = games_df()
+    assert g.set_index("game_id").at["cbbd:2", "home"] == "Connecticut"
+    assert g.set_index("game_id").at["cbbd:2", "away"] == "Mississippi"
+    assert "Hartford" in MATCHER.unmatched
+
+
+def _freeze(store, now, raw=DAY):
+    return bd.freeze(store, games_df(raw), cbbd.normalize_lines(LINES), RATINGS,
+                     MODEL, FEATURES, now, "2026-12-05")
+
+
+def test_freeze_skips_started_and_unmatched_games():
+    empty = bd.load_predictions(2027, path="/nonexistent.csv")
+    now = datetime(2026, 12, 5, 18, 0, tzinfo=UTC)      # 1 PM ET: game 1 has tipped
+    store, n = _freeze(empty, now)
+    assert set(store.game_id) == {"cbbd:2", "cbbd:4"} and n == 2
+    r = store.set_index("game_id").loc["cbbd:2"]
+    assert r.bob_pick in ("Connecticut", "Mississippi")
+    assert 0.5 <= r.bob_prob <= 1 and r.status == "pending"
+    assert r.market_pick == "Mississippi"          # home +4 -> away favored
+    assert r.rated_pick in ("Connecticut", "Mississippi")
+
+
+def test_freeze_never_overwrites():
+    now = datetime(2026, 12, 5, 13, 0, tzinfo=UTC)
+    store, _ = _freeze(bd.load_predictions(2027, path="/x.csv"), now)
+    first = store.set_index("game_id")["frozen_utc"].to_dict()
+    store2, n = _freeze(store, datetime(2026, 12, 5, 14, 0, tzinfo=UTC))
+    assert n == 0 and store2.set_index("game_id")["frozen_utc"].to_dict() == first
+
+
+def test_settle_fills_finals_and_voids():
+    now = datetime(2026, 12, 5, 13, 0, tzinfo=UTC)
+    store, _ = _freeze(bd.load_predictions(2027, path="/x.csv"), now)
+    done = [raw_game(1, "2026-12-05T17:00:00Z", "Kansas", "Duke", "final", 70, 75),
+            raw_game(2, "2026-12-06T00:30:00Z", "UConn", "Ole Miss", "final", 80, 66),
+            raw_game(4, "2026-12-05T21:00:00Z", "Gonzaga", "Saint Mary's", "postponed")]
+    s, n_set, n_void = bd.settle(store, games_df(done), None, date(2026, 12, 6),
+                                 datetime(2026, 12, 6, 13, tzinfo=UTC))
+    s = s.set_index("game_id")
+    assert n_set == 2 and n_void == 1
+    assert s.at["cbbd:1", "winner"] == "Duke" and s.at["cbbd:2", "winner"] == "Connecticut"
+    assert s.at["cbbd:4", "status"] == "void"
+
+
+def test_settle_voids_stale_pending():
+    now = datetime(2026, 12, 5, 13, 0, tzinfo=UTC)
+    store, _ = _freeze(bd.load_predictions(2027, path="/x.csv"), now)
+    s, _, n_void = bd.settle(store, cbbd.normalize_games([]), None,
+                             date(2026, 12, 12), now)
+    assert n_void == len(store)
+
+
+def test_round_trip_csv(tmp_path):
+    store, _ = _freeze(bd.load_predictions(2027, path="/x.csv"),
+                       datetime(2026, 12, 5, 13, 0, tzinfo=UTC))
+    p = tmp_path / "p.csv"
+    bd.save_predictions(store, 2027, path=str(p))
+    back = bd.load_predictions(2027, path=str(p))
+    assert len(back) == len(store) and back["neutral"].dtype == bool
+
+
+def test_pick_slate_no_team_twice():
+    teams = RATINGS.sort_values("barthag", ascending=False).TEAM.tolist()[:40]
+    raw = [raw_game(100 + i, f"2026-12-{8 + i % 6:02d}T23:00:00Z", teams[2 * i],
+                    teams[2 * i + 1]) for i in range(20)]
+    chosen = bd.pick_slate(games_df(raw), None, RATINGS, MODEL, FEATURES)
+    assert 0 < len(chosen) <= 10
+    used = list(chosen.home) + list(chosen.away)
+    assert len(used) == len(set(used))
+    rows = bd.slate_rows(chosen, RATINGS, 2027, date(2026, 12, 7),
+                         datetime(2026, 12, 6, 13, tzinfo=UTC), "2026-12-06", "pit")
+    assert set(bd.SLATE_COLUMNS) == set(rows.columns)
+    assert (rows.model_prob_pick >= 0.5).all()
+
+
+def test_implied_prob_vig_free():
+    p = bd._implied_home(-110, -110)
+    assert abs(p - 0.5) < 1e-9
+
+
+def test_run_end_to_end_sunday(tmp_path, monkeypatch):
+    """bob_daily.run() with the network mocked: freezes today, writes the
+    predictions/unmatched files, refreshes ratings.csv, builds Monday's slate."""
+    import os
+    import shutil
+    import weekly_slate as ws
+
+    top = RATINGS.sort_values("barthag", ascending=False).TEAM.tolist()
+    today_games = [raw_game(1, "2026-12-06T23:00:00Z", top[0], top[1]),
+                   raw_game(2, "2026-12-06T23:30:00Z", "Michigan State", "Hartford")]
+    week = [raw_game(200 + i, f"2026-12-{7 + i % 7:02d}T23:00:00Z",
+                     top[2 + 2 * i], top[3 + 2 * i]) for i in range(16)]
+
+    def fake_api(path, params, key, retries=3):
+        if path != "/games":
+            return []
+        # the slate asks for a window reaching into next week; the daily run doesn't
+        return week if params["endDateRange"][:10] > "2026-12-08" else today_games
+
+    ratings_csv = tmp_path / "ratings.csv"
+    shutil.copy(gm.RATINGS_FILE, ratings_csv)
+    monkeypatch.setenv("CBBD_API_KEY", "test")
+    monkeypatch.setattr(cbbd, "api_get", fake_api)
+    monkeypatch.setattr(ws, "team_tables", lambda season: (RATINGS.copy(), RATINGS.copy()))
+    monkeypatch.setattr(gm, "RATINGS_FILE", str(ratings_csv))
+    monkeypatch.setattr(bd, "SEASON_DIR", str(tmp_path / "season"))
+    monkeypatch.setattr(bd, "SLATE_DIR", str(tmp_path / "slates"))
+    monkeypatch.setattr(bd, "UNMATCHED_FILE", str(tmp_path / "season" / "unmatched.csv"))
+    monkeypatch.setattr(bd.write_unmatched, "__defaults__",
+                        (str(tmp_path / "season" / "unmatched.csv"),))
+
+    store = bd.run(today=date(2026, 12, 6))            # a Sunday
+    assert list(store.game_id) == ["cbbd:1"]
+    assert os.path.exists(tmp_path / "season" / "predictions_2027.csv")
+    assert "Hartford" in open(tmp_path / "season" / "unmatched.csv").read()
+    slate = pd.read_csv(tmp_path / "slates" / "2027_2026-12-07.csv")
+    assert 0 < len(slate) <= 10 and slate.game_id.str.startswith("cbbd:").all()
+    assert os.path.exists(tmp_path / "slates" / "stats" / "2027_2026-12-07.csv")
+    # a second run the same day changes nothing and keeps the slate frozen
+    again = bd.run(today=date(2026, 12, 6))
+    assert len(again) == 1
