@@ -1,0 +1,11 @@
+slate_id,season,week_start,week_end,game_id,date,home,away,neutral,game_type,model_p_home,model_pick,model_prob_pick,entropy_bits,home_barthag_rank,away_barthag_rank,tip_et,generated_utc,model_training_data,ratings_as_of
+2027_2026-11-30,2027,2026-11-30,2026-12-06,cbbd:375489,2026-12-01,Purdue,Iowa,False,conf,0.5618,Purdue,0.5618,0.9889,44,25,07:00 PM,2026-11-29T14:08:16+00:00,point-in-time,2026-11-29
+2027_2026-11-30,2027,2026-11-30,2026-12-06,cbbd:372993,2026-12-01,Louisville,Texas,False,nonconf,0.6783,Louisville,0.6783,0.9063,6,18,09:00 PM,2026-11-29T14:08:16+00:00,point-in-time,2026-11-29
+2027_2026-11-30,2027,2026-11-30,2026-12-06,cbbd:375510,2026-12-01,Virginia Tech,Mississippi,False,nonconf,0.5339,Virginia Tech,0.5339,0.9967,43,17,09:00 PM,2026-11-29T14:08:16+00:00,point-in-time,2026-11-29
+2027_2026-11-30,2027,2026-11-30,2026-12-06,cbbd:372997,2026-12-01,Florida,Duke,False,nonconf,0.6002,Florida,0.6002,0.9708,8,5,09:30 PM,2026-11-29T14:08:16+00:00,point-in-time,2026-11-29
+2027_2026-11-30,2027,2026-11-30,2026-12-06,cbbd:375520,2026-12-02,Nebraska,Ohio St.,False,conf,0.7215,Nebraska,0.7215,0.8534,16,42,08:30 PM,2026-11-29T14:08:16+00:00,point-in-time,2026-11-29
+2027_2026-11-30,2027,2026-11-30,2026-12-06,cbbd:373027,2026-12-04,Connecticut,Illinois,True,nonconf,0.3549,Illinois,0.6451,0.9384,14,2,,2026-11-29T14:08:16+00:00,point-in-time,2026-11-29
+2027_2026-11-30,2027,2026-11-30,2026-12-06,cbbd:373057,2026-12-05,St. John's,Arizona,False,nonconf,0.6386,St. John's,0.6386,0.9438,11,4,12:00 PM,2026-11-29T14:08:16+00:00,point-in-time,2026-11-29
+2027_2026-11-30,2027,2026-11-30,2026-12-06,cbbd:375603,2026-12-05,Oregon,USC,False,conf,0.5308,Oregon,0.5308,0.9973,48,24,04:00 PM,2026-11-29T14:08:16+00:00,point-in-time,2026-11-29
+2027_2026-11-30,2027,2026-11-30,2026-12-06,cbbd:375591,2026-12-05,UCLA,Gonzaga,True,nonconf,0.4835,Gonzaga,0.5165,0.9992,19,10,11:30 PM,2026-11-29T14:08:16+00:00,point-in-time,2026-11-29
+2027_2026-11-30,2027,2026-11-30,2026-12-06,cbbd:373076,2026-12-06,Tennessee,N.C. State,True,nonconf,0.5624,Tennessee,0.5624,0.9887,21,38,07:00 PM,2026-11-29T14:08:16+00:00,point-in-time,2026-11-29
