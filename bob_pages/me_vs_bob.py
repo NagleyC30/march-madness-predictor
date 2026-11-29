@@ -7,6 +7,8 @@
 # enter by hand. Logic lives in slate_contest.py; picks are stored by
 # contest.py (Postgres in the cloud, a CSV locally).
 
+import hmac
+import os
 from datetime import date
 
 import streamlit as st
@@ -22,6 +24,56 @@ STATE_BADGE = {
     "final": "🏁 Final",
     "void": "🚫 Postponed — dropped",
 }
+
+
+# ── Owner gate ──────────────────────────────────────────────────
+# Anyone with the link can browse this page, but only the owner can save drafts
+# or lock picks (the picks store has no per-person identity). Set an owner
+# password as the Streamlit secret `owner_password` (or env OWNER_PASSWORD).
+# Fails closed: with Postgres storage and no password set, nobody can pick.
+# Local CSV dev with no password set stays open so tests and dev keep working.
+
+def _owner_password():
+    pw = os.environ.get("OWNER_PASSWORD")
+    if not pw:
+        try:
+            pw = st.secrets.get("owner_password")
+        except Exception:        # no secrets file
+            pw = None
+    return str(pw) if pw else None
+
+
+def _is_owner():
+    pw = _owner_password()
+    if pw is None:
+        return ct.storage_backend() == "csv"
+    return bool(st.session_state.get("bob_owner"))
+
+
+def _owner_signin():
+    """Sidebar-free sign-in box; sets session_state['bob_owner']."""
+    pw = _owner_password()
+    if pw is None:
+        if ct.storage_backend() != "csv":
+            st.caption("👀 View-only. Picking is turned off because no owner "
+                       "password is configured.")
+        return
+    if st.session_state.get("bob_owner"):
+        c1, c2 = st.columns([4, 1])
+        c1.caption("🔓 Signed in as owner. You can lock picks.")
+        if c2.button("Sign out", key="owner_out"):
+            st.session_state["bob_owner"] = False
+            st.rerun()
+        return
+    with st.expander("🔑 Owner sign-in (picking is view-only for everyone else)"):
+        with st.form("owner_form", clear_on_submit=True):
+            entered = st.text_input("Owner password", type="password")
+            if st.form_submit_button("Sign in"):
+                if hmac.compare_digest(entered.encode(), pw.encode()):
+                    st.session_state["bob_owner"] = True
+                    st.rerun()
+                else:
+                    st.error("Wrong password.")
 
 
 def _day(d):
@@ -93,6 +145,10 @@ def _game_card(g, stats):
         badge.markdown(f"**{STATE_BADGE[g.state]}**")
         _stats_block(g, stats)
 
+        if g.state == "open" and not _is_owner():
+            st.caption("👀 View-only. Only the owner can pick. BOB's pick stays "
+                       "hidden until the owner locks in.")
+            return
         if g.state == "open":
             teams = [g.away, g.home]
             draft = g.draft_pick if g.draft_pick in teams else None
@@ -171,6 +227,8 @@ def render():
         "**tip-off**; a game you don't pick is dropped from both records. Results "
         "are scored automatically.")
 
+    _owner_signin()
+
     ok, hint = ct.check_storage()
     if not ok:
         st.error("**Can't reach the picks database, so the slate is paused.**  \n" + hint)
@@ -213,7 +271,7 @@ def render():
         st.markdown(f"**{n_open} game{'s' if n_open != 1 else ''} still open.** "
                     f"Next lock: {_when(nxt)}.")
         drafted = week[(week.state == "open") & week.draft_pick.notna()]
-        if len(drafted):
+        if len(drafted) and _is_owner():
             if st.button(f"🔒 Lock all saved drafts ({len(drafted)})", key="lock_drafts"):
                 n, errors = sc.lock_saved_drafts(week)
                 for e in errors:
