@@ -46,7 +46,7 @@ GitHub Action (bob-daily.yml, ~8 a.m. ET, Nov–Apr)
 ```
 
 The site never calls an API; it reads the committed files. Your Me-vs-BOB picks
-are the only thing written at runtime (Supabase, below).
+are the only thing written at runtime (Postgres, below).
 
 ## 🗂️ Project layout
 
@@ -83,28 +83,44 @@ Tests: `python -m pytest test_bob_daily.py test_season.py -q`,
 
 Main file `app.py`, Python 3.12 or 3.13 (3.14 wheels crash on boot). The app
 reads the committed `data/` files, so no keys are needed in the cloud except the
-optional Supabase URL below.
+optional database URL below.
 
-## 🗄️ Durable pick storage (Supabase)
+## 🗄️ Durable pick storage (Postgres)
 
 The **Me vs BOB** contest writes to a local CSV by default, which a cloud host
-wipes on restart. To make picks permanent, point the app at a free Supabase
-Postgres database:
+wipes on restart. To make picks permanent, point the app at any Postgres
+database. [Neon](https://neon.tech)'s free tier is the recommended host: its
+database sleeps when idle and wakes on the next connection, so it never needs
+restoring by hand. (Supabase's free tier also works, but pauses after a week
+without use.)
 
-1. Create a project at [supabase.com](https://supabase.com).
-2. **Project Settings → Database → Connection string → "Session pooler"** — copy
-   the URI (Streamlit Cloud can't reach the direct connection, which is IPv6-only)
-   and fill in your database password.
-3. Give the app the URL:
+1. Create a project at [neon.tech](https://neon.tech) and copy its connection
+   string (Dashboard → **Connect**). It looks like
+   `postgresql://<user>:<password>@ep-....neon.tech/neondb?sslmode=require`.
+2. Give the app the URL:
    - **Streamlit Cloud:** app **Settings → Secrets**, add
      ```toml
-     [supabase]
-     db_url = "postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres"
+     [database]
+     db_url = "postgresql://<user>:<password>@ep-....neon.tech/neondb?sslmode=require"
      ```
    - **Locally:** put the same block in `.streamlit/secrets.toml` (git-ignored), or
-     `export SUPABASE_DB_URL=...`.
-4. Reload the app. The first run creates the `contest_picks` table and its guard
-   trigger automatically; the Me vs BOB page says where picks live.
+     `export DATABASE_URL=...`.
+3. Reload the app. The first run creates the `contest_picks` table and its guard
+   trigger automatically.
+
+The older `[supabase] db_url` secret and `SUPABASE_DB_URL` env var still work;
+`[database]` / `DATABASE_URL` win if both are set.
+
+**Moving existing picks** (e.g. Supabase → Neon): restore the old project if it's
+paused, then copy both tables with ids and lock/settle timestamps unchanged. The
+script only reads the source, and refuses to write into a target that already
+has picks:
+
+```bash
+FROM_DB="postgresql://...old..." TO_DB="postgresql://...neon..." python scripts/copy_contest_db.py
+```
+
+Then swap the secret to the new URL.
 
 The database enforces the contest's integrity: lock timestamps are set by Postgres,
 locked fields (teams, both picks, lines) can't be edited, a pending game can be

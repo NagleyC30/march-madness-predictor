@@ -52,7 +52,7 @@ headline.
       check `logs\ratings_refresh.log`.
 - [ ] Run it again without dry run, and with *Also build next week's slate* ticked
       to get a Me-vs-BOB slate before Sunday.
-- [ ] (Optional) Supabase URL in Streamlit secrets so Me-vs-BOB picks survive
+- [ ] (Optional) Postgres URL (Neon) in Streamlit secrets so Me-vs-BOB picks survive
       redeploys (README → Durable pick storage).
 
 ## Known risks
