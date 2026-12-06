@@ -1,0 +1,11 @@
+slate_id,season,week_start,week_end,game_id,date,home,away,neutral,game_type,model_p_home,model_pick,model_prob_pick,entropy_bits,home_barthag_rank,away_barthag_rank,tip_et,generated_utc,model_training_data,ratings_as_of
+2027_2026-12-07,2027,2026-12-07,2026-12-13,cbbd:375691,2026-12-07,Iowa,Indiana,False,conf,0.5837,Iowa,0.5837,0.9797,31,22,07:00 PM,2026-12-06T16:27:14+00:00,point-in-time,2026-12-06
+2027_2026-12-07,2027,2026-12-07,2026-12-13,cbbd:375713,2026-12-08,Minnesota,Illinois,False,conf,0.341,Illinois,0.659,0.9258,46,2,07:00 PM,2026-12-06T16:27:14+00:00,point-in-time,2026-12-06
+2027_2026-12-07,2027,2026-12-07,2026-12-13,cbbd:373104,2026-12-09,Pittsburgh,West Virginia,True,nonconf,0.405,West Virginia,0.595,0.9738,44,28,06:00 PM,2026-12-06T16:27:14+00:00,point-in-time,2026-12-06
+2027_2026-12-07,2027,2026-12-07,2026-12-13,cbbd:375742,2026-12-09,Rutgers,Michigan,False,conf,0.4881,Michigan,0.5119,0.9996,64,30,06:30 PM,2026-12-06T16:27:14+00:00,point-in-time,2026-12-06
+2027_2026-12-07,2027,2026-12-07,2026-12-13,cbbd:375743,2026-12-09,Maryland,Michigan St.,False,conf,0.4219,Michigan St.,0.5781,0.9823,71,17,08:30 PM,2026-12-06T16:27:14+00:00,point-in-time,2026-12-06
+2027_2026-12-07,2027,2026-12-07,2026-12-13,cbbd:375744,2026-12-09,BYU,Utah St.,False,nonconf,0.6161,BYU,0.6161,0.9608,25,24,10:00 PM,2026-12-06T16:27:14+00:00,point-in-time,2026-12-06
+2027_2026-12-07,2027,2026-12-07,2026-12-13,cbbd:373143,2026-12-12,Alabama,St. John's,True,nonconf,0.3856,St. John's,0.6144,0.9619,39,8,03:30 PM,2026-12-06T16:27:14+00:00,point-in-time,2026-12-06
+2027_2026-12-07,2027,2026-12-07,2026-12-13,cbbd:373140,2026-12-12,Texas,Miami FL,True,nonconf,0.4975,Miami FL,0.5025,1.0,15,6,05:30 PM,2026-12-06T16:27:14+00:00,point-in-time,2026-12-06
+2027_2026-12-07,2027,2026-12-07,2026-12-13,cbbd:373130,2026-12-12,Connecticut,Kansas,False,nonconf,0.6147,Connecticut,0.6147,0.9617,14,4,08:00 PM,2026-12-06T16:27:14+00:00,point-in-time,2026-12-06
+2027_2026-12-07,2027,2026-12-07,2026-12-13,cbbd:375869,2026-12-13,Texas Tech,USC,True,nonconf,0.5008,Texas Tech,0.5008,1.0,11,26,02:00 PM,2026-12-06T16:27:14+00:00,point-in-time,2026-12-06
