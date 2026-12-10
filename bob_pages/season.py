@@ -4,6 +4,7 @@
 # the daily GitHub Action (bob_daily.py). Predictions are frozen the morning of
 # each game, before tip-off, so this is an honest out-of-sample record.
 
+import os
 from datetime import datetime, timedelta
 
 import altair as alt
@@ -13,8 +14,10 @@ import streamlit as st
 import bob_daily as bd
 import branding as brand
 import cbbd
+import game_model as gm
 import season_stats as ss
 import slate_contest as sc
+import team_stats as ts
 
 
 def _pct(x):
@@ -29,6 +32,120 @@ def _hidden_slate_games(today):
         return set()
     locked = [sc.is_locked(d, t) for d, t in zip(slates["date"], slates["tip_et"])]
     return set(slates.loc[[not x for x in locked], "game_id"])
+
+
+@st.cache_data
+def _ratings():
+    return gm.load_ratings()
+
+
+@st.cache_data
+def _load_history(path, mtime):         # mtime: reload when the file changes
+    return ts.load_history(path)
+
+
+def _history():
+    path = ts.HISTORY_FILE
+    return _load_history(path, os.path.getmtime(path) if os.path.exists(path) else 0)
+
+
+def _team_lookup(live, history, ratings, season):
+    """Search a team, then show BOB's record in its games: this season and the
+    previous 3 / 5 / 10 seasons when the backtest covers them."""
+    st.subheader("Team lookup")
+    st.markdown("How good is BOB at calling one team's games? Pick a team and "
+                "search. Past seasons come from the point-in-time backtest (each "
+                "game predicted with only the ratings that existed that morning).")
+    teams = sorted(ratings.loc[ratings["YEAR"] == season, "TEAM"].unique())
+    if not teams:
+        st.caption("No teams rated for this season yet.")
+        return
+    c1, c2 = st.columns([4, 1], vertical_alignment="bottom")
+    pick = c1.selectbox("Team", teams, index=None, placeholder="Type a team name…",
+                        key="team_lookup_choice")
+    if c2.button("🔍 Search", width="stretch", disabled=pick is None,
+                 key="team_lookup_search"):
+        st.session_state["team_lookup"] = pick
+    team = st.session_state.get("team_lookup")
+    if not team:
+        return
+
+    rec = ts.team_record(live, history, team, season)
+    conf = ratings.loc[(ratings["YEAR"] == season) & (ratings["TEAM"] == team), "CONF"]
+    st.markdown(f"#### {team}" + (f" · {conf.iloc[0]}" if len(conf) else ""))
+    rows = []
+    for r in rec.itertuples():
+        if not r.available:
+            rows.append({"Period": r.period, "Games": "—", "BOB record": "Not available",
+                         "Accuracy": "—", "BOB's projected W–L": "—",
+                         "Actual W–L": "—", "Betting favorite": "—"})
+            continue
+        n = int(r.n)
+        rows.append({
+            "Period": r.period, "Games": str(n),
+            "BOB record": f"{int(r.right)}–{int(r.wrong)}" if n else "No games",
+            "Accuracy": _pct(r.accuracy),
+            "BOB's projected W–L": f"{int(r.picked_w)}–{n - int(r.picked_w)}" if n else "—",
+            "Actual W–L": f"{int(r.actual_w)}–{n - int(r.actual_w)}" if n else "—",
+            "Betting favorite": _pct(r.market_accuracy) if r.market_n else "—",
+        })
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch",
+                 column_config={"Betting favorite": st.column_config.TextColumn(
+                     help="How often the betting favorite won the same games "
+                          "(live season only: no lines for past regular seasons).")})
+    notes = ["*Projected W–L* counts the games BOB picked this team to win. "
+             "Only D1-vs-D1 games are scored."]
+    if history.empty:
+        notes.append("Past seasons aren't loaded yet: run `python backtest_pit.py` "
+                     "(needs `data/games_pit.csv`) and commit "
+                     f"`{ts.HISTORY_FILE}`.")
+    elif not rec["available"].all():
+        yrs = sorted(history["season"].unique())
+        notes.append(f"The backtest covers {yrs[0] - 1}–{str(yrs[-1])[-2:]} only, so "
+                     "longer windows show *Not available*.")
+    st.caption(" ".join(notes))
+
+
+def _conference_breakdown(live, history, ratings, season):
+    """Every conference's record: all games with a member, and conference games."""
+    st.subheader("By conference")
+    options = [label for label, g in ts.periods(live, history, season) if g is not None]
+    frames = dict((label, g) for label, g in ts.periods(live, history, season))
+    period = st.radio("Period", options, horizontal=True, key="conf_period")
+    games = ts.add_conferences(frames[period], ratings)
+    tbl = ts.conference_table(games)
+    if tbl.empty:
+        st.caption("No finished games in this period yet.")
+        return
+    highlight = st.session_state.get("team_lookup")
+    hconf = ratings.loc[(ratings["YEAR"] == season) & (ratings["TEAM"] == highlight), "CONF"]
+    hconf = hconf.iloc[0] if len(hconf) else None
+    view = pd.DataFrame({
+        "Conference": [f"▶ {c}" if c == hconf else c for c in tbl["conference"]],
+        "All games": tbl["all_n"],
+        "BOB right (all)": tbl["all_right"],
+        "BOB accuracy (all)": tbl["all_acc"] * 100,
+        "Conf games": tbl["conf_n"],
+        "BOB right (conf)": tbl["conf_right"],
+        "BOB accuracy (conf)": tbl["conf_acc"] * 100,
+    })
+    cfg = {c: st.column_config.NumberColumn(format="%.1f%%")
+           for c in ("BOB accuracy (all)", "BOB accuracy (conf)", "Betting favorite (all)")}
+    if period == "This season":
+        view.insert(4, "Betting favorite (all)", tbl["all_market_acc"] * 100)
+    st.dataframe(view, hide_index=True, width="stretch", column_config=cfg)
+    st.caption("*All games*: any game with a member, counted once even when both "
+               "teams are in the conference. *Conf games*: both teams in the "
+               "conference. Membership is by season, so realignment is handled."
+               + (f" ▶ marks {highlight}'s conference." if hconf else ""))
+
+
+def _team_and_conference(df, season):
+    ratings = _ratings()
+    live = ts.from_live(df)
+    history = _history()
+    _team_lookup(live, history, ratings, season)
+    _conference_breakdown(live, history, ratings, season)
 
 
 def _matchup(r):
@@ -111,6 +228,7 @@ def render():
             st.caption(f"Today's picks use Barttorvik ratings as of {', '.join(as_of)}.")
 
     if not n_final:
+        _team_and_conference(df, season)
         return
 
     # ── Accuracy by week ─────────────────────────────────────────────────
@@ -153,6 +271,8 @@ def render():
                       zip(recent["home_points"].astype(int), recent["away_points"].astype(int))],
             "": ["✅" if p == w else "❌" for p, w in zip(recent["bob_pick"], recent["winner"])],
         }), hide_index=True, width="stretch")
+
+    _team_and_conference(df, season)
 
     with st.expander("Is BOB's confidence honest? (calibration and game type)"):
         cal = ss.calibration(df)

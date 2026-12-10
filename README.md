@@ -22,7 +22,7 @@ the setup checklist.
 
 | Page | What it does |
 |---|---|
-| **This Season** | BOB's live record vs baselines, today's picks, week-by-week accuracy, calibration. |
+| **This Season** | BOB's live record vs baselines, today's picks, week-by-week accuracy, calibration, a team lookup (BOB's record in one team's games this season and the previous 3 / 5 / 10 seasons) and a by-conference table. |
 | **Predict** | Any two teams, any season, home or neutral (tournament games are neutral). |
 | **Me vs BOB** | Each Sunday, 10 games for the week. Pick blind before tip-off, then BOB's pick is revealed. Scored automatically. |
 | **Track Record** | The backtest, the model study (6 algorithms, 5 training windows: why one model), and how it works. |
@@ -57,9 +57,10 @@ are the only thing written at runtime (Postgres, below).
 | `bob_daily.py` | The daily job: ratings → settle → freeze → weekly slate. |
 | `cbbd.py` | CollegeBasketballData.com client + CBBD→Barttorvik team-name matcher. |
 | `season_stats.py` | Scores the live predictions vs baselines (pure pandas). |
+| `team_stats.py` | BOB's record by team and by conference, live season + point-in-time backtest (pure pandas). |
 | `game_model.py` | **The** BOB model: gradient boosting on rating differences + home court. |
 | `slate.py` / `slate_contest.py` / `contest.py` | Slate selection, contest rules, pick storage. |
-| `fetch_data.py`, `backtest_pit.py` | Historical games + the point-in-time backtest. |
+| `fetch_data.py`, `backtest_pit.py` | Historical games + the point-in-time backtest. `backtest_pit.py` also writes `data/game_backtest_pit_games.csv` (every scored game), which feeds the past-season team and conference records. Run it on your PC (`python fetch_data.py --pit 2015 2026`, then `python backtest_pit.py`) and commit that file. |
 | `mm_model.py`, `model_bakeoff.py`, `backtest_odds.py`, `betting_strategies.py`, … | The finished tournament/betting studies behind the Track Record and Betting Lab pages. |
 | `update_current_season.py` | Pulls this season's Barttorvik ratings into `data/ratings.csv` and date-stamps them. |
 | `scripts/refresh_ratings.ps1`, `scripts/install_ratings_task.ps1` | The PC side: daily ratings refresh as a Windows scheduled task. |
