@@ -9,6 +9,9 @@
 # data/ratings.csv. Writes small aggregate CSVs the dashboard reads:
 #   data/game_backtest_pit_summary.csv   per (season, game_type), both methods
 #   data/game_backtest_pit_meta.csv      headline metrics + the gap
+#   data/game_backtest_pit_games.csv     every scored game with BOB's point-in-time
+#                                        P(home win): feeds the This Season page's
+#                                        team and conference records for past years
 #
 # Usage:  python backtest_pit.py
 
@@ -28,6 +31,7 @@ KEY = ["YEAR", "DATE", "HOME", "AWAY"]
 # point-in-time coverage is partial and biased toward late games. Only compare
 # on seasons where snapshots cover most of the schedule.
 COVERAGE_MIN = 0.85
+GAMES_OUT = "game_backtest_pit_games.csv"
 
 
 def _aligned_datasets():
@@ -83,7 +87,8 @@ def _walk_forward(pit, agg, features):
         p_pit = m_pit.predict_proba(pit.loc[te, cols].values)[:, ip]
         p_agg = m_agg.predict_proba(agg.loc[te, cols].values)[:, ia]
 
-        part = pit.loc[te, ["YEAR", "GAME_TYPE", "NEUTRAL", gm.TARGET]].copy()
+        part = pit.loc[te, ["YEAR", "DATE", "HOME", "AWAY", "GAME_TYPE", "NEUTRAL",
+                            gm.TARGET]].copy()
         part["P_PIT"] = p_pit
         part["P_AGG"] = p_agg
         parts.append(part)
@@ -120,6 +125,15 @@ def _summary(preds):
     }).reset_index()
 
 
+def _per_game(preds):
+    """The point-in-time prediction for every scored game, kept small: only what
+    team_stats.py needs to rebuild a team's or conference's record."""
+    out = preds[["YEAR", "DATE", "HOME", "AWAY", "GAME_TYPE", "NEUTRAL"]].copy()
+    out["P_HOME"] = preds["P_PIT"].round(4)
+    out[gm.TARGET] = preds[gm.TARGET].astype(int)
+    return out.sort_values(["YEAR", "DATE", "HOME"]).reset_index(drop=True)
+
+
 def build():
     print("Aligning point-in-time and season-aggregate game sets…", flush=True)
     pit, agg, features = _aligned_datasets()
@@ -144,6 +158,7 @@ def build():
     _summary(preds).to_csv(
         os.path.join(DATA_DIR, "game_backtest_pit_summary.csv"), index=False)
     meta.to_csv(os.path.join(DATA_DIR, "game_backtest_pit_meta.csv"), index=False)
+    _per_game(preds).to_csv(os.path.join(DATA_DIR, GAMES_OUT), index=False)
 
     m = meta.iloc[0]
     print(f"\nCompared on {int(m['n_games']):,} games, "
