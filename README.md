@@ -60,7 +60,7 @@ are the only thing written at runtime (Postgres, below).
 | `team_stats.py` | BOB's record by team and by conference, live season + point-in-time backtest (pure pandas). |
 | `game_model.py` | **The** BOB model: gradient boosting on rating differences + home court. |
 | `slate.py` / `slate_contest.py` / `contest.py` | Slate selection, contest rules, pick storage. |
-| `fetch_data.py`, `backtest_pit.py` | Historical games + the point-in-time backtest. `backtest_pit.py` also writes `data/game_backtest_pit_games.csv` (every scored game), which feeds the past-season team and conference records. Run it on your PC (`python fetch_data.py --pit 2011 2026`, then `python backtest_pit.py`) and commit that file. |
+| `fetch_data.py`, `backtest_pit.py` | Historical games + the point-in-time backtest. `backtest_pit.py` also writes `data/game_backtest_pit_games.csv` (every scored game), which feeds the past-season team and conference records. Run it on your PC (`python fetch_data.py --pit 2015 2026`, then `python backtest_pit.py`) and commit that file. |
 | `mm_model.py`, `model_bakeoff.py`, `backtest_odds.py`, `betting_strategies.py`, … | The finished tournament/betting studies behind the Track Record and Betting Lab pages. |
 | `update_current_season.py` | Pulls this season's Barttorvik ratings into `data/ratings.csv` and date-stamps them. |
 | `scripts/refresh_ratings.ps1`, `scripts/install_ratings_task.ps1` | The PC side: daily ratings refresh as a Windows scheduled task. |

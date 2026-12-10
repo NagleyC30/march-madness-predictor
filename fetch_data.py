@@ -24,7 +24,7 @@
 #   python fetch_data.py 2024           # one year
 #   python fetch_data.py 2015 2024      # inclusive range 2015..2024
 #   python fetch_data.py --pit 2024     # point-in-time table (data/games_pit.csv)
-#   python fetch_data.py --pit 2011 2026
+#   python fetch_data.py --pit 2015 2026   # the backtest's seasons (2015–17 train only)
 #
 # Point-in-time uses barttorvik.com's daily "time machine" snapshots (from ~2011)
 # to attach each game the ratings that existed before it — see the section below.
@@ -183,7 +183,8 @@ def parse_super_sked(year):
 
 def _download_timemachine(date_str):
     """Fetch one snapshot ('YYYYMMDD'). Returns a list of team records, or None
-    if that date has no snapshot (404). Caches the gzip locally."""
+    if that date has no snapshot (404, or 410 for snapshots Barttorvik has
+    retired, e.g. the 2010–11 season). Caches the gzip locally."""
     os.makedirs(TIMEMACHINE_CACHE, exist_ok=True)
     cache_path = os.path.join(TIMEMACHINE_CACHE, f"{date_str}.json.gz")
     if os.path.exists(cache_path):
@@ -205,7 +206,7 @@ def _download_timemachine(date_str):
                 f.write(raw)
             return data
         except HTTPError as e:
-            if e.code == 404:
+            if e.code in (404, 410):     # no snapshot / permanently gone: no retry
                 return None
             last_err = e
             time.sleep(1.5 * (attempt + 1))

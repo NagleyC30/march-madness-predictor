@@ -5,7 +5,7 @@
 # season). The accuracy/Brier gap is exactly how much the season-aggregate
 # leakage flatters the numbers.
 #
-# Needs data/games_pit.csv (python fetch_data.py --pit 2011 2026) and
+# Needs data/games_pit.csv (python fetch_data.py --pit 2015 2026) and
 # data/ratings.csv. Writes small aggregate CSVs the dashboard reads:
 #   data/game_backtest_pit_summary.csv   per (season, game_type), both methods
 #   data/game_backtest_pit_meta.csv      headline metrics + the gap
