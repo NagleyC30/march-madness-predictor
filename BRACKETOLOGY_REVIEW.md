@@ -160,6 +160,8 @@ ranks):
 - Top-10 offense + defense + overall flag (the immunity rule) and a
   conference-tournament champion flag.
 
+**Upset quotas: done** (section 7). They now come from rating gaps, not seed history.
+
 Then test **(a)** the CIS rule exactly as written, back-scored on 2008–2026, and
 **(b)** the same signals as model features. Compare on Brier score, bracket
 points (ESPN scoring) and betting results against real lines.
@@ -305,3 +307,62 @@ Sources: [Kaggle MMLM 2026 guide](https://qrytics.github.io/cmuMarchMadness-ML/k
 [NCAA: how the 2027 expanded tournament will work](https://www.ncaa.com/news/basketball-men/article/2026-05-07/how-2027-expanded-ncaa-tournament-and-march-madness-brackets-will-work),
 [Yahoo Sports: how the 76-team tournament will work](https://sports.yahoo.com/mens-college-basketball/article/march-madness-heres-how-the-new-76-team-ncaa-tournament-will-work-195212025.html),
 [Yardbarker: expansion to 76 teams](https://www.yardbarker.com/college_basketball/articles/ncaa_mens_basketball_tournament_expands_to_76_teams_for_2027/s1_17668_44510335)
+
+## 7. Phase 1: upset quotas recalculated (2026-12-13)
+
+`upset_quotas.py` replaces the fixed CIS quotas with a quota computed from each
+year's field. An upset is the worse seed winning, as in the CIS sheet (8/9 and
+7/10 games count).
+
+**How it works**
+1. P(better seed wins) = logistic(rating gap), fit only on earlier
+   tournaments. Barttorvik's BADJ EM edged KenPom's KADJ EM (walk-forward log
+   loss 0.540 vs 0.545).
+2. The year's 64-team bracket (after the play-ins) is simulated 20,000 times.
+   The average number of upsets per round is the quota. The 10th–90th
+   percentile range shows how much a year can swing.
+
+**What our 2008–2026 data shows:** 8.9 upsets a year in the round of 64, 4.1
+in the round of 32, 2.7 in the Sweet 16 and 1.7 in the Elite Eight. The CIS
+numbers are 7.45 / 2.88 / 0.68 / 0.35. The round-of-64 gap is plausible as
+history, but **0.68 and 0.35 are far below what we count** (2026 alone had 3
+and 1). The CIS sheet probably counts later-round upsets differently, for
+example only by seed-line gaps or only certain matchups. Worth checking
+`Overall Upset Data` before using those two numbers again.
+
+**Backtest, 2011–2026** (mean absolute error in upsets per round; lower is
+better):
+
+| Round | Actual avg | Rating quota avg | MAE rating quota | MAE CIS fixed | MAE seed avg (2008 on, walk-forward) | Actual inside 10–90% band |
+|---|---|---|---|---|---|---|
+| R64 | 8.9 | 7.9 | 2.01 | 2.12 | 2.00 | 87% |
+| R32 | 4.2 | 4.8 | 1.17 | 1.69 | 1.26 | 93% |
+| S16 | 2.8 | 2.6 | 1.31 | 2.30 | 1.43 | 73% |
+| E8 | 1.8 | 1.4 | 1.01 | 1.54 | 1.09 | 87% |
+
+- The rating quota **beats the fixed CIS numbers in every round**. It ties
+  a plain seed average from our own data in the round of 64 and is slightly
+  better in later rounds.
+- Most of the year-to-year swing is luck. The rating quota correlates only
+  0.2–0.4 with the real count, so a quota is a central guess, not a forecast
+  of the exact number.
+- **Check against betting lines (round of 64, 2013–2026):** the market expected
+  106 upsets, the rating model 100, and there were 114. The rating model tracks
+  the market year by year (correlation 0.94) but is a little too confident in
+  favorites. Field ratings are end-of-season numbers that may include the
+  tournament, but the market comparison shows that doesn't make the model look
+  better than it is.
+
+**2026 example:** quotas 6.1 / 4.6 / 2.5 / 1.3 vs the real 8 / 4 / 3 / 1.
+
+**Why use it for 2027:** with 76 teams, every 16 seed, two 15s and most 10–12s
+come through the Opening Round, so the seed lines change meaning and a seed
+average goes stale. The rating quota reads the actual teams.
+
+After the Opening Round (before the freeze), run:
+
+    python upset_quotas.py --year 2027
+
+It writes `data/upset_quotas_2027.csv`. Pass `--play-in-winners` if the field
+file doesn't mark the Opening Round losers yet. The backtest outputs are in
+`data/upset_quotas_{backtest,summary,market}.csv`.
