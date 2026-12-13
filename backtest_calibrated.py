@@ -63,7 +63,7 @@ def main():
     all_rows, tour_years = mm.build_all_matchups(df)
 
     lookup = bo.load_odds_lookup()
-    odds_years = sorted(set(fo.AVAILABLE_YEARS) & set(tour_years))
+    odds_years = sorted(set(bo.odds_years()) & set(tour_years))
     print(f"Calibrated real-odds backtest over {odds_years}")
     print(f"Windows: {list(mm.TRAINING_WINDOWS.keys())} "
           f"({CAL_METHOD}, cv={CAL_CV})\n")

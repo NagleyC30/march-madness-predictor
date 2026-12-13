@@ -23,7 +23,7 @@
 #
 # Only games with a real, matchable line are bettable; the rest are reported as
 # `no_odds` (and `no_spread` when a flip has no spread) so coverage stays honest.
-# Odds exist for tournaments 2008-2019 and 2021 (see fetch_odds.AVAILABLE_YEARS).
+# Odds: SBR archive for 2008-2019 and 2021, CBBD for 2022 on (see load_lines).
 #
 # Output (committed, consumed by app.py):
 #   data/betting_simulation_real.csv       moneyline strategy, per window/year/threshold
@@ -54,12 +54,38 @@ SPREAD_ODDS = -110
 # pair that met more than once inside the window, keep the LATEST meeting (the
 # NCAA game, which follows the conference finals).
 TOURNEY_MMDD_MIN = 310
+# First tournament priced from CBBD instead of the SBR archive (which ends 2021).
+CBBD_FROM = 2022
 
 
 def _mmdd(date_str):
     """'2019-04-06' -> 406."""
     _, m, d = date_str.split("-")
     return int(m) * 100 + int(d)
+
+
+def load_lines():
+    """Real closing lines for every tournament year we have: the SBR archive
+    (data/odds.csv, 2008-2021) and, from CBBD_FROM on, CBBD's tournament lines
+    (data/lines_cbbd_tourney.csv, fetch_cbb_lines.py --tourney). On the 2013-21
+    overlap the two agree to a median 0.5 pts on the spread and predict margins
+    equally well, so the SBR years are kept as they were. CBBD games whose spread
+    and moneyline disagree on the favorite (LINE_CONFLICT) are dropped."""
+    sbr = pd.read_csv(os.path.join(DATA_DIR, "odds.csv"))
+    sbr = sbr[sbr["YEAR"] < CBBD_FROM].assign(SOURCE="sbr")
+    path = os.path.join(DATA_DIR, "lines_cbbd_tourney.csv")
+    if not os.path.exists(path):
+        return sbr
+    cb = pd.read_csv(path)
+    cb = cb[(cb["YEAR"] >= CBBD_FROM) & ~cb["LINE_CONFLICT"]].assign(SOURCE="cbbd")
+    return pd.concat([sbr, cb[[c for c in cb.columns if c in sbr.columns
+                               or c.startswith("SPREAD_PRICE")]]],
+                     ignore_index=True)
+
+
+def odds_years():
+    """Tournament years with real lines."""
+    return sorted(int(y) for y in load_lines()["YEAR"].unique())
 
 
 def load_odds_lookup():
@@ -69,15 +95,16 @@ def load_odds_lookup():
          'spread_price': {key: american_price}, 'score': {key: score}}
     Missing spread/price/score cells are simply absent from their sub-dict; when a
     spread has no real price the flip strategy falls back to -110."""
-    odds = pd.read_csv(os.path.join(DATA_DIR, "odds.csv"))
+    odds = load_lines()
     has_spread_price = {"SPREAD_PRICE_AWAY", "SPREAD_PRICE_HOME"}.issubset(odds.columns)
     odds["MMDD"] = odds["DATE"].map(_mmdd)
     odds = odds[odds["MMDD"] >= TOURNEY_MMDD_MIN].sort_values(["YEAR", "DATE"])
     lookup = {}
     for r in odds.itertuples(index=False):
         key = (int(r.YEAR), frozenset((r.AWAY_KEY, r.HOME_KEY)))
-        game = {"ml": {r.AWAY_KEY: int(r.ML_AWAY), r.HOME_KEY: int(r.ML_HOME)},
-                "spread": {}, "spread_price": {}, "score": {}}
+        game = {"ml": {}, "spread": {}, "spread_price": {}, "score": {}}
+        if pd.notna(r.ML_AWAY) and pd.notna(r.ML_HOME):
+            game["ml"] = {r.AWAY_KEY: int(r.ML_AWAY), r.HOME_KEY: int(r.ML_HOME)}
         if pd.notna(r.SPREAD_AWAY) and pd.notna(r.SPREAD_HOME):
             game["spread"] = {r.AWAY_KEY: float(r.SPREAD_AWAY),
                               r.HOME_KEY: float(r.SPREAD_HOME)}
@@ -237,15 +264,15 @@ def main():
     all_rows, tour_years = mm.build_all_matchups(df)
 
     lookup = load_odds_lookup()
-    odds_years = sorted(set(fo.AVAILABLE_YEARS) & set(tour_years))
-    print(f"Real-odds backtest over {odds_years}")
+    lined = sorted(set(odds_years()) & set(tour_years))
+    print(f"Real-odds backtest over {lined}")
     print(f"Windows: {list(mm.TRAINING_WINDOWS.keys())}\n")
 
     ml_rows, flip_rows, game_rows = [], [], []
-    total = len(mm.TRAINING_WINDOWS) * len(odds_years)
+    total = len(mm.TRAINING_WINDOWS) * len(lined)
     done = 0
     for window_name, window_size in mm.TRAINING_WINDOWS.items():
-        for test_year in odds_years:
+        for test_year in lined:
             done += 1
             train_years = mm.get_train_years_for_window(
                 tour_years, test_year, window_size)
