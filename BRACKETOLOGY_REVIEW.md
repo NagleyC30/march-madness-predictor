@@ -172,10 +172,59 @@ points (ESPN scoring) and betting results against real lines.
 - Add ESPN-style scoring (a pick counts when that team wins the round) next to
   the current cascade scorer, which almost never credits the final.
 
-### Phase 4 — March 2027
-- Freeze **four brackets** before the first round: Chalk, CIS, AI and BOB v2.
-  Score them automatically from CBBD finals (`fetch_tourney_results.py`).
-- Fill 2027 `ROUND` with `fetch_tourney_results.py --fill 2027` afterwards.
+### Phase 4 — March 2027 (the first 76-team tournament)
+- **Selection Sunday:** add the 76 field rows to `KenPom Barttorvik.csv`, with
+  each Opening Round pair under the seed and region of the slot its winner
+  fills. Number the regions so 1st plays 2nd and 3rd plays 4th in the Final
+  Four. `predict_all_windows.py` runs `check_field()` first and stops if the
+  field doesn't fit.
+- Run `predict_all_windows.py` (and `precompute.py`): they predict the 12
+  Opening Round games first (`bracket_all_windows_play_in.csv`), then the
+  64-team bracket.
+- **Freeze before March 16** (the Opening Round), or at the latest before the
+  round of 64 on March 18–19, after filling in the Opening Round winners.
+  Freeze **four brackets**: Chalk, CIS, AI and BOB v2.
+- After the final: `fetch_tourney_results.py --fill 2027` (handles 75 games).
+
+## 6. The 76-team tournament (2027)
+
+**What changes** (NCAA, announced May 7, 2026): the field goes from 68 to **76
+teams** (32 automatic, 44 at-large). A **12-game Opening Round** on March 16–17
+replaces the 4-game First Four. It's played by the 12 lowest-seeded automatic
+qualifiers (they fill the four 16 lines and two of the 15s) and the 12
+lowest-seeded at-large teams (mostly the 10–12 lines), with no crossover between
+the two groups. The round of 64 onward is unchanged.
+
+**What I changed in the model (2026-12-13)**
+- **Play-in games are now predicted.** Before, an unplayed play-in slot just took
+  whichever team was listed first in the data file. That touched 4 slots a year;
+  in 2027 it would touch 12 of the 64. `mm_model.resolve_play_in()` predicts each
+  unplayed play-in (`pair_win_prob`, symmetric in the two teams) and uses the
+  real winner once it's played, so past brackets are unchanged.
+- `check_field()` validates a field (4 regions × seeds 1–16, at most two teams per
+  slot, 64 + play-in teams) before any forecast.
+- `fetch_tourney_results.py` finds play-ins as "the first (games − 63) games"
+  instead of "same seed", so a 15-vs-16 automatic-qualifier game also works.
+- `test_expanded_field.py` runs a synthetic 76-team field through simulation and
+  results.
+
+**What doesn't need to change**
+- BOB's model features are ratings, not seeds (SEED isn't a feature), so a
+  weaker 11 or 12 line shows up through the ratings automatically.
+- **No fatigue or momentum adjustment for play-in winners.** Since 2013, First
+  Four winners lost their next game by 14.5 points on average and were 14.5-point
+  underdogs: they covered 24 of 49. The market prices them correctly.
+- The daily job already predicts every scheduled CBBD game, so the 12 Opening
+  Round games get frozen and scored like any other.
+
+**What it means for the bracket strategy (Phases 1 and 3)**
+- **Seed-based history goes stale.** The CIS upset quotas (e.g. 7.45 first-round
+  upsets) come from 1985–2025 seed lines. In 2027 the 10–12 lines hold eight more
+  bubble at-large teams, and every 16 and two 15s will have already played.
+  Re-derive the quotas from rating gaps (model probabilities), not seed numbers.
+- The Opening Round is 12 new games to pick and bet. The First Four history is
+  small (about 60 games since 2011, 50 with lines), so treat early results as
+  noise.
 
 **What to measure:** BOB v2 vs v1 on the 2008–2026 walk-forward (Brier score,
 bracket points) and closing-line value on real lines. Accuracy alone won't
@@ -235,4 +284,7 @@ proper re-test of its "+17% ATS"), `python backtest.py`, `python backtest_pit.py
 Sources: [Kaggle MMLM 2026 guide](https://qrytics.github.io/cmuMarchMadness-ML/kaggle-submit.html),
 [Massey ordinals overview](https://ncaa-predictions.pages.dev/data),
 [Warren Nolan NET team sheets](https://www.warrennolan.com/basketball/2020/net-nitty-team2),
-[hoopR docs](https://www.rdocumentation.org/packages/hoopR/versions/3.1.0)
+[hoopR docs](https://www.rdocumentation.org/packages/hoopR/versions/3.1.0),
+[NCAA: how the 2027 expanded tournament will work](https://www.ncaa.com/news/basketball-men/article/2026-05-07/how-2027-expanded-ncaa-tournament-and-march-madness-brackets-will-work),
+[Yahoo Sports: how the 76-team tournament will work](https://sports.yahoo.com/mens-college-basketball/article/march-madness-heres-how-the-new-76-team-ncaa-tournament-will-work-195212025.html),
+[Yardbarker: expansion to 76 teams](https://www.yardbarker.com/college_basketball/articles/ncaa_mens_basketball_tournament_expands_to_76_teams_for_2027/s1_17668_44510335)

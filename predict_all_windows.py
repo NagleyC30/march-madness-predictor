@@ -44,7 +44,9 @@ def predict_bracket(df, features, all_rows, tour_years, target_year, window_name
     model, model_name, cv = mm.train_best_model(df_train, features)
 
     df_target = df[df["YEAR"] == target_year]
-    pred_rows = mm.simulate_full_bracket(df_target, model, target_year, features)
+    play_in = []
+    pred_rows = mm.simulate_full_bracket(df_target, model, target_year, features,
+                                         play_in_rows=play_in)
 
     out = pd.DataFrame(pred_rows)
     cat = pd.CategoricalDtype(mm.ALL_ROUND_NAMES, ordered=True)
@@ -58,7 +60,10 @@ def predict_bracket(df, features, all_rows, tour_years, target_year, window_name
     out["MODEL"] = model_name
     out["CV_SCORE"] = round(cv, 4)
     out["N_TRAIN_YEARS"] = len(train_years)
-    return out, model_name
+    play_in = pd.DataFrame(play_in)
+    if not play_in.empty:
+        play_in.insert(0, "WINDOW", window_name)
+    return out, model_name, play_in
 
 
 def main(target_year=None):
@@ -79,14 +84,26 @@ def main(target_year=None):
               f"Available forecast fields: {candidates or 'none'}.")
         return
 
+    problems = mm.check_field(df[df["YEAR"] == target_year])
+    if problems:
+        print(f"The {target_year} field doesn't look like a bracket yet:")
+        for p in problems:
+            print("  -", p)
+        print("Fix the field rows in KenPom Barttorvik.csv (each play-in pair goes "
+              "under the seed and region of the slot its winner fills).")
+        return
+    print("Reminder: regions are paired in the Final Four by QUAD NO order "
+          "(1st vs 2nd, 3rd vs 4th). Number the regions to match the official "
+          "bracket.")
     print(f"Applying every training window to the {target_year} bracket "
           f"(forecast fields available: {candidates})\n")
 
-    parts, champions = [], []
+    parts, play_ins, champions = [], [], []
     for window_name in mm.TRAINING_WINDOWS:
-        out, model_name = predict_bracket(
+        out, model_name, play_in = predict_bracket(
             df, features, all_rows, tour_years, target_year, window_name)
         parts.append(out)
+        play_ins.append(play_in)
         champ = out[out["ROUND"] == "Championship"]
         f4 = out[out["ROUND"] == "F4"]
         champ_team = champ.iloc[0]["PRED_WINNER"] if not champ.empty else "—"
@@ -102,6 +119,10 @@ def main(target_year=None):
 
     all_brackets = pd.concat(parts, ignore_index=True)
     all_brackets.to_csv(os.path.join(OUT_DIR, "bracket_all_windows.csv"), index=False)
+    # Play-in predictions (First Four, or the 12-game Opening Round from 2027).
+    play_in_all = pd.concat(play_ins, ignore_index=True)
+    play_in_all.to_csv(os.path.join(OUT_DIR, "bracket_all_windows_play_in.csv"),
+                       index=False)
 
     # "Best" window = the one with the highest walk-forward accuracy, if that
     # summary exists; else fall back to all_prior. Only used to pick a default.
@@ -124,7 +145,8 @@ def main(target_year=None):
           .to_string(index=False))
     n_agree = pd.Series([c["champion"] for c in champions]).nunique()
     print(f"\n{n_agree} distinct champion(s) across the 5 windows.")
-    print(f"\nWrote data/bracket_all_windows.csv ({len(all_brackets)} rows).")
+    print(f"\nWrote data/bracket_all_windows.csv ({len(all_brackets)} rows) and "
+          f"data/bracket_all_windows_play_in.csv ({len(play_in_all)} play-in picks).")
 
 
 if __name__ == "__main__":

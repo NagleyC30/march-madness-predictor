@@ -13,8 +13,9 @@
 #
 # How a team's ROUND is worked out: count its wins outside the First Four. A
 # team that lost after w such wins went out at 64 / 2**w; six wins = champion.
-# A First Four game is a same-seed game where neither team has played yet (Final
-# Four and title games can be same-seed, but both teams have played by then).
+# Play-in games (column FIRST_FOUR: the First Four through 2026, the 12-game
+# Opening Round of the 76-team field from 2027) are the first len - 63 games;
+# their losers get 68. Run it after the tournament: it needs all 63 main games.
 #
 # Usage (needs a CBBD key, like the other fetchers — CBBD_API_KEY or .cbbd_key):
 #   python fetch_tourney_results.py --check 2008 2025   # derived ROUND == file?
@@ -82,7 +83,6 @@ def tidy_games(year, raw, teams):
     a wrong name would silently corrupt ROUND."""
     matcher = cbbd.TeamMatcher(set(teams["TEAM"]), HIST_ALIASES)
     seed = dict(zip(teams["TEAM"], teams["SEED"]))
-    seen = set()
     rows = []
     for g in sorted(raw, key=lambda g: g["startDate"]):
         a, b = matcher.match(g["homeTeam"]), matcher.match(g["awayTeam"])
@@ -101,12 +101,18 @@ def tidy_games(year, raw, teams):
             "TEAM_A": a, "SEED_A": int(seed[a]), "PTS_A": int(pa),
             "TEAM_B": b, "SEED_B": int(seed[b]), "PTS_B": int(pb),
             "WINNER": a if pa > pb else b,
-            "FIRST_FOUR": bool(seed[a] == seed[b] and a not in seen and b not in seen),
+            "FIRST_FOUR": False,              # set below
             "REGION_CBBD": _region(g.get("gameNotes")),
             "NO_CONTEST": nc,
             "NOTES": g.get("gameNotes", ""),
         })
-        seen.update((a, b))
+    # Play-in games (First Four 2011-2026, 4 games; Opening Round from 2027,
+    # 12 games) all come before the round of 64, and the main bracket is always
+    # 63 games, so the play-ins are the first len - 63 games. This doesn't rely on
+    # the two teams sharing a seed (2027's automatic-qualifier games may not).
+    n_play_in = max(len(rows) - 63, 0)
+    for r in rows[:n_play_in]:
+        r["FIRST_FOUR"] = True
     return pd.DataFrame(rows)
 
 

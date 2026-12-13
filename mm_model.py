@@ -80,6 +80,10 @@ def final_four_pairs(quads):
 SEED_PAIRS         = [(1, 16), (2, 15), (3, 14), (4, 13), (5, 12), (6, 11), (7, 10), (8, 9)]
 BRACKET_SEED_ORDER = [1, 16, 8, 9, 5, 12, 4, 13, 6, 11, 3, 14, 7, 10, 2, 15]
 ROUND_NAMES        = ['R64', 'R32', 'S16', 'E8']
+# Play-in games (First Four 2011-2026; 12-game Opening Round from 2027, when the
+# field grew to 76) are kept out of ALL_ROUND_NAMES: they aren't bracket-pool
+# rounds, and the models aren't trained on them.
+PLAY_IN_ROUND      = 'Opening Round'
 ALL_ROUND_NAMES    = ['R64', 'R32', 'S16', 'E8', 'F4', 'Championship']
 
 ROUND_LABELS = {
@@ -302,26 +306,107 @@ def predict_game_proba(team_a, seed_a, team_b, seed_b, df_features, model, featu
     return winner[0], winner[1], p_high
 
 
-def simulate_full_bracket(df_year_stats, model, year, features):
-    """Simulate a complete bracket for a given year's team stats."""
+def pair_win_prob(team_a, team_b, df_features, model, features):
+    """P(team_a beats team_b) for two teams on the same seed line (a play-in).
+
+    The model is trained on (higher seed - lower seed) feature differences, so
+    with equal seeds the order is arbitrary and the model isn't symmetric. Ask
+    both ways and average, so swapping the teams gives exactly 1 - p."""
+    _, _, p_ab = predict_game_proba(team_a, 1, team_b, 2, df_features, model, features)
+    _, _, p_ba = predict_game_proba(team_b, 1, team_a, 2, df_features, model, features)
+    return (p_ab + (1.0 - p_ba)) / 2.0
+
+
+def play_in_slots(region_df):
+    """{seed: two team rows} for every seed line in a region shared by two teams
+    (the First Four through 2026; the 12-game Opening Round from 2027). Each
+    play-in pair must be listed under the seed of the slot its winner fills."""
+    slots = {}
+    for seed, grp in region_df.groupby('SEED'):
+        if len(grp) > 2:
+            raise ValueError(
+                f"Region {region_df['QUAD NO'].iloc[0]}: {len(grp)} teams on seed "
+                f"{seed} ({', '.join(grp['TEAM'])}). A seed line holds one team, or "
+                f"two for a play-in game.")
+        if len(grp) == 2:
+            slots[int(seed)] = grp
+    return slots
+
+
+def resolve_play_in(region_df, model, df_features, features, year, region_name):
+    """Fill a region's 16 seed slots, deciding play-in games first.
+
+    Returns (seed_to_team, play_in_rows). A play-in that has been played (both
+    ROUND values filled in) uses the real winner (68 = lost the play-in). One
+    that hasn't is predicted with pair_win_prob. Before this, an unplayed play-in
+    slot just took whichever team was listed first in the data file."""
+    seed_to_team, rows = {}, []
+    slots = play_in_slots(region_df)
+    for seed, grp in region_df.groupby('SEED'):
+        seed = int(seed)
+        if seed not in slots:
+            seed_to_team[seed] = (grp.iloc[0]['TEAM'], seed)
+            continue
+        a, b = grp.iloc[0], grp.iloc[1]
+        p_a = pair_win_prob(a['TEAM'], b['TEAM'], df_features, model, features)
+        played = int(a['ROUND']) != 0 and int(b['ROUND']) != 0
+        if played:
+            winner = a['TEAM'] if int(a['ROUND']) < int(b['ROUND']) else b['TEAM']
+        else:
+            winner = a['TEAM'] if p_a >= 0.5 else b['TEAM']
+        seed_to_team[seed] = (winner, seed)
+        rows.append({
+            'YEAR': year, 'REGION': region_name, 'ROUND': PLAY_IN_ROUND,
+            'TEAM_A': a['TEAM'], 'TEAM_B': b['TEAM'], 'SEED': seed,
+            'PROB_A_WINS': p_a, 'PRED_WINNER': winner, 'PLAYED': played,
+        })
+    return seed_to_team, rows
+
+
+def check_field(df_year):
+    """Sanity-check a season's field before forecasting it. Returns a list of
+    problems (empty = fine): 4 regions of 16 seed slots, at most two teams per
+    slot, and a field of 64 + play-in teams (68 through 2026, 76 from 2027)."""
+    problems = []
+    main = df_year[df_year['QUAD NO'] != 0]
+    regions = sorted(main['QUAD NO'].unique())
+    if len(regions) != 4:
+        problems.append(f"expected 4 regions, found {len(regions)}: {regions}")
+    n_play_in = 0
+    for q in regions:
+        r = main[main['QUAD NO'] == q]
+        seeds = sorted(int(x) for x in r['SEED'].unique())
+        if seeds != list(range(1, 17)):
+            problems.append(f"region {q}: seeds {seeds}, expected 1-16")
+        try:
+            n_play_in += len(play_in_slots(r))
+        except ValueError as e:
+            problems.append(str(e))
+    expected = len(main) - 64
+    if n_play_in != expected:
+        problems.append(f"{len(main)} teams but {n_play_in} play-in slots "
+                        f"(expected {expected})")
+    return problems
+
+
+def simulate_full_bracket(df_year_stats, model, year, features, play_in_rows=None):
+    """Simulate a complete bracket for a given year's team stats. Play-in games
+    (First Four / Opening Round) are decided first; pass a list as play_in_rows
+    to collect those predictions."""
     results      = []
     reg_champs   = {}
     REGION_NAMES = ALL_REGION_MAPS.get(year, {})
 
     for quad_no in sorted(df_year_stats['QUAD NO'].unique()):
+        if quad_no == 0:      # older seasons file First Four losers under region 0
+            continue
         region_df   = df_year_stats[df_year_stats['QUAD NO'] == quad_no]
         region_name = REGION_NAMES.get(quad_no, str(quad_no))
 
-        seed_to_team = {}
-        for sh, sl in SEED_PAIRS:
-            for seed in (sh, sl):
-                if seed in seed_to_team:
-                    continue
-                cands = region_df[region_df['SEED'] == seed]
-                if len(cands) >= 1:
-                    r = cands.iloc[0] if len(cands) == 1 \
-                        else cands.loc[cands['ROUND'].idxmin()]
-                    seed_to_team[seed] = (r['TEAM'], int(r['SEED']))
+        seed_to_team, play_in = resolve_play_in(
+            region_df, model, df_year_stats, features, year, region_name)
+        if play_in_rows is not None:
+            play_in_rows.extend(play_in)
 
         current = [seed_to_team[s] for s in BRACKET_SEED_ORDER if s in seed_to_team]
         if len(current) != 16:
