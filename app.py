@@ -2,7 +2,7 @@
 #
 # BOB is a game-prediction tool first. Five pages, each in bob_pages/:
 #   This Season   live 2026-27 record, today's picks       (season.py)
-#   Predict       any matchup, regular season or March     (predict.py)
+#   Predict       any matchup + the March bracket          (predict.py, bracket.py)
 #   Me vs BOB     the weekly 10-game blind contest         (me_vs_bob.py)
 #   Track Record  backtest, model study, how it works      (track_record.py)
 #   Betting Lab   can it beat the closing line? (secondary)(betting.py)

@@ -333,13 +333,17 @@ def play_in_slots(region_df):
     return slots
 
 
-def resolve_play_in(region_df, model, df_features, features, year, region_name):
+def resolve_play_in(region_df, model, df_features, features, year, region_name,
+                    known_winners=None):
     """Fill a region's 16 seed slots, deciding play-in games first.
 
     Returns (seed_to_team, play_in_rows). A play-in that has been played (both
     ROUND values filled in) uses the real winner (68 = lost the play-in). One
-    that hasn't is predicted with pair_win_prob. Before this, an unplayed play-in
-    slot just took whichever team was listed first in the data file."""
+    that hasn't is predicted with pair_win_prob, unless known_winners (a set of
+    team names, e.g. Opening Round winners fetched before the round of 64) names
+    one of the two. Before this, an unplayed play-in slot just took whichever
+    team was listed first in the data file."""
+    known_winners = set(known_winners or ())
     seed_to_team, rows = {}, []
     slots = play_in_slots(region_df)
     for seed, grp in region_df.groupby('SEED'):
@@ -350,8 +354,13 @@ def resolve_play_in(region_df, model, df_features, features, year, region_name):
         a, b = grp.iloc[0], grp.iloc[1]
         p_a = pair_win_prob(a['TEAM'], b['TEAM'], df_features, model, features)
         played = int(a['ROUND']) != 0 and int(b['ROUND']) != 0
+        known = known_winners & {a['TEAM'], b['TEAM']}
+        if len(known) > 1:
+            raise ValueError(f"both {a['TEAM']} and {b['TEAM']} listed as play-in winners")
         if played:
             winner = a['TEAM'] if int(a['ROUND']) < int(b['ROUND']) else b['TEAM']
+        elif known:
+            winner, played = known.pop(), True
         else:
             winner = a['TEAM'] if p_a >= 0.5 else b['TEAM']
         seed_to_team[seed] = (winner, seed)
@@ -389,10 +398,12 @@ def check_field(df_year):
     return problems
 
 
-def simulate_full_bracket(df_year_stats, model, year, features, play_in_rows=None):
+def simulate_full_bracket(df_year_stats, model, year, features, play_in_rows=None,
+                          play_in_winners=None):
     """Simulate a complete bracket for a given year's team stats. Play-in games
     (First Four / Opening Round) are decided first; pass a list as play_in_rows
-    to collect those predictions."""
+    to collect those predictions, and a set of team names as play_in_winners to
+    use real play-in results that aren't in the ROUND column yet."""
     results      = []
     reg_champs   = {}
     REGION_NAMES = ALL_REGION_MAPS.get(year, {})
@@ -404,7 +415,8 @@ def simulate_full_bracket(df_year_stats, model, year, features, play_in_rows=Non
         region_name = REGION_NAMES.get(quad_no, str(quad_no))
 
         seed_to_team, play_in = resolve_play_in(
-            region_df, model, df_year_stats, features, year, region_name)
+            region_df, model, df_year_stats, features, year, region_name,
+            known_winners=play_in_winners)
         if play_in_rows is not None:
             play_in_rows.extend(play_in)
 

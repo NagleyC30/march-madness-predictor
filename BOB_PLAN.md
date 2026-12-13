@@ -88,7 +88,9 @@ headline.
    for).
 3. **March:** the 2027 field is **76 teams** (12-game Opening Round, March
    16–17). When it's set, run the bracket with BOB (neutral-site games), which
-   predicts the Opening Round first, and freeze it before the first round. See
+   predicts the Opening Round first. After the Opening Round, freeze it with
+   `python freeze_bracket.py` before the first round-of-64 tip (March 18) and
+   push the frozen files at once. The Predict page's March bracket tab shows it. See
    BRACKETOLOGY_REVIEW.md section 6. Every tournament game is already
    tracked by the daily job.
 4. **Season review (April):** live accuracy vs the 72.3% backtest. Did BOB hold

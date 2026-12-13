@@ -188,9 +188,18 @@ points (ESPN scoring) and betting results against real lines.
 - Run `predict_all_windows.py` (and `precompute.py`): they predict the 12
   Opening Round games first (`bracket_all_windows_play_in.csv`), then the
   64-team bracket.
-- **Freeze before March 16** (the Opening Round), or at the latest before the
-  round of 64 on March 18–19, after filling in the Opening Round winners.
+- **Freeze before the round of 64** (decided 2026-12-13): after the Opening
+  Round ends on March 17 and before the first R64 tip on March 18, run
+  `python freeze_bracket.py`. It pulls the 12 Opening Round results from CBBD and
+  refuses to run if any of them isn't final or if any later game has started.
+  It writes `data/bracket_frozen_2027.csv` and
+  `data/bracket_frozen_play_in_2027.csv` with a UTC timestamp and refuses to
+  overwrite an existing freeze. **Commit and push both files right away**: the
+  commit time is the proof the freeze came first. The Opening Round picks are
+  scored separately, from the preview forecast made before those games.
   Freeze **four brackets**: Chalk, CIS, AI and BOB v2.
+- The app's **Predict → March bracket** tab shows the Opening Round and the
+  bracket (the preview before the freeze, then the frozen one) with results.
 - After the final: `fetch_tourney_results.py --fill 2027` (handles 75 games).
 
 ## 6. The 76-team tournament (2027)
