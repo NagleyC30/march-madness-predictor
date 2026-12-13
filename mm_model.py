@@ -41,30 +41,49 @@ def get_features(df):
 # BRACKET METADATA
 # ──────────────────────────────────────────────────────────────
 
+# Region name for each QUAD NO, taken from CBBD's game notes for every
+# tournament (fetch_tourney_results.py). Regions 1+2 and 3+4 meet in the
+# Final Four (see final_four_pairs).
 ALL_REGION_MAPS = {
-    2026: {69: 'South', 70: 'East', 71: 'West', 72: 'Midwest'},
-    2025: {65: 'South', 66: 'East', 67: 'West', 68: 'Midwest'},
-    2024: {61: 'East',  62: 'South', 63: 'West', 64: 'Midwest'},
-    2023: {57: 'South', 58: 'Midwest', 59: 'East', 60: 'West'},
-    2022: {53: 'West',  54: 'South', 55: 'East', 56: 'Midwest'},
-    2021: {49: 'West',  50: 'South', 51: 'East', 52: 'Midwest'},
-    2019: {45: 'East',  46: 'South', 47: 'West', 48: 'Midwest'},
-    2018: {41: 'South', 42: 'East',  43: 'West', 44: 'Midwest'},
-    2017: {37: 'East',  38: 'Midwest', 39: 'West', 40: 'South'},
-    2016: {33: 'South', 34: 'East',  35: 'West', 36: 'Midwest'},
-    2015: {29: 'Midwest', 30: 'East', 31: 'West', 32: 'South'},
-    2014: {25: 'South', 26: 'West',  27: 'East', 28: 'Midwest'},
-    2013: {21: 'Midwest', 22: 'South', 23: 'West', 24: 'East'},
-    2012: {17: 'South', 18: 'East',  19: 'West', 20: 'Midwest'},
-    2011: {13: 'East',  14: 'Southwest', 15: 'West', 16: 'Southeast'},
-    2010: {9: 'Midwest', 10: 'East', 11: 'West', 12: 'South'},
-    2009: {5: 'Midwest', 6: 'East',  7: 'West',  8: 'South'},
-    2008: {1: 'Region 1', 2: 'Region 2', 3: 'Region 3', 4: 'Region 4'},
+    2026: {69: 'Midwest', 70: 'West', 71: 'South', 72: 'East'},
+    2025: {65: 'Midwest', 66: 'East', 67: 'West', 68: 'South'},
+    2024: {61: 'Midwest', 62: 'South', 63: 'West', 64: 'East'},
+    2023: {57: 'West', 58: 'Midwest', 59: 'East', 60: 'South'},
+    2022: {53: 'Midwest', 54: 'South', 55: 'East', 56: 'West'},
+    2021: {49: 'Midwest', 50: 'South', 51: 'East', 52: 'West'},
+    2019: {45: 'Midwest', 46: 'South', 47: 'West', 48: 'East'},
+    2018: {41: 'Midwest', 42: 'East', 43: 'West', 44: 'South'},
+    2017: {37: 'South', 38: 'Midwest', 39: 'West', 40: 'East'},
+    2016: {33: 'Midwest', 34: 'East', 35: 'West', 36: 'South'},
+    2015: {29: 'South', 30: 'East', 31: 'West', 32: 'Midwest'},
+    2014: {25: 'Midwest', 26: 'West', 27: 'East', 28: 'South'},
+    2013: {21: 'East', 22: 'South', 23: 'West', 24: 'Midwest'},
+    2012: {17: 'Midwest', 18: 'East', 19: 'West', 20: 'South'},
+    2011: {13: 'Southeast', 14: 'Southwest', 15: 'West', 16: 'East'},
+    2010: {9: 'South', 10: 'East', 11: 'West', 12: 'Midwest'},
+    2009: {5: 'South', 6: 'East', 7: 'West', 8: 'Midwest'},
+    2008: {1: 'West', 2: 'South', 3: 'Midwest', 4: 'East'},
 }
+
+
+def final_four_pairs(quads):
+    """National-semifinal pairings of the four regions (by QUAD NO).
+
+    KenPom Barttorvik.csv numbers each year's regions so that the 1st plays the
+    2nd and the 3rd plays the 4th in the Final Four. Checked against the real
+    semifinals (CBBD) for every tournament 2008-2026. An earlier version paired
+    1st-3rd / 2nd-4th, which was wrong in every year."""
+    q = sorted(quads)
+    return [(q[0], q[1]), (q[2], q[3])] if len(q) == 4 else []
+
 
 SEED_PAIRS         = [(1, 16), (2, 15), (3, 14), (4, 13), (5, 12), (6, 11), (7, 10), (8, 9)]
 BRACKET_SEED_ORDER = [1, 16, 8, 9, 5, 12, 4, 13, 6, 11, 3, 14, 7, 10, 2, 15]
 ROUND_NAMES        = ['R64', 'R32', 'S16', 'E8']
+# Play-in games (First Four 2011-2026; 12-game Opening Round from 2027, when the
+# field grew to 76) are kept out of ALL_ROUND_NAMES: they aren't bracket-pool
+# rounds, and the models aren't trained on them.
+PLAY_IN_ROUND      = 'Opening Round'
 ALL_ROUND_NAMES    = ['R64', 'R32', 'S16', 'E8', 'F4', 'Championship']
 
 ROUND_LABELS = {
@@ -132,9 +151,7 @@ def build_matchups_for_year(df_year, year):
             regional_champions[quad_no] = current[0]
 
     # Final Four
-    quad_order = sorted(regional_champions.keys())
-    f4_pairs   = [(quad_order[0], quad_order[2]), (quad_order[1], quad_order[3])] \
-                 if len(quad_order) == 4 else []
+    f4_pairs   = final_four_pairs(regional_champions.keys())
     f4_winners = []
 
     for qa, qb in f4_pairs:
@@ -176,10 +193,17 @@ def build_matchups_for_year(df_year, year):
     return rows
 
 
-def build_all_matchups(df, exclude_years=(2026, 2027)):
+def completed_years(df):
+    """Seasons whose tournament has been played (ROUND filled in). A field that
+    is set but not played yet has ROUND = 0 for every team."""
+    played = df.groupby('YEAR')['ROUND'].apply(lambda r: (r != 0).any())
+    return sorted(int(y) for y, p in played.items() if p)
+
+
+def build_all_matchups(df, exclude_years=()):
     """Reconstruct every historical matchup across all completed tournaments."""
     rows = []
-    years = sorted(y for y in df['YEAR'].unique() if y not in exclude_years)
+    years = [y for y in completed_years(df) if y not in exclude_years]
     for year in years:
         rows.extend(build_matchups_for_year(df[df['YEAR'] == year], year))
     return rows, years
@@ -282,26 +306,107 @@ def predict_game_proba(team_a, seed_a, team_b, seed_b, df_features, model, featu
     return winner[0], winner[1], p_high
 
 
-def simulate_full_bracket(df_year_stats, model, year, features):
-    """Simulate a complete bracket for a given year's team stats."""
+def pair_win_prob(team_a, team_b, df_features, model, features):
+    """P(team_a beats team_b) for two teams on the same seed line (a play-in).
+
+    The model is trained on (higher seed - lower seed) feature differences, so
+    with equal seeds the order is arbitrary and the model isn't symmetric. Ask
+    both ways and average, so swapping the teams gives exactly 1 - p."""
+    _, _, p_ab = predict_game_proba(team_a, 1, team_b, 2, df_features, model, features)
+    _, _, p_ba = predict_game_proba(team_b, 1, team_a, 2, df_features, model, features)
+    return (p_ab + (1.0 - p_ba)) / 2.0
+
+
+def play_in_slots(region_df):
+    """{seed: two team rows} for every seed line in a region shared by two teams
+    (the First Four through 2026; the 12-game Opening Round from 2027). Each
+    play-in pair must be listed under the seed of the slot its winner fills."""
+    slots = {}
+    for seed, grp in region_df.groupby('SEED'):
+        if len(grp) > 2:
+            raise ValueError(
+                f"Region {region_df['QUAD NO'].iloc[0]}: {len(grp)} teams on seed "
+                f"{seed} ({', '.join(grp['TEAM'])}). A seed line holds one team, or "
+                f"two for a play-in game.")
+        if len(grp) == 2:
+            slots[int(seed)] = grp
+    return slots
+
+
+def resolve_play_in(region_df, model, df_features, features, year, region_name):
+    """Fill a region's 16 seed slots, deciding play-in games first.
+
+    Returns (seed_to_team, play_in_rows). A play-in that has been played (both
+    ROUND values filled in) uses the real winner (68 = lost the play-in). One
+    that hasn't is predicted with pair_win_prob. Before this, an unplayed play-in
+    slot just took whichever team was listed first in the data file."""
+    seed_to_team, rows = {}, []
+    slots = play_in_slots(region_df)
+    for seed, grp in region_df.groupby('SEED'):
+        seed = int(seed)
+        if seed not in slots:
+            seed_to_team[seed] = (grp.iloc[0]['TEAM'], seed)
+            continue
+        a, b = grp.iloc[0], grp.iloc[1]
+        p_a = pair_win_prob(a['TEAM'], b['TEAM'], df_features, model, features)
+        played = int(a['ROUND']) != 0 and int(b['ROUND']) != 0
+        if played:
+            winner = a['TEAM'] if int(a['ROUND']) < int(b['ROUND']) else b['TEAM']
+        else:
+            winner = a['TEAM'] if p_a >= 0.5 else b['TEAM']
+        seed_to_team[seed] = (winner, seed)
+        rows.append({
+            'YEAR': year, 'REGION': region_name, 'ROUND': PLAY_IN_ROUND,
+            'TEAM_A': a['TEAM'], 'TEAM_B': b['TEAM'], 'SEED': seed,
+            'PROB_A_WINS': p_a, 'PRED_WINNER': winner, 'PLAYED': played,
+        })
+    return seed_to_team, rows
+
+
+def check_field(df_year):
+    """Sanity-check a season's field before forecasting it. Returns a list of
+    problems (empty = fine): 4 regions of 16 seed slots, at most two teams per
+    slot, and a field of 64 + play-in teams (68 through 2026, 76 from 2027)."""
+    problems = []
+    main = df_year[df_year['QUAD NO'] != 0]
+    regions = sorted(main['QUAD NO'].unique())
+    if len(regions) != 4:
+        problems.append(f"expected 4 regions, found {len(regions)}: {regions}")
+    n_play_in = 0
+    for q in regions:
+        r = main[main['QUAD NO'] == q]
+        seeds = sorted(int(x) for x in r['SEED'].unique())
+        if seeds != list(range(1, 17)):
+            problems.append(f"region {q}: seeds {seeds}, expected 1-16")
+        try:
+            n_play_in += len(play_in_slots(r))
+        except ValueError as e:
+            problems.append(str(e))
+    expected = len(main) - 64
+    if n_play_in != expected:
+        problems.append(f"{len(main)} teams but {n_play_in} play-in slots "
+                        f"(expected {expected})")
+    return problems
+
+
+def simulate_full_bracket(df_year_stats, model, year, features, play_in_rows=None):
+    """Simulate a complete bracket for a given year's team stats. Play-in games
+    (First Four / Opening Round) are decided first; pass a list as play_in_rows
+    to collect those predictions."""
     results      = []
     reg_champs   = {}
     REGION_NAMES = ALL_REGION_MAPS.get(year, {})
 
     for quad_no in sorted(df_year_stats['QUAD NO'].unique()):
+        if quad_no == 0:      # older seasons file First Four losers under region 0
+            continue
         region_df   = df_year_stats[df_year_stats['QUAD NO'] == quad_no]
         region_name = REGION_NAMES.get(quad_no, str(quad_no))
 
-        seed_to_team = {}
-        for sh, sl in SEED_PAIRS:
-            for seed in (sh, sl):
-                if seed in seed_to_team:
-                    continue
-                cands = region_df[region_df['SEED'] == seed]
-                if len(cands) >= 1:
-                    r = cands.iloc[0] if len(cands) == 1 \
-                        else cands.loc[cands['ROUND'].idxmin()]
-                    seed_to_team[seed] = (r['TEAM'], int(r['SEED']))
+        seed_to_team, play_in = resolve_play_in(
+            region_df, model, df_year_stats, features, year, region_name)
+        if play_in_rows is not None:
+            play_in_rows.extend(play_in)
 
         current = [seed_to_team[s] for s in BRACKET_SEED_ORDER if s in seed_to_team]
         if len(current) != 16:
@@ -330,8 +435,7 @@ def simulate_full_bracket(df_year_stats, model, year, features):
             reg_champs[quad_no] = current[0]
 
     # Final Four — inferred from regional champs
-    quads    = sorted(reg_champs.keys())
-    f4_pairs = [(quads[0], quads[2]), (quads[1], quads[3])] if len(quads) == 4 else []
+    f4_pairs = final_four_pairs(reg_champs.keys())
     f4_winners = []
 
     for qa, qb in f4_pairs:

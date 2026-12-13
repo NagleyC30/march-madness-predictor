@@ -125,7 +125,7 @@ def render():
                 "**pool** doesn't: calling the champion is worth **320** points, a "
                 "first-round game only **10**. Each model's full walk-forward "
                 "bracket, scored 10/20/40/80/160/320 by round and summed over "
-                "2009–2025 — against a **chalk** baseline that always picks the "
+                "2009–2026 — against a **chalk** baseline that always picks the "
                 "higher seed."
             )
             chalk_total = float(pool.loc[pool["model"].str.startswith("Chalk"),
@@ -133,7 +133,7 @@ def render():
             pool_disp = pool.copy()
             pool_disp["beats_chalk"] = pool_disp["total"] >= (chalk_total or 0)
             bar = alt.Chart(pool_disp).mark_bar().encode(
-                x=alt.X("total:Q", title="Total pool points (2009–2025)"),
+                x=alt.X("total:Q", title="Total pool points (2009–2026)"),
                 y=alt.Y("model:N", sort="-x", title=None),
                 color=alt.Color("beats_chalk:N", title="Beats chalk?",
                                 scale=alt.Scale(domain=[True, False],
@@ -158,13 +158,15 @@ def render():
                 hide_index=True, width="stretch",
             )
             st.info(
-                "**Takeaway.** Only **Random Forest** clearly beats a chalk bracket; "
-                "the **MLP is the worst by far** — the same overfitting that wrecked "
-                "its calibration also busts its brackets. The **Championship column "
-                "is 0 for everyone**: under the app's cascade scoring a game only "
-                "counts if *both* teams in your predicted matchup actually reached it, "
-                "which essentially never holds by the final — so deep-round credit is "
-                "rare, but the comparison is apples-to-apples across models."
+                "**Takeaway.** **Random Forest** fills the best bracket and beats "
+                "chalk by about 30 points a year; **SVM** edges chalk too. The "
+                "**MLP is the worst by far**: the same overfitting that wrecked its "
+                "calibration also busts its brackets. Under the app's cascade "
+                "scoring a game only counts if *both* teams in your predicted "
+                "matchup actually reached it, so deep-round credit is rare, but the "
+                "comparison is apples-to-apples across models. (Before 2026-12-13 "
+                "the Final Four paired the wrong regions, which is why the "
+                "Championship column used to be 0 for everyone.)"
             )
 
         # ── Does more training data help? ───────────────────────────
