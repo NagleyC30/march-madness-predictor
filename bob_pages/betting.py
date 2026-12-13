@@ -20,7 +20,7 @@ def render():
     st.markdown(
         "BOB is a good *predictor*, but a prediction only makes money if it beats "
         "the **price** the sportsbook sets. This lab settles BOB's tournament "
-        "picks (2009–2021, the tournament-model study) against **real closing "
+        "picks (2009–2026, the tournament-model study) against **real closing "
         "lines** and asks, honestly, whether any strategy turns a profit. Live "
         "2026–27 lines from CBBD are recorded with every daily prediction, so a "
         "live-season version can be added once enough games settle."
@@ -101,12 +101,13 @@ def render():
             "very strong favorites). Higher thresholds → fewer, chalkier bets."
         )
         meta = results["bet_real_meta"]
-        yrs = meta.iloc[0]["odds_years"] if meta is not None else "2009–2019, 2021"
+        yrs = meta.iloc[0]["odds_years"] if meta is not None else "2009–2019, 2021–2026"
 
         if source == "Real odds — moneyline":
             st.info(
                 "Every bet is settled at the game's **real closing moneyline** "
-                "from the sportsbook archive and against the real result — this is "
+                "(the SBR archive through 2021, CBBD's sportsbook lines from 2022) "
+                "and against the real result — this is "
                 "actual profit/loss, not a calibration proxy. Tournaments "
                 f"backtested: **{yrs}** (the seasons with published odds and a prior "
                 "season to train on). Bets on games with no matchable line are "
@@ -441,17 +442,17 @@ def render():
                            "spread's own implied margin. Lower = closer to reality.")
 
         st.warning(
-            "**Why to distrust this.** The model beats the spread — but look at the "
-            f"line it's beating: the archived closing spreads correlate with actual "
-            f"margins at only **{pit['spread_corr']:.2f}** (the model manages "
-            f"{pit['model_corr']:.2f}). A sharp book's closing line should sit near "
-            "~0.65. So these SBR-parsed historical spreads behave like a **soft, "
-            "noisy proxy**, not a modern market close — the edge is against *that*, "
-            "and wouldn't likely survive a real book. Add the modest sample "
-            f"({int(pit['n_bettable'])} games, {int(pit['n_years'])} tournaments) and "
-            "possible residual same-day leakage in the point-in-time snapshots, and "
-            "this is a **promising lead to validate against clean lines** — not a "
-            "proven way to beat the spread."
+            "**Why to distrust this.** The model beats the spread, but the line it "
+            f"beats correlates with actual margins at only **{pit['spread_corr']:.2f}** "
+            f"(the model manages {pit['model_corr']:.2f}). That used to be blamed on "
+            "the SBR-parsed spreads being a soft proxy, but real sportsbook lines "
+            "from CBBD agree with them to a median 0.5 points and score the same "
+            "(~0.55: tournament games are just close). So the line isn't the "
+            "explanation. The likelier suspects are residual same-day leakage in "
+            "the point-in-time snapshots and the modest sample "
+            f"({int(pit['n_bettable'])} games, {int(pit['n_years'])} tournaments). "
+            "Treat it as a **lead to re-test on 2022–2026 lines**, not a proven "
+            "way to beat the spread."
         )
 
         # Points-edge sweep — pit (honest) vs agg (leakage foil)

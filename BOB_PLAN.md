@@ -76,6 +76,11 @@ headline.
 
 ## Roadmap (in order)
 
+> **2026-12-13:** the tournament side has its own phased plan, BOB v2, in
+> [BRACKETOLOGY_REVIEW.md](BRACKETOLOGY_REVIEW.md) (section 4). Phase 0 is done:
+> a Final Four pairing bug was fixed, 2026 results were filled in from CBBD, and
+> tournament backtests now run on real lines through 2026.
+
 1. **Go live** (the checklist above). Let the record build for a few weeks.
 2. **Live betting view:** lines are already frozen with every prediction. Once
    a few hundred games settle, add "BOB vs the closing line" for 2026–27 to the

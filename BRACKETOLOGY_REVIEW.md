@@ -1,4 +1,4 @@
-# Bracketology experiment: review, data sources, next model (2026-12-13)
+# Bracketology experiment: review, data sources, BOB v2 plan (2026-12-13)
 
 Covers `Bracketology/Bracketology.xlsx`, the old project notes and `BOB_PLAN.md`.
 
@@ -12,6 +12,8 @@ The workbook compares three ways of filling out the **2026** bracket, scored
 | `Chalk` | Higher seed always wins |
 | `CIS 335` | Hand-built upset algorithm (`Algorithm` sheet) |
 | `AI 201` | Bracket filled out by an AI assistant |
+
+(335 and 201 are class codes, nothing more.)
 
 The **CIS algorithm** (from the `Algorithm` sheet):
 
@@ -66,8 +68,11 @@ the Elite Eight.
   quad, close-game results, and an "elite on both ends" flag. BOB only sees
   season-average ratings. That's exactly the "new signal" lever the July notes
   pointed to.
-- **BOB beat chalk by 140 points.** The 3-season window did best (1120),
-  matching how the window study came out.
+- **BOB beat chalk by 140 points.** The 3-season window did best (1120) in
+  2026, but over all years the windows are within ~2% of each other.
+- **BOB's 2026 bracket had a bug** (found in Phase 0): its Final Four paired the
+  wrong regions (Arizona vs Duke instead of Arizona vs Michigan). The scores
+  above are for the bracket BOB actually froze.
 
 **Workbook cleanup to do**
 
@@ -77,8 +82,6 @@ the Elite Eight.
   sheets still hold **2025** inputs. The `KenpomT-10` header says "2025 Bracket
   Challenge (Selection Sunday: 3/17/2024)". Save the 2026 inputs CIS actually
   used, or the result can't be reproduced.
-- What do "335" and "201" in the sheet names mean? (Pool rank? Percentile?)
-  Write it down in the workbook.
 - Point totals are typed in by hand (column L). They agree with the CBBD results
   above, but they could be filled in automatically.
 - The 2026 rows in `KenPom Barttorvik.csv` still have `ROUND = 0`, so the 2026
@@ -93,7 +96,7 @@ Tested from this session. Everything below returned real data:
 | Endpoint | What it gives | Use |
 |---|---|---|
 | `/games` (`tournament=NCAA`) | Every tournament game with seeds, scores, round notes and Elo before/after | Fill in the 2026 `ROUND` results; drive bracket scoring automatically |
-| `/lines` (by date range) | **Tournament lines 2013–2026**: spread, total and moneyline (Draft Kings, ESPN BET, consensus). **Opening lines from 2025 on** | **Closes the old item 12 (2022–2026 odds gap)** and replaces the noisy SBR spreads (0.53 correlation with results). Also enables a totals model and closing-line value (CLV) checks |
+| `/lines` (by date range) | **Tournament lines 2013–2026**: spread, total and moneyline (Draft Kings, ESPN BET, consensus). **Opening lines from 2025 on** | **Closes the old item 12 (2022–2026 odds gap).** (On 2013–21 these agree with the old SBR spreads to a median 0.5 pts, so the SBR spreads weren't the "noisy proxy" the notes assumed.) Also enables a totals model and closing-line value (CLV) checks |
 | `/stats/player/season` | Per-player minutes, usage, ORtg/DRtg, PORPAG | Star dependence, depth, "how much of the team is one player" |
 | `/games/players` | Box score for each player in each game | Who actually played: injury and absence proxy, minutes continuity |
 | `/lineups/team` | Lineup net ratings | Strength of the top lineup vs the bench |
@@ -122,64 +125,112 @@ date range (mid-March to early April).
 - **Barttorvik player stats and team sheets:** same source as our ratings
   (download on the PC, since GitHub's runners get blocked).
 
-## 4. Suggested updated model
+## 4. Plan: BOB v2, by phase
 
 The bake-off settled that **the algorithm isn't the bottleneck; the inputs are**
-(every model landed at 66–72%). So the next model should add the signals the
-bracketology experiment used, and judge them with BOB's walk-forward,
-point-in-time backtest.
+(every model landed at 66–72%). So BOB v2 adds the signals the bracketology
+experiment used, and judges them with walk-forward, point-in-time backtests.
+Everything is aimed at freezing brackets before the 2027 first round
+(Selection Sunday is mid-March 2027).
 
-**Step 0 — Housekeeping (small)**
-- Fill in the 2026 results (`ROUND`) from CBBD and add 2026 to the backtests and
-  `bracket_pool.py`.
-- Write `fetch_cbb_lines.py` output for tournaments 2013–2026, then re-run
-  `backtest_odds.py` and `margin_model.py` on real book lines. This is the clean
-  test the margin model's "+17% ATS" has been waiting for.
+### Phase 0 — Fix the foundation (done, 2026-12-13; details in section 5)
+- Fix the Final Four pairing bug, and fill in the 2026 results from CBBD.
+- Real tournament lines 2013–2026 from CBBD; backtests extended to 2022–2026.
+- Re-run every analysis script that runs without Barttorvik game logs.
+- **Still needs your PC:** `margin_model.py`, `backtest.py`, `backtest_pit.py`
+  (they read Barttorvik game logs, which are blocked from the cloud).
 
-**Step 1 — Turn the CIS algorithm into features (the core of this)**
+### Phase 1 — The CIS algorithm as data (December–January)
+Build point-in-time team features from `games.csv` (and later the Massey NET
+ranks):
+- Record vs Q1 / Q2 / Q3+ opponents, using Barttorvik rank in place of NET until
+  NET history is loaded, with the season's location-adjusted cutoffs.
+- **Cross-quad matchup stats:** the high seed's losses against the low seed's
+  quad level and the low seed's wins against the high seed's quad level (CIS
+  steps 3–4 as numbers).
+- Close-game (≤5 pts) record. Close-game luck mostly doesn't carry over, so let
+  the backtest decide.
+- Top-10 offense + defense + overall flag (the immunity rule) and a
+  conference-tournament champion flag.
 
-Build these for every team, point-in-time, from `games.csv` (and later the
-Massey NET ranks):
-- Record vs Q1 / Q2 / Q3+ opponents. Use Barttorvik rank as a stand-in for NET
-  until the real NET history is loaded, with location-adjusted cutoffs.
-- **Cross-quad stats for a matchup:** the high seed's losses against the low
-  seed's quad level, the low seed's wins against the high seed's quad level
-  (CIS steps 3–4 as numbers).
-- Close-game (≤5 pts) record and margin. Watch out: close-game luck mostly
-  doesn't carry over, so check it in the backtest instead of assuming it helps.
-- Top-10 offense + defense + overall flag (the "immunity" rule).
-- Conference-tournament champion flag.
+Then test **(a)** the CIS rule exactly as written, back-scored on 2008–2026, and
+**(b)** the same signals as model features. Compare on Brier score, bracket
+points (ESPN scoring) and betting results against real lines.
 
-Then test **(a)** the CIS rule exactly as written, back-scored on 2013–2026
-brackets, and **(b)** the same signals as features in `game_model.py`. Compare
-on Brier score, bracket-pool points, and ATS against real lines.
-
-**Step 2 — Roster and player features (new information)**
+### Phase 2 — Roster and player features (January–February)
 - Share of minutes and of PORPAG from the top player (single-star risk).
-- Returning-minutes / continuity, recruit talent, NBA draft prospects.
-- **Availability:** compare the minutes in a team's last few box scores with
-  its season average to flag missing key players. This is the closest free
-  stand-in for injury reports and is likely the biggest edge over season
-  ratings.
+- Returning minutes, recruit talent, NBA draft prospects.
+- **Availability:** minutes in a team's last few box scores vs its season
+  average, to flag missing key players. This is the best free stand-in for
+  injury reports.
 
-**Step 3 — Build the bracket with upset quotas**
-- Simulate the bracket (Monte Carlo on BOB probabilities) instead of picking
-  the favorite in every game, then choose picks for pool expected value: a
-  target number of upsets per round (the CIS rule) and a champion who is likely
-  but not over-picked.
-- Score with the ESPN rule used in the workbook (picked team wins that round),
-  alongside the current cascade scorer, which never gives credit in the final.
+### Phase 3 — Bracket strategy (February)
+- Simulate the bracket thousands of times on BOB's probabilities instead of
+  picking the favorite in every game.
+- Choose picks for pool value: a target number of upsets per round (the CIS
+  rule) and a champion who is likely but not over-picked.
+- Add ESPN-style scoring (a pick counts when that team wins the round) next to
+  the current cascade scorer, which almost never credits the final.
 
-**Step 4 — Combine the methods and track them in 2027**
-- Average BOB with the CIS score (and optionally the AI bracket), weighted by
-  backtest results.
-- For March 2027, freeze **four brackets** before the first round: Chalk, CIS,
-  AI and BOB-v2. Score them automatically from CBBD finals. That gives a second
-  real data point to go with 2026.
+### Phase 4 — March 2027
+- Freeze **four brackets** before the first round: Chalk, CIS, AI and BOB v2.
+  Score them automatically from CBBD finals (`fetch_tourney_results.py`).
+- Fill 2027 `ROUND` with `fetch_tourney_results.py --fill 2027` afterwards.
 
-**What to measure:** whether BOB-v2 beats BOB-v1 on the 2013–2026 walk-forward
-(Brier score and bracket points), and whether it shows **positive closing-line
-value** on real CBBD lines. Accuracy alone won't show the difference.
+**What to measure:** BOB v2 vs v1 on the 2008–2026 walk-forward (Brier score,
+bracket points) and closing-line value on real lines. Accuracy alone won't
+show a difference, and Phase 0 showed that slices picked after looking at the
+data don't survive new years, so every new idea gets one pre-registered test.
+
+## 5. Phase 0 results (2026-12-13)
+
+**1. Final Four bug (fixed).** `mm_model` paired the regions 1st-vs-3rd and
+2nd-vs-4th in the Final Four. Checked against CBBD, the real pairing is
+1st-vs-2nd and 3rd-vs-4th **in every year 2008–2026**. So every rebuilt Final
+Four and title game in training, the backtests, bracket scoring and BOB's 2026
+bracket was made up or dropped (some years only rebuilt 61 of 63 games). Fixed
+in `final_four_pairs()`. Region names now come from CBBD too (most years had two
+swapped). `test_bracket_integrity.py` now checks that every rebuilt game is a
+real game, every year.
+
+**2. 2026 results are in.** `fetch_tourney_results.py` pulls tournament games
+from CBBD and works out `ROUND` itself. Its values match all the hand-entered
+2008–2025 values exactly, and it filled 2026. Seasons are now included
+automatically once played (no more hard-coded "skip 2026").
+`precompute.py` no longer re-forecasts a played year, so BOB's frozen 2026
+bracket stays as the record.
+
+**3. Real lines 2013–2026.** `fetch_cbb_lines.py --tourney` →
+`data/lines_cbbd_tourney.csv` (864 games). Backtests use the SBR archive through
+2021 and CBBD from 2022. On the 2013–21 overlap the two sources agree (median
+0.5-pt spread difference, same 0.52–0.53 correlation with margins), so the SBR
+spreads were **not** the noisy proxy the notes assumed. Eight CBBD games where the
+spread and moneyline disagree on the favorite are flagged and skipped.
+
+**4. Re-run results (all 17 tournaments, 1,071 games instead of 988)**
+
+| | Before | After |
+|---|---|---|
+| Walk-forward accuracy (all windows) | 69–71% | 68–71% (`last_10` now ranks first, narrowly) |
+| Best-calibrated model | Random Forest, Brier 0.192 | Random Forest, Brier 0.191 |
+| Bracket points, Random Forest vs chalk | 8740 vs 8170 (title column 0 for all) | **9900 vs 9370**, title picks now get credit |
+| Flat moneyline @ −200 (all_prior) | about −2% to −7% | −3.9% (2009–2026) |
+
+**5. The +EV "edge" did not survive new data.** 2022–2026 are tournaments the
+July analysis never saw:
+
+| Value strategy, flat | 2009–2021 | 2022–2026 |
+|---|---|---|
+| All +EV bets | +3.6% | **−14.2%** |
+| First round only | +12.6% | **−14.4%** |
+| Backed seed 9+ | +19.5% | **−19.1%** |
+
+The pockets were found by slicing the same data they were measured on, and they
+reverse out of sample. Lesson for Phase 1: decide each test before running it.
+
+**Still to run on your PC** (they need Barttorvik game logs, which are blocked
+from the cloud): `python margin_model.py` (now covers 2022–2026 real lines, the
+proper re-test of its "+17% ATS"), `python backtest.py`, `python backtest_pit.py`.
 
 Sources: [Kaggle MMLM 2026 guide](https://qrytics.github.io/cmuMarchMadness-ML/kaggle-submit.html),
 [Massey ordinals overview](https://ncaa-predictions.pages.dev/data),
