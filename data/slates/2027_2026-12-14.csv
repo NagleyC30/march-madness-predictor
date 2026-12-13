@@ -1,0 +1,11 @@
+slate_id,season,week_start,week_end,game_id,date,home,away,neutral,game_type,model_p_home,model_pick,model_prob_pick,entropy_bits,home_barthag_rank,away_barthag_rank,tip_et,generated_utc,model_training_data,ratings_as_of
+2027_2026-12-14,2027,2026-12-14,2026-12-20,cbbd:373151,2026-12-15,North Carolina,N.C. State,True,conf,0.4393,N.C. State,0.5607,0.9894,45,40,07:00 PM,2026-12-13T05:11:20+00:00,point-in-time,2026-12-10
+2027_2026-12-14,2027,2026-12-14,2026-12-20,cbbd:373178,2026-12-16,South Florida,Alabama,False,nonconf,0.4841,Alabama,0.5159,0.9993,98,36,07:00 PM,2026-12-13T05:11:20+00:00,point-in-time,2026-12-10
+2027_2026-12-14,2027,2026-12-14,2026-12-20,cbbd:373175,2026-12-16,Texas,Memphis,False,nonconf,0.799,Texas,0.799,0.7239,16,69,09:00 PM,2026-12-13T05:11:20+00:00,point-in-time,2026-12-10
+2027_2026-12-14,2027,2026-12-14,2026-12-20,cbbd:373183,2026-12-18,Indiana,Missouri,False,nonconf,0.7683,Indiana,0.7683,0.781,13,44,06:00 PM,2026-12-13T05:11:20+00:00,point-in-time,2026-12-10
+2027_2026-12-14,2027,2026-12-14,2026-12-20,cbbd:376013,2026-12-19,Georgetown,Seton Hall,False,conf,0.5247,Georgetown,0.5247,0.9982,77,51,12:00 PM,2026-12-13T05:11:20+00:00,point-in-time,2026-12-10
+2027_2026-12-14,2027,2026-12-14,2026-12-20,cbbd:376034,2026-12-19,Michigan St.,Gonzaga,True,nonconf,0.5448,Michigan St.,0.5448,0.9942,19,12,05:00 PM,2026-12-13T05:11:20+00:00,point-in-time,2026-12-10
+2027_2026-12-14,2027,2026-12-14,2026-12-20,cbbd:373216,2026-12-19,Arizona,Arkansas,True,nonconf,0.6748,Arizona,0.6748,0.91,5,38,06:30 PM,2026-12-13T05:11:20+00:00,point-in-time,2026-12-10
+2027_2026-12-14,2027,2026-12-14,2026-12-20,cbbd:376012,2026-12-19,Creighton,Villanova,False,conf,0.6804,Creighton,0.6804,0.9039,41,52,08:00 PM,2026-12-13T05:11:20+00:00,point-in-time,2026-12-10
+2027_2026-12-14,2027,2026-12-14,2026-12-20,cbbd:373229,2026-12-20,Florida St.,Houston,True,nonconf,0.1933,Houston,0.8067,0.7084,49,1,01:00 PM,2026-12-13T05:11:20+00:00,point-in-time,2026-12-10
+2027_2026-12-14,2027,2026-12-14,2026-12-20,cbbd:376066,2026-12-20,Connecticut,Virginia,True,nonconf,0.4819,Virginia,0.5181,0.9991,18,9,03:00 PM,2026-12-13T05:11:20+00:00,point-in-time,2026-12-10
