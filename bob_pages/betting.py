@@ -106,7 +106,7 @@ def render():
         if source == "Real odds — moneyline":
             st.info(
                 "Every bet is settled at the game's **real closing moneyline** "
-                "(the SBR archive through 2021, CBBD's sportsbook lines from 2022) "
+                "(CBBD's sportsbook lines from 2013, the SBR archive before that) "
                 "and against the real result — this is "
                 "actual profit/loss, not a calibration proxy. Tournaments "
                 f"backtested: **{yrs}** (the seasons with published odds and a prior "
@@ -451,7 +451,7 @@ def render():
             "explanation. The likelier suspects are residual same-day leakage in "
             "the point-in-time snapshots and the modest sample "
             f"({int(pit['n_bettable'])} games, {int(pit['n_years'])} tournaments). "
-            "Treat it as a **lead to re-test on 2022–2026 lines**, not a proven "
+            "Treat it as a **lead to re-test on real sportsbook lines**, not a proven "
             "way to beat the spread."
         )
 

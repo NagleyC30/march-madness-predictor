@@ -73,6 +73,13 @@ the Elite Eight.
 - **BOB's 2026 bracket had a bug** (found in Phase 0): its Final Four paired the
   wrong regions (Arizona vs Duke instead of Arizona vs Michigan). The scores
   above are for the bracket BOB actually froze.
+- **Corrected 2026 bracket** (`corrected_bracket.py 2026` →
+  `data/bracket_prediction_2026_corrected.csv`, kept separate from the frozen
+  one). Same model setup (all prior seasons, Random Forest), trained only on
+  2008–2025, with 2026's results blanked so the play-ins are predicted. It
+  pairs the real semifinals (Michigan vs Arizona) and picks different play-in
+  winners (SMU, UMBC), but still takes Duke as champion and scores the **same
+  970**. The bug made the bracket impossible as drawn but didn't cost it points.
 
 **Workbook cleanup to do**
 
@@ -250,8 +257,9 @@ automatically once played (no more hard-coded "skip 2026").
 bracket stays as the record.
 
 **3. Real lines 2013–2026.** `fetch_cbb_lines.py --tourney` →
-`data/lines_cbbd_tourney.csv` (864 games). Backtests use the SBR archive through
-2021 and CBBD from 2022. On the 2013–21 overlap the two sources agree (median
+`data/lines_cbbd_tourney.csv` (864 games). Backtests use CBBD's sportsbook lines
+from 2013 and the SBR archive for 2008–2012, where CBBD has none (switched from
+"SBR through 2021" on your call). On the 2013–21 overlap the two sources agree (median
 0.5-pt spread difference, same 0.52–0.53 correlation with margins), so the SBR
 spreads were **not** the noisy proxy the notes assumed. Eight CBBD games where the
 spread and moneyline disagree on the favorite are flagged and skipped.
@@ -263,22 +271,22 @@ spread and moneyline disagree on the favorite are flagged and skipped.
 | Walk-forward accuracy (all windows) | 69–71% | 68–71% (`last_10` now ranks first, narrowly) |
 | Best-calibrated model | Random Forest, Brier 0.192 | Random Forest, Brier 0.191 |
 | Bracket points, Random Forest vs chalk | 8740 vs 8170 (title column 0 for all) | **9900 vs 9370**, title picks now get credit |
-| Flat moneyline @ −200 (all_prior) | about −2% to −7% | −3.9% (2009–2026) |
+| Flat moneyline @ −200 (all_prior) | about −2% to −7% | −3.7% (2009–2026) |
 
 **5. The +EV "edge" did not survive new data.** 2022–2026 are tournaments the
 July analysis never saw:
 
 | Value strategy, flat | 2009–2021 | 2022–2026 |
 |---|---|---|
-| All +EV bets | +3.6% | **−14.2%** |
-| First round only | +12.6% | **−14.4%** |
-| Backed seed 9+ | +19.5% | **−19.1%** |
+| All +EV bets | +2.3% | **−14.2%** |
+| First round only | +10.0% | **−14.4%** |
+| Backed seed 9+ | +15.5% | **−19.1%** |
 
 The pockets were found by slicing the same data they were measured on, and they
 reverse out of sample. Lesson for Phase 1: decide each test before running it.
 
 **Still to run on your PC** (they need Barttorvik game logs, which are blocked
-from the cloud): `python margin_model.py` (now covers 2022–2026 real lines, the
+from the cloud): `python margin_model.py` (now on CBBD sportsbook lines from 2013, the
 proper re-test of its "+17% ATS"), `python backtest.py`, `python backtest_pit.py`.
 
 Sources: [Kaggle MMLM 2026 guide](https://qrytics.github.io/cmuMarchMadness-ML/kaggle-submit.html),

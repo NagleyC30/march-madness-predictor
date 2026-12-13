@@ -1,0 +1,5 @@
+YEAR,REGION,ROUND,TEAM_A,TEAM_B,SEED,PROB_A_WINS,PRED_WINNER,PLAYED
+2026,Midwest,Opening Round,Miami OH,SMU,11,0.36666666666666664,SMU,False
+2026,Midwest,Opening Round,Howard,UMBC,16,0.3577666666666667,UMBC,False
+2026,West,Opening Round,North Carolina St.,Texas,11,0.5793517179023508,North Carolina St.,False
+2026,South,Opening Round,Lehigh,Prairie View A&M,16,0.5665,Lehigh,False

@@ -23,7 +23,7 @@
 #
 # Only games with a real, matchable line are bettable; the rest are reported as
 # `no_odds` (and `no_spread` when a flip has no spread) so coverage stays honest.
-# Odds: SBR archive for 2008-2019 and 2021, CBBD for 2022 on (see load_lines).
+# Odds: SBR archive for 2008-2012, CBBD sportsbook lines from 2013 (see load_lines).
 #
 # Output (committed, consumed by app.py):
 #   data/betting_simulation_real.csv       moneyline strategy, per window/year/threshold
@@ -54,8 +54,9 @@ SPREAD_ODDS = -110
 # pair that met more than once inside the window, keep the LATEST meeting (the
 # NCAA game, which follows the conference finals).
 TOURNEY_MMDD_MIN = 310
-# First tournament priced from CBBD instead of the SBR archive (which ends 2021).
-CBBD_FROM = 2022
+# First tournament priced from CBBD (real sportsbook lines; CBBD has none before
+# 2013). Earlier years use the SBR archive.
+CBBD_FROM = 2013
 
 
 def _mmdd(date_str):
@@ -65,12 +66,12 @@ def _mmdd(date_str):
 
 
 def load_lines():
-    """Real closing lines for every tournament year we have: the SBR archive
-    (data/odds.csv, 2008-2021) and, from CBBD_FROM on, CBBD's tournament lines
-    (data/lines_cbbd_tourney.csv, fetch_cbb_lines.py --tourney). On the 2013-21
-    overlap the two agree to a median 0.5 pts on the spread and predict margins
-    equally well, so the SBR years are kept as they were. CBBD games whose spread
-    and moneyline disagree on the favorite (LINE_CONFLICT) are dropped."""
+    """Real closing lines for every tournament year we have: CBBD's sportsbook
+    lines from CBBD_FROM (data/lines_cbbd_tourney.csv, fetch_cbb_lines.py
+    --tourney) and the SBR archive (data/odds.csv) for the years before CBBD has
+    any. On 2013-21, where both exist, they agree to a median 0.5 pts on the
+    spread and predict margins equally well. CBBD games whose spread and
+    moneyline disagree on the favorite (LINE_CONFLICT) are dropped."""
     sbr = pd.read_csv(os.path.join(DATA_DIR, "odds.csv"))
     sbr = sbr[sbr["YEAR"] < CBBD_FROM].assign(SOURCE="sbr")
     path = os.path.join(DATA_DIR, "lines_cbbd_tourney.csv")

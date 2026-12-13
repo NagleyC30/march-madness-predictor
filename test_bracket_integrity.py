@@ -54,3 +54,20 @@ def test_final_four_pairs_regions_1v2_and_3v4():
 def test_unplayed_field_is_not_a_completed_year():
     fake = pd.DataFrame({"YEAR": [2030, 2030, 2031], "ROUND": [0, 0, 64]})
     assert mm.completed_years(fake) == [2031]
+
+
+def test_espn_scoring_of_frozen_2026_bracket():
+    import corrected_bracket as cb
+    frozen = pd.read_csv("data/bracket_prediction_2026.csv")
+    s = cb.score_espn(frozen, cb.actual_round_winners(2026))
+    # 25/10/5/2/1/0 correct, the same tally as the hand count in the review.
+    assert s == {"total": 970, "R64": 25, "R32": 10, "S16": 5, "E8": 2,
+                 "F4": 1, "Championship": 0}
+
+
+def test_corrected_2026_bracket_uses_real_final_four_pairs():
+    corr = pd.read_csv("data/bracket_prediction_2026_corrected.csv")
+    semis = {frozenset(p) for p in zip(corr.loc[corr.ROUND == "F4", "TEAM_HIGH"],
+                                       corr.loc[corr.ROUND == "F4", "TEAM_LOW"])}
+    # Real 2026 semis: West (Arizona) vs Midwest (Michigan), East vs South.
+    assert frozenset({"Arizona", "Michigan"}) in semis
