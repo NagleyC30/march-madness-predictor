@@ -1,0 +1,10 @@
+slate_id,season,week_start,week_end,game_id,date,home,away,neutral,game_type,model_p_home,model_pick,model_prob_pick,entropy_bits,home_barthag_rank,away_barthag_rank,tip_et,generated_utc,model_training_data,ratings_as_of
+2027_2026-12-21,2027,2026-12-21,2026-12-27,cbbd:373246,2026-12-21,George Washington,Utah St.,True,nonconf,0.3186,Utah St.,0.6814,0.9028,69,18,06:30 PM,2026-12-14T14:08:55+00:00,point-in-time,2026-12-14
+2027_2026-12-21,2027,2026-12-21,2026-12-27,cbbd:373244,2026-12-21,Alabama,Iowa,True,nonconf,0.5568,Alabama,0.5568,0.9907,34,43,07:00 PM,2026-12-14T14:08:55+00:00,point-in-time,2026-12-14
+2027_2026-12-21,2027,2026-12-21,2026-12-27,cbbd:373241,2026-12-21,Duke,Texas Tech,True,nonconf,0.5435,Duke,0.5435,0.9945,4,13,07:00 PM,2026-12-14T14:08:55+00:00,point-in-time,2026-12-14
+2027_2026-12-21,2027,2026-12-21,2026-12-27,cbbd:376135,2026-12-22,Villanova,Providence,False,conf,0.5736,Villanova,0.5736,0.9843,55,51,06:30 PM,2026-12-14T14:08:55+00:00,point-in-time,2026-12-14
+2027_2026-12-21,2027,2026-12-21,2026-12-27,cbbd:373268,2026-12-22,SMU,Oklahoma,False,nonconf,0.6891,SMU,0.6891,0.8942,53,84,08:30 PM,2026-12-14T14:08:55+00:00,point-in-time,2026-12-14
+2027_2026-12-21,2027,2026-12-21,2026-12-27,cbbd:376136,2026-12-22,Xavier,Creighton,False,conf,0.6217,Xavier,0.6217,0.9568,47,41,08:30 PM,2026-12-14T14:08:55+00:00,point-in-time,2026-12-14
+2027_2026-12-21,2027,2026-12-21,2026-12-27,cbbd:376168,2026-12-23,Connecticut,Georgetown,False,conf,0.8408,Connecticut,0.8408,0.6324,12,81,03:00 PM,2026-12-14T14:08:55+00:00,point-in-time,2026-12-14
+2027_2026-12-21,2027,2026-12-21,2026-12-27,cbbd:376170,2026-12-23,Butler,Marquette,False,conf,0.3431,Marquette,0.6569,0.9277,87,17,06:00 PM,2026-12-14T14:08:55+00:00,point-in-time,2026-12-14
+2027_2026-12-21,2027,2026-12-21,2026-12-27,cbbd:376169,2026-12-23,Seton Hall,St. John's,False,conf,0.4288,St. John's,0.5712,0.9853,48,11,08:00 PM,2026-12-14T14:08:55+00:00,point-in-time,2026-12-14
