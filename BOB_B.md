@@ -27,7 +27,7 @@ core. Hand-entered news is a live-only override on top.
 
 ```
 CBBD /games/players  (1 call per day, every D1 box score)
-  └─ bob_b/box_scores.py   → data/bob_b/box/box_<season>.csv
+  └─ bob_b/box_scores.py   → data/bob_b/box/box_<season>.csv.gz
        └─ bob_b/availability.py
             A rotation player (≥3 GP, ≥10 mpg) who missed his team's last
             game(s) is "absent". Per team, going into each game:
@@ -72,6 +72,18 @@ carry at least one flagged absence. The flagged names going into each team's nex
 game are real rotation players (e.g. Louisville: Seth Trimble, 3 games). Whether
 each is truly injured wasn't verified.
 
+## Download status (2026-12-21)
+
+Committed, gzipped: **2015, 2016, 2017 complete; 2018 through 2018-03-22**
+(626 calls, then CBBD's monthly quota ran out). Still to fetch: the rest of 2018,
+2019-2026 and 2027 so far, about 1,360 calls. Re-running
+`python -m bob_b.box_scores 2018 2027` resumes where it stopped. Pace it (roughly
+700 calls a month) so bob_daily.py keeps enough quota for its own calls.
+
+Preliminary backtest on 2018 alone (5,185 games): BOB-B 73.96% / Brier 0.1728
+vs BOB 73.64% / 0.1732; on games with |MISS_PROD diff| >= 0.10 (1,348),
+74.3% vs 73.1%. One season is not a verdict.
+
 ## To do (in order)
 
 1. [ ] **Pull history** (on your PC, needs `.cbbd_key`):
@@ -79,7 +91,7 @@ each is truly injured wasn't verified.
        quota on your CBBD tier first; it stops cleanly on a 429 and resumes where it
        left off).
 2. [ ] **This season:** `python -m bob_b.box_scores 2027` and commit
-       `data/bob_b/box/box_2027.csv`.
+       `data/bob_b/box/box_2027.csv.gz`.
 3. [ ] **Backtest:** `python -m bob_b.model_b backtest` (needs `data/games_pit.csv`).
        It also writes `data/bob_b/backtest_games.csv`; commit it, then run
        `python -m bob_i.compare` and BOB-B joins the BOB vs B vs I page.

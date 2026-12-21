@@ -14,7 +14,7 @@
 #
 # Needs (all local, like backtest_pit.py):
 #   data/games_pit.csv                    python fetch_data.py --pit 2015 2026
-#   data/bob_b/box/box_<season>.csv       python -m bob_b.box_scores 2015 2026
+#   data/bob_b/box/box_<season>.csv.gz    python -m bob_b.box_scores 2015 2026
 #
 # Usage:
 #   python -m bob_b.model_b backtest      # BOB vs BOB-B, walk-forward

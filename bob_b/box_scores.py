@@ -11,7 +11,8 @@
 # availability.py). That inference only uses games already played, so it can be
 # backtested point-in-time exactly like BOB.
 #
-# Store: data/bob_b/box/box_<season>.csv, one row per player per game:
+# Store: data/bob_b/box/box_<season>.csv.gz (gzipped, committed so the history
+# never has to be re-fetched), one row per player per game:
 #   game_id, season, date (ET), team (CBBD name), opponent, athlete_id, name,
 #   starter, minutes, game_score
 #
@@ -40,6 +41,11 @@ PAUSE_S = 0.5            # be polite to the API between day calls
 
 
 def box_path(season):
+    return os.path.join(BOX_DIR, f"box_{season}.csv.gz")
+
+
+def _legacy_path(season):
+    """Uncompressed store from before the switch to .csv.gz (still read)."""
     return os.path.join(BOX_DIR, f"box_{season}.csv")
 
 
@@ -83,6 +89,8 @@ def fetch_box_day(d, key):
 
 def load_box(season, path=None):
     p = path or box_path(season)
+    if path is None and not os.path.exists(p) and os.path.exists(_legacy_path(season)):
+        p = _legacy_path(season)
     if not os.path.exists(p):
         return pd.DataFrame(columns=BOX_COLUMNS)
     return pd.read_csv(p)
@@ -125,6 +133,8 @@ def update_season(season, key, through=None, refetch_last=2, verbose=True):
     os.makedirs(BOX_DIR, exist_ok=True)
     out.sort_values(["date", "game_id", "team", "athlete_id"]) \
         .to_csv(box_path(season), index=False)
+    if os.path.exists(_legacy_path(season)):
+        os.remove(_legacy_path(season))
     if verbose:
         print(f"  {season}: {len(out):,} player-game rows, {calls} calls", flush=True)
     return calls

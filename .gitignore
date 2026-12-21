@@ -50,9 +50,8 @@ Thumbs.db
 # Claude Code per-machine settings
 .claude/settings.local.json
 
-# BOB-B box scores: past seasons are large (~1.5 MB per day fetched) and
-# reproducible (python -m bob_b.box_scores 2015 2026). The current season is
-# committed so the shadow job can run on GitHub's runners.
-data/bob_b/box/*
-!data/bob_b/box/box_2027.csv
+# BOB-B box scores: committed gzipped (data/bob_b/box/box_<season>.csv.gz, a
+# few MB a season) because re-fetching the history costs ~160 CBBD calls a
+# season against a monthly quota. Uncompressed leftovers stay out.
+data/bob_b/box/*.csv
 data/bob_b/availability_pit.csv
