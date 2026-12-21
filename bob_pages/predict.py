@@ -14,6 +14,15 @@ from bob_pages.shared import fmt_pct, load_game_predictor
 
 def render():
     st.title("Predict a game")
+    tab_game, tab_bracket = st.tabs(["Any matchup", "March bracket"])
+    with tab_game:
+        _render_matchup()
+    with tab_bracket:
+        from bob_pages import bracket
+        bracket.render()
+
+
+def _render_matchup():
     st.markdown(
         "Pick any two D1 teams and where they're playing. BOB gives each side's win "
         "probability. **Tournament game?** Choose *Neutral court*: that's exactly "

@@ -1,0 +1,64 @@
+YEAR,REGION,ROUND,TEAM_HIGH,SEED_HIGH,TEAM_LOW,SEED_LOW,PRED_WINNER,PRED_SEED,PROB_HIGH_WINS,IMPLIED_LINE,BEST_WINDOW,MODEL
+2026,Midwest,R64,Michigan,1,UMBC,16,Michigan,1,0.9466666666666667,-1775,all_prior,RandomForest
+2026,Midwest,R64,Georgia,8,Saint Louis,9,Georgia,8,0.6666666666666666,-200,all_prior,RandomForest
+2026,Midwest,R64,Texas Tech,5,Akron,12,Texas Tech,5,0.7266666666666667,-266,all_prior,RandomForest
+2026,Midwest,R64,Alabama,4,Hofstra,13,Alabama,4,0.7063829787234043,-241,all_prior,RandomForest
+2026,Midwest,R64,Tennessee,6,SMU,11,Tennessee,6,0.5333333333333333,-114,all_prior,RandomForest
+2026,Midwest,R64,Virginia,3,Wright St.,14,Virginia,3,0.9525,-2005,all_prior,RandomForest
+2026,Midwest,R64,Kentucky,7,Santa Clara,10,Kentucky,7,0.5739060068471833,-135,all_prior,RandomForest
+2026,Midwest,R64,Iowa St.,2,Tennessee St.,15,Iowa St.,2,0.96,-2400,all_prior,RandomForest
+2026,Midwest,R32,Michigan,1,Georgia,8,Michigan,1,0.7333333333333333,-275,all_prior,RandomForest
+2026,Midwest,R32,Alabama,4,Texas Tech,5,Texas Tech,5,0.4696666666666667,-113,all_prior,RandomForest
+2026,Midwest,R32,Virginia,3,Tennessee,6,Virginia,3,0.6464646464646464,-183,all_prior,RandomForest
+2026,Midwest,R32,Iowa St.,2,Kentucky,7,Iowa St.,2,0.7333333333333333,-275,all_prior,RandomForest
+2026,Midwest,S16,Michigan,1,Texas Tech,5,Michigan,1,0.7866666666666666,-369,all_prior,RandomForest
+2026,Midwest,S16,Iowa St.,2,Virginia,3,Iowa St.,2,0.7246666666666667,-263,all_prior,RandomForest
+2026,Midwest,E8,Michigan,1,Iowa St.,2,Michigan,1,0.5975661375661376,-148,all_prior,RandomForest
+2026,West,R64,Arizona,1,LIU Brooklyn,16,Arizona,1,0.9066666666666666,-971,all_prior,RandomForest
+2026,West,R64,Villanova,8,Utah St.,9,Villanova,8,0.6183373793962029,-162,all_prior,RandomForest
+2026,West,R64,Wisconsin,5,High Point,12,Wisconsin,5,0.7666666666666667,-329,all_prior,RandomForest
+2026,West,R64,Arkansas,4,Hawaii,13,Arkansas,4,0.78,-355,all_prior,RandomForest
+2026,West,R64,BYU,6,North Carolina St.,11,BYU,6,0.7133333333333334,-249,all_prior,RandomForest
+2026,West,R64,Gonzaga,3,Kennesaw St.,14,Gonzaga,3,0.8,-400,all_prior,RandomForest
+2026,West,R64,Miami FL,7,Missouri,10,Miami FL,7,0.7189680365296804,-256,all_prior,RandomForest
+2026,West,R64,Purdue,2,Queens,15,Purdue,2,0.8866666666666667,-782,all_prior,RandomForest
+2026,West,R32,Arizona,1,Villanova,8,Arizona,1,0.8977777777777777,-878,all_prior,RandomForest
+2026,West,R32,Arkansas,4,Wisconsin,5,Arkansas,4,0.6291666666666667,-170,all_prior,RandomForest
+2026,West,R32,Gonzaga,3,BYU,6,Gonzaga,3,0.6006999255398362,-150,all_prior,RandomForest
+2026,West,R32,Purdue,2,Miami FL,7,Purdue,2,0.7,-233,all_prior,RandomForest
+2026,West,S16,Arizona,1,Arkansas,4,Arizona,1,0.7874509803921569,-370,all_prior,RandomForest
+2026,West,S16,Purdue,2,Gonzaga,3,Purdue,2,0.6530496453900709,-188,all_prior,RandomForest
+2026,West,E8,Arizona,1,Purdue,2,Arizona,1,0.6466666666666666,-183,all_prior,RandomForest
+2026,South,R64,Florida,1,Lehigh,16,Florida,1,0.9266666666666666,-1264,all_prior,RandomForest
+2026,South,R64,Clemson,8,Iowa,9,Iowa,9,0.2833333333333333,-253,all_prior,RandomForest
+2026,South,R64,Vanderbilt,5,McNeese St.,12,Vanderbilt,5,0.8,-400,all_prior,RandomForest
+2026,South,R64,Nebraska,4,Troy,13,Nebraska,4,0.9066666666666666,-971,all_prior,RandomForest
+2026,South,R64,North Carolina,6,VCU,11,North Carolina,6,0.6860373049360391,-219,all_prior,RandomForest
+2026,South,R64,Illinois,3,Penn,14,Illinois,3,0.8333333333333334,-500,all_prior,RandomForest
+2026,South,R64,Saint Mary's,7,Texas A&M,10,Saint Mary's,7,0.5866666666666667,-142,all_prior,RandomForest
+2026,South,R64,Houston,2,Idaho,15,Houston,2,0.8733333333333333,-689,all_prior,RandomForest
+2026,South,R32,Florida,1,Iowa,9,Florida,1,0.8066666666666666,-417,all_prior,RandomForest
+2026,South,R32,Nebraska,4,Vanderbilt,5,Vanderbilt,5,0.4125490196078431,-142,all_prior,RandomForest
+2026,South,R32,Illinois,3,North Carolina,6,Illinois,3,0.7728,-340,all_prior,RandomForest
+2026,South,R32,Houston,2,Saint Mary's,7,Houston,2,0.7993333333333333,-398,all_prior,RandomForest
+2026,South,S16,Florida,1,Vanderbilt,5,Florida,1,0.5766666666666667,-136,all_prior,RandomForest
+2026,South,S16,Houston,2,Illinois,3,Houston,2,0.606,-154,all_prior,RandomForest
+2026,South,E8,Florida,1,Houston,2,Houston,2,0.44,-127,all_prior,RandomForest
+2026,East,R64,Duke,1,Siena,16,Duke,1,0.9666666666666667,-2900,all_prior,RandomForest
+2026,East,R64,Ohio St.,8,TCU,9,Ohio St.,8,0.5794666666666667,-138,all_prior,RandomForest
+2026,East,R64,St. John's,5,Northern Iowa,12,St. John's,5,0.7466666666666667,-295,all_prior,RandomForest
+2026,East,R64,Kansas,4,Cal Baptist,13,Kansas,4,0.84,-525,all_prior,RandomForest
+2026,East,R64,Louisville,6,South Florida,11,Louisville,6,0.6923142918547174,-225,all_prior,RandomForest
+2026,East,R64,Michigan St.,3,North Dakota St.,14,Michigan St.,3,0.9133333333333333,-1054,all_prior,RandomForest
+2026,East,R64,UCLA,7,UCF,10,UCLA,7,0.7088013698630137,-243,all_prior,RandomForest
+2026,East,R64,Connecticut,2,Furman,15,Connecticut,2,0.96,-2400,all_prior,RandomForest
+2026,East,R32,Duke,1,Ohio St.,8,Duke,1,0.8433333333333334,-538,all_prior,RandomForest
+2026,East,R32,Kansas,4,St. John's,5,Kansas,4,0.5324550264550264,-114,all_prior,RandomForest
+2026,East,R32,Michigan St.,3,Louisville,6,Michigan St.,3,0.5715822784810126,-133,all_prior,RandomForest
+2026,East,R32,Connecticut,2,UCLA,7,Connecticut,2,0.78,-355,all_prior,RandomForest
+2026,East,S16,Duke,1,Kansas,4,Duke,1,0.8463829787234043,-551,all_prior,RandomForest
+2026,East,S16,Connecticut,2,Michigan St.,3,Connecticut,2,0.6793333333333333,-212,all_prior,RandomForest
+2026,East,E8,Duke,1,Connecticut,2,Duke,1,0.7063333333333334,-241,all_prior,RandomForest
+2026,Midwest / West,F4,Michigan,1,Arizona,1,Michigan,1,0.6155883597883599,-160,all_prior,RandomForest
+2026,South / East,F4,Duke,1,Houston,2,Duke,1,0.5796666666666667,-138,all_prior,RandomForest
+2026,Championship,Championship,Michigan,1,Duke,1,Duke,1,0.4732489451476793,-111,all_prior,RandomForest
