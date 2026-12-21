@@ -48,3 +48,43 @@ lineup news (no history to test).
 data/upset/: CBBD games with venues, per-game team stats, team home cities
 (2015-2026, ~220 calls). Venues geocoded offline with geonamescache (state
 centre as fallback).
+
+# Line movement (2026-12-21)
+
+`python -m research.line_movement fetch 2022 2027` then `test`. CBBD has
+opening spreads from 2025 on (none before), no opening moneylines. MOVE = open
+minus close spread (home side). Fitted on 2025, scored on 2026 (4,999 games
+with both spreads and a matching venue), plus BOB's frozen live 2026-27 picks.
+
+## 1. Does the move predict upsets beyond the closing price? No.
+
+With the closing price from the same CBBD record as the move: -0.0003
+bits/game (95% CI -0.0007 to +0.0001). A first version that used the closing
+moneyline from lines_history showed +0.0016, but that mixed two price sources;
+it disappears on a like-for-like close. The closing line has already absorbed
+the move.
+
+## 2. Does BOB see the move coming? Yes, the clearest signal found so far.
+
+When BOB disagrees with the OPENING line, the line tends to move BOB's way
+before tip-off (closing-line value):
+
+| | Games | corr(BOB vs open, move) | Line moved BOB's way | Avg CLV | ATS at the open |
+|---|---|---|---|---|---|
+| Backtest 2026, BOB gap >= 5 pts | 2,372 | +0.16 | 51.4% | +0.66 prob pts | 51.3% |
+| Backtest 2026, BOB-B gap >= 10 pts | 1,064 | +0.18 | 54.2% | +1.26 | 52.7% |
+| **Live 2026-27, BOB gap >= 5 pts** | 326 | +0.19 | **65.0%** | **+1.36** | 51.8% |
+| **Live 2026-27, BOB gap >= 10 pts** | 130 | | **66.3%** | **+1.84** | 51.5% |
+
+"Moved BOB's way" counts games where the line moved at all. ATS break-even at
+-110 is 52.4%.
+
+Reading: BOB's numbers predict where the market is going, so its value is at
+the opening number, not the close. That is the standard sign of a real edge
+(beating the closing line), but against-the-spread results at the open are not
+yet above break-even (51.5-52.9% on 130-2,372 games, roughly +/-1.5-4 pts of
+noise). Part of the move is likely the market converging on the same public
+ratings BOB uses, which an early bettor can still capture.
+
+Next: record the line at BOB's 8 a.m. freeze and at close every day, and track
+CLV live; the season adds ~4,000 games with opening lines.
