@@ -36,6 +36,7 @@ import json
 import os
 import sys
 import time
+import zipfile
 from datetime import datetime, timedelta
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -219,18 +220,62 @@ def _download_timemachine(date_str):
     return None
 
 
-def _snapshot_ratings(date_str, year, header):
+# Barttorvik stopped serving the per-day files above (they now answer 410 with a
+# pointer here). Each season's snapshots ship as one zipped CSV instead, every
+# day from preseason on: timemachine/bundles/<YEAR>_team_results_daily.zip.
+# Its snake_case columns map onto data/ratings.csv's names below; ranks, records
+# and pro_con_l are dropped as in RATINGS_DROP. adjt here is real tempo in every
+# season (ratings.csv's pre-2022 "adjt" is a rank: the mis-quoted header above).
+BUNDLE_URL = "https://barttorvik.com/timemachine/bundles/{year}_team_results_daily.zip"
+BUNDLE_RENAME = {
+    "team": "TEAM", "conf": "CONF", "adjoe": "adjoe", "adjde": "adjde",
+    "barthag": "barthag", "proj_w": "proj. W", "proj_l": "Proj. L",
+    "pro_con_w": "Pro Con W", "sos": "sos", "ncsos": "ncsos", "consos": "consos",
+    "proj_sos": "Proj. SOS", "proj_ncsos": "Proj. Noncon SOS",
+    "proj_consos": "Proj. Con SOS", "elite_sos": "elite SOS",
+    "elite_ncsos": "elite noncon SOS", "opp_oe": "Opp OE", "opp_de": "Opp DE",
+    "opp_proj_oe": "Opp Proj. OE", "opp_proj_de": "Opp Proj DE",
+    "con_adj_oe": "Con Adj OE", "con_adj_de": "Con Adj DE", "qual_o": "Qual O",
+    "qual_d": "Qual D", "qual_barthag": "Qual Barthag", "qual_games": "Qual Games",
+    "fun": "FUN", "con_pf": "ConPF", "con_pa": "ConPA", "con_poss": "ConPoss",
+    "con_oe": "ConOE", "con_de": "ConDE", "con_sos_remain": "ConSOSRemain",
+    "conf_win_pct": "Conf Win%", "wab": "WAB", "adjt": "adjt",
+}
+_BUNDLES = {}
+
+
+def _load_bundle(year):
+    """{YYYYMMDD: tidy ratings frame indexed by TEAM} for one season, from the
+    cached (or freshly downloaded) bundle zip. Empty dict if unavailable."""
+    if year in _BUNDLES:
+        return _BUNDLES[year]
+    os.makedirs(TIMEMACHINE_CACHE, exist_ok=True)
+    path = os.path.join(TIMEMACHINE_CACHE, f"{year}_team_results_daily.zip")
+    if not os.path.exists(path):
+        try:
+            req = Request(BUNDLE_URL.format(year=year), headers={"User-Agent": USER_AGENT})
+            with urlopen(req, timeout=120) as resp:
+                raw = resp.read()
+            with open(path, "wb") as f:
+                f.write(raw)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! no time-machine bundle for {year}: {e}", flush=True)
+            _BUNDLES[year] = {}
+            return _BUNDLES[year]
+    with zipfile.ZipFile(path) as z:
+        df = pd.read_csv(z.open(z.namelist()[0]))
+    df = df[["date"] + [c for c in BUNDLE_RENAME if c in df.columns]].rename(columns=BUNDLE_RENAME)
+    df["TEAM"] = df["TEAM"].astype(str).str.strip()
+    df.insert(1, "YEAR", year)
+    _BUNDLES[year] = {str(d): g.drop(columns="date").set_index("TEAM")
+                      for d, g in df.groupby("date")}
+    return _BUNDLES[year]
+
+
+def _snapshot_ratings(date_str, year, header=None):
     """Tidy ratings frame (indexed by TEAM) as of date_str, or None if missing.
-    ``header`` labels the snapshot's positional arrays (extra trailing field, if
-    any, is dropped by zip)."""
-    records = _download_timemachine(date_str)
-    if records is None:
-        return None
-    df = pd.DataFrame([dict(zip(header, r)) for r in records])
-    if "team" not in df.columns and "TEAM" not in df.columns:
-        return None
-    tidy = _tidy_ratings(df, year)
-    return tidy.set_index("TEAM")
+    Reads the season bundle; ``header`` is unused (kept for old callers)."""
+    return _load_bundle(year).get(date_str)
 
 
 def _nearest_snapshot(date_obj, year, header, cache, max_back=7):
@@ -261,7 +306,7 @@ def build_point_in_time_games(years, out_path=None):
         if gy.empty:
             print(f"[{year}] no games in games.csv — skipping", flush=True)
             continue
-        header = _season_header(year)
+        header = None          # bundles carry their own header
         cache = {}
         rows, unmatched = [], 0
         for g in gy.itertuples(index=False):

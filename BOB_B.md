@@ -81,12 +81,15 @@ each is truly injured wasn't verified.
 2. [ ] **This season:** `python -m bob_b.box_scores 2027` and commit
        `data/bob_b/box/box_2027.csv`.
 3. [ ] **Backtest:** `python -m bob_b.model_b backtest` (needs `data/games_pit.csv`).
+       It also writes `data/bob_b/backtest_games.csv`; commit it, then run
+       `python -m bob_i.compare` and BOB-B joins the BOB vs B vs I page.
        Read the verdict line. If HOLD, try the knobs at the top of
        `availability.py` once, then stop (don't tune to the test).
 4. [ ] **Train:** `python -m bob_b.model_b train` and commit the `.joblib`.
-5. [ ] **Shadow live:** add `python -m bob_b.shadow` as a step after
-       `bob_daily.py` in `.github/workflows/bob-daily.yml` (+1 CBBD call/day).
-6. [ ] **Site:** a "BOB vs BOB-B" panel on This Season (join the two files on
-       `game_id`), with and without override rows.
+5. [x] **Shadow live:** `python -m bob_b.shadow` runs after `bob_daily.py` in
+       `bob-daily.yml` once `data/bob_b/game_model_b.joblib` is committed (+1 CBBD call/day).
+6. [x] **Site:** the BOB vs B vs I page joins `predictions_b_<season>.csv` on
+       `game_id` automatically (the shadow step is already in bob-daily.yml,
+       guarded on the model file existing).
 7. [ ] **Decide** after a few hundred live games and the backtest: promote BOB-B
        or keep BOB.

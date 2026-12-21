@@ -14,7 +14,7 @@
     },
     "BOB-I": {
       "rule": "kl",
-      "threshold": 0.02,
+      "threshold": 0.12,
       "unit": "bits"
     }
   },
@@ -30,7 +30,8 @@
     2026
   ],
   "tuned_for": [
-    "BOB"
+    "BOB",
+    "BOB-I"
   ],
   "note": "Frozen thresholds for live bets. Re-run python -m bob_i.compare between seasons only."
 }

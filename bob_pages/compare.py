@@ -216,14 +216,19 @@ def _arena_bets(df, systems, thresholds, live):
                      "DATE", alt.Tooltip("units:Q", format="+.1f")])
         st.altair_chart(zero + line, width="stretch")
     if seas["season"].nunique() > 1:
-        with st.expander("By season"):
-            t = seas.assign(cell=[f"{r:+.1%} ({n})" if n else "—"
-                                  for r, n in zip(seas["roi"], seas["bets"])])
-            st.dataframe(t.pivot(index="season", columns="system", values="cell"),
+        st.markdown("**By season**: ROI (bets). Read this before the total: a betting "
+                    "edge that's real shows up in most seasons, not one or two.")
+        t = seas.assign(cell=[f"{r:+.1%} ({n})" if n else "—"
+                              for r, n in zip(seas["roi"], seas["bets"])])
+        st.dataframe(t.pivot(index="season", columns="system", values="cell"),
+                     width="stretch")
+        with st.expander("Threshold each season used"):
+            st.dataframe(seas.pivot(index="season", columns="system", values="threshold"),
                          width="stretch")
-            th = seas.pivot(index="season", columns="system", values="threshold")
-            st.caption("Threshold each season used:")
-            st.dataframe(th, width="stretch")
+        st.caption("Line sources: 2018–2023 are mostly aggregator 'consensus' lines; "
+                   "2024 on are single sportsbooks (ESPN BET, Bovada, DraftKings), the "
+                   "prices you could actually have bet. The first season has no earlier "
+                   "seasons to tune on, so it uses each rule's default threshold.")
     st.caption("The book's margin costs about 4–5% per bet, so 0% ROI is already beating "
                "a random bettor. Educational only: nothing here is betting advice.")
 
@@ -372,11 +377,19 @@ def render():
         waiting = {
             "BOB-B": "Needs its box-score history and trained model, then its daily "
                      "shadow run (see BOB_B.md).",
-            "BOB-I": "Starts with the first daily run after its model is trained "
-                     "(python -m bob_i.model_i train).",
+            "BOB-I": ("Model trained: its record starts with the next daily run "
+                      "(the BOB-I step in bob-daily.yml, on main)."
+                      if os.path.exists(os.path.join(cmp.OUT_DIR, "game_model_i.joblib"))
+                      else "Starts with the first daily run after its model is trained "
+                           "(python -m bob_i.model_i train)."),
         }
     else:
         df = bt
+        if df is not None and df["YEAR"].nunique() > 1:
+            yrs = sorted(int(y) for y in df["YEAR"].unique())
+            lo, hi = st.select_slider("Seasons", options=yrs, value=(yrs[0], yrs[-1]),
+                                      help="Season = the year it ends (2026 = 2025-26).")
+            df = df[df["YEAR"].between(lo, hi)]
         systems = cmp.present(df) if df is not None else []
         thresholds = _per_season_thresholds(systems, thr)
         waiting = {

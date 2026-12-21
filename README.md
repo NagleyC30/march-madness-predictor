@@ -16,10 +16,12 @@ of evidence back every number:
 And once a week you get to play against it: **Me vs BOB**.
 
 See **[BOB_PLAN.md](BOB_PLAN.md)** for the direction, the design decisions and
-the setup checklist, and **[BOB_B.md](BOB_B.md)** for BOB-B (BOB + player
-availability inferred from box scores; scaffolded, not live yet).
+the setup checklist, **[BOB_B.md](BOB_B.md)** for BOB-B (BOB + player
+availability inferred from box scores; scaffolded, not live yet) and
+**[BOB_I.md](BOB_I.md)** for BOB-I (the information-theory system: mutual
+information, maximum entropy, entropy and KL selection).
 
-## ✨ The site (5 pages)
+## ✨ The site (6 pages)
 
 | Page | What it does |
 |---|---|
@@ -28,6 +30,7 @@ availability inferred from box scores; scaffolded, not live yet).
 | **Me vs BOB** | Each Sunday, 10 games for the week. Pick blind before tip-off, then BOB's pick is revealed. Scored automatically. |
 | **Track Record** | The backtest, the model study (6 algorithms, 5 training windows: why one model), and how it works. |
 | **Betting Lab** | Can the picks beat real closing lines? (Tournament study; secondary.) |
+| **BOB vs B vs I** | BOB, BOB-B and BOB-I on identical games: every game (accuracy, Brier, bits), locks, bets, head to head and calibration by entropy. Backtest 2018–2026 and the live season. |
 
 ## ⚙️ How the live data flows
 
@@ -43,6 +46,8 @@ GitHub Action (bob-daily.yml, ~8 a.m. ET, Nov–Apr)
        ├─ CBBD API /games, /lines      → schedule, finals, betting lines
        ├─ settle yesterday, freeze today  → data/season/predictions_2027.csv
        └─ Sundays: pick next week's 10 games → data/slates/
+  └─ bob_i/shadow.py (once its model exists) → data/season/predictions_i_2027.csv
+  └─ bob_b/shadow.py (once its model exists) → data/season/predictions_b_2027.csv
   └─ commits data/ → Streamlit Cloud redeploys
 ```
 
@@ -53,13 +58,15 @@ are the only thing written at runtime (Postgres, below).
 
 | File | Purpose |
 |------|---------|
-| `app.py` | Streamlit router (5 pages). |
+| `app.py` | Streamlit router (6 pages). |
 | `bob_pages/` | One module per page (+ the study tabs and shared loaders). |
 | `bob_daily.py` | The daily job: ratings → settle → freeze → weekly slate. |
 | `cbbd.py` | CollegeBasketballData.com client + CBBD→Barttorvik team-name matcher. |
 | `season_stats.py` | Scores the live predictions vs baselines (pure pandas). |
 | `team_stats.py` | BOB's record by team and by conference, live season + point-in-time backtest (pure pandas). |
 | `game_model.py` | **The** BOB model: gradient boosting on rating differences + home court. |
+| `bob_i/` | BOB-I (information theory) + the three-way comparison behind the BOB vs B vs I page. See BOB_I.md. |
+| `bob_b/` | BOB-B (player availability). See BOB_B.md. |
 | `slate.py` / `slate_contest.py` / `contest.py` | Slate selection, contest rules, pick storage. |
 | `fetch_data.py`, `backtest_pit.py` | Historical games + the point-in-time backtest. `backtest_pit.py` also writes `data/game_backtest_pit_games.csv` (every scored game), which feeds the past-season team and conference records. Run it on your PC (`python fetch_data.py --pit 2015 2026`, then `python backtest_pit.py`) and commit that file. |
 | `mm_model.py`, `model_bakeoff.py`, `backtest_odds.py`, `betting_strategies.py`, … | The finished tournament/betting studies behind the Track Record and Betting Lab pages. |
