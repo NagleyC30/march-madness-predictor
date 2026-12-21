@@ -9,7 +9,7 @@
     },
     "BOB-B": {
       "rule": "gap",
-      "threshold": 0.05,
+      "threshold": 0.15,
       "unit": "pp"
     },
     "BOB-I": {
@@ -31,6 +31,7 @@
   ],
   "tuned_for": [
     "BOB",
+    "BOB-B",
     "BOB-I"
   ],
   "note": "Frozen thresholds for live bets. Re-run python -m bob_i.compare between seasons only."

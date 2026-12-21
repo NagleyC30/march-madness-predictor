@@ -222,3 +222,19 @@ def test_shadow_rows_freeze_tiers():
     assert g1["bob_i_pick"] == "Good" and g1["entropy_bits"] < info.LOCK_BITS
     assert set(out["tier"]) <= {"EDGE", "LOCK", "PASS"}
     assert ((out["tier"] == "EDGE") == (out["bet_team"] != "")).all()
+
+
+def test_build_backtest_ignores_duplicate_keys(tmp_path):
+    """A repeated game key in one system's file must not shift other rows."""
+    d = tmp_path
+    (d / "bob_b").mkdir()
+    (d / "bob_i").mkdir()
+    key = {"YEAR": [2026] * 3, "DATE": ["2026-01-01", "2026-01-02", "2026-01-03"],
+           "HOME": ["A", "B", "C"], "AWAY": ["X", "Y", "Z"]}
+    pd.DataFrame({**key, "GAME_TYPE": "conf", "NEUTRAL": False, "HOME_WIN": [1, 0, 1],
+                  "P_HOME": [0.7, 0.4, 0.6]}).to_csv(d / "game_backtest_pit_games.csv", index=False)
+    b = pd.DataFrame({**key, "P_BOB_B": [0.71, 0.41, 0.61]})
+    pd.concat([b.iloc[[0]], b]).to_csv(d / "bob_b" / "backtest_games.csv", index=False)
+    out = cmp.build_backtest(str(d))
+    assert len(out) == 3
+    assert out["P_BOB_B"].tolist() == [0.71, 0.41, 0.61]

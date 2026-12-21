@@ -72,32 +72,41 @@ carry at least one flagged absence. The flagged names going into each team's nex
 game are real rotation players (e.g. Louisville: Seth Trimble, 3 games). Whether
 each is truly injured wasn't verified.
 
-## Download status (2026-12-21)
+## Backtest (2026-12-21, full history)
 
-Committed, gzipped: **2015, 2016, 2017 complete; 2018 through 2018-03-22**
-(626 calls, then CBBD's monthly quota ran out). Still to fetch: the rest of 2018,
-2019-2026 and 2027 so far, about 1,360 calls. Re-running
-`python -m bob_b.box_scores 2018 2027` resumes where it stopped. Pace it (roughly
-700 calls a month) so bob_daily.py keeps enough quota for its own calls.
+All box scores 2015-2026 + 2027 to date are committed (gzipped, 2,000 CBBD
+calls in all). Walk-forward 2018-2026 on 46,682 games with box coverage:
 
-Preliminary backtest on 2018 alone (5,185 games): BOB-B 73.96% / Brier 0.1728
-vs BOB 73.64% / 0.1732; on games with |MISS_PROD diff| >= 0.10 (1,348),
-74.3% vs 73.1%. One season is not a verdict.
+| | Accuracy | Brier | Log loss |
+|---|---|---|---|
+| BOB | 72.44% | 0.1803 | 0.5333 |
+| **BOB-B** | **72.61%** | **0.1800** | **0.5325** |
+| BOB, games with \|MISS_PROD diff\| >= 0.10 (13,697) | 71.55% | 0.1856 | |
+| BOB-B, same games | 71.80% | 0.1844 | |
+
+**SHIP by the rule above** (lower Brier, no lost accuracy). Brier is better in
+8 of 9 seasons (2025 the exception). Where they pick different winners (2,108
+games), BOB-B is right 1,113 times to BOB's 995. On the BOB vs B vs I page it is the only system with
+positive bet ROI in both eras (2018-2021 +4.2%, 2022-2026 +2.2% on 979 bets);
+small, so treat it as a lead, not an edge.
+
+Model: data/bob_b/game_model_b.joblib (62,190 games). The shadow step in
+bob-daily.yml now runs every morning (+1 CBBD call/day).
 
 ## To do (in order)
 
-1. [ ] **Pull history** (on your PC, needs `.cbbd_key`):
+1. [x] **Pull history** (on your PC, needs `.cbbd_key`):
        `python -m bob_b.box_scores 2015 2026` (~1,800 CBBD calls, so check the
        quota on your CBBD tier first; it stops cleanly on a 429 and resumes where it
        left off).
-2. [ ] **This season:** `python -m bob_b.box_scores 2027` and commit
+2. [x] **This season:** `python -m bob_b.box_scores 2027` and commit
        `data/bob_b/box/box_2027.csv.gz`.
-3. [ ] **Backtest:** `python -m bob_b.model_b backtest` (needs `data/games_pit.csv`).
+3. [x] **Backtest:** `python -m bob_b.model_b backtest` (needs `data/games_pit.csv`).
        It also writes `data/bob_b/backtest_games.csv`; commit it, then run
        `python -m bob_i.compare` and BOB-B joins the BOB vs B vs I page.
        Read the verdict line. If HOLD, try the knobs at the top of
        `availability.py` once, then stop (don't tune to the test).
-4. [ ] **Train:** `python -m bob_b.model_b train` and commit the `.joblib`.
+4. [x] **Train:** `python -m bob_b.model_b train` and commit the `.joblib`.
 5. [x] **Shadow live:** `python -m bob_b.shadow` runs after `bob_daily.py` in
        `bob-daily.yml` once `data/bob_b/game_model_b.joblib` is committed (+1 CBBD call/day).
 6. [x] **Site:** the BOB vs B vs I page joins `predictions_b_<season>.csv` on

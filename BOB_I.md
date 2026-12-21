@@ -24,8 +24,12 @@ Noncon SOS, Qual Barthag, ConSOSRemain and Pro Con W.
 | | Accuracy | Brier | Bits/game | vs market (bits/game) |
 |---|---|---|---|---|
 | BOB | 72.3% | 0.1804 | 0.7697 | −0.0154 |
+| BOB-B (on its 46,674 covered games) | 72.6% | 0.1799 | 0.7682 | −0.0138 |
 | **BOB-I** | **72.7%** | **0.1783** | **0.7619** | −0.0092 |
 | Market (37,540 games with a clean line) | 73.0% | 0.1770 | 0.7591 | 0 |
+
+With all three on the page, every arena uses the 46,674 games all three
+predicted; BOB-I has the best Brier score of the three in all nine seasons.
 
 - BOB-I beats BOB on Brier and on bits in **all nine seasons**, by a little
   every time (smallest gap: 2023, 0.1846 vs 0.1849). A replay of BOB's walk-forward on the rebuilt point-in-time file matches

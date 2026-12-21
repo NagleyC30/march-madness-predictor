@@ -98,8 +98,15 @@ def build_backtest(data_dir=DATA_DIR):
     df = bob.rename(columns={"P_HOME": "P_BOB"})[KEY + ["GAME_TYPE", "NEUTRAL", Y, "P_BOB"]]
     bi = _read(os.path.join(data_dir, "bob_i", "backtest_games.csv"), KEY + ["P_BOB_I"])
     bb = _read(os.path.join(data_dir, "bob_b", "backtest_games.csv"), KEY + ["P_BOB_B"])
-    df["P_BOB_I"] = np.nan if bi is None else df[KEY].merge(bi, on=KEY, how="left")["P_BOB_I"]
-    df["P_BOB_B"] = np.nan if bb is None else df[KEY].merge(bb, on=KEY, how="left")["P_BOB_B"]
+    # One row per game on the right (BOB-B's availability join can repeat a key
+    # when a team has two box-score rows on a date), assigned by position so a
+    # stray duplicate can never shift later rows onto the wrong game.
+    for col, other in (("P_BOB_I", bi), ("P_BOB_B", bb)):
+        if other is None:
+            df[col] = np.nan
+        else:
+            other = other.drop_duplicates(KEY, keep="first")
+            df[col] = df[KEY].merge(other, on=KEY, how="left")[col].to_numpy()
     lines = _read(os.path.join(data_dir, "bob_i", "lines_history.csv"),
                   KEY + ["NEUTRAL", "P_MKT_HOME", "ML_HOME", "ML_AWAY"])
     if lines is None:
