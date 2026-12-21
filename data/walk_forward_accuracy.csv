@@ -1,481 +1,511 @@
 window,test_year,train_years,model,cv_score,round,cascade_correct,cascade_total,cascade_accuracy,indep_correct,indep_total,indep_accuracy
-all_prior,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,R64,22,32,0.6875,22,32,0.6875
-all_prior,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,R32,6,7,0.8571428571428571,14,16,0.875
-all_prior,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,S16,2,5,0.4,4,8,0.5
-all_prior,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,E8,0,0,,1,4,0.25
-all_prior,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,F4,0,0,,2,2,1.0
-all_prior,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,Championship,0,0,,1,1,1.0
-all_prior,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,R64,22,32,0.6875,22,32,0.6875
-all_prior,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,R32,5,7,0.7142857142857143,11,16,0.6875
-all_prior,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,S16,2,2,1.0,6,8,0.75
-all_prior,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,E8,1,1,1.0,3,4,0.75
-all_prior,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,F4,0,0,,1,1,1.0
-all_prior,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,Championship,0,0,,0,0,
-all_prior,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,R64,25,32,0.78125,25,32,0.78125
-all_prior,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,R32,7,9,0.7777777777777778,11,16,0.6875
-all_prior,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,S16,0,3,0.0,2,8,0.25
-all_prior,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,E8,0,0,,1,4,0.25
-all_prior,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,F4,0,0,,1,1,1.0
-all_prior,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,Championship,0,0,,0,0,
-all_prior,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,R64,21,32,0.65625,21,32,0.65625
-all_prior,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,R32,4,7,0.5714285714285714,13,16,0.8125
-all_prior,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,S16,2,2,1.0,6,8,0.75
-all_prior,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,E8,1,2,0.5,2,4,0.5
-all_prior,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,F4,1,1,1.0,2,2,1.0
-all_prior,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,Championship,0,0,,1,1,1.0
-all_prior,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,R64,22,32,0.6875,22,32,0.6875
-all_prior,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,R32,7,7,1.0,12,16,0.75
-all_prior,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,S16,1,5,0.2,4,8,0.5
-all_prior,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,E8,0,0,,2,4,0.5
-all_prior,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,F4,0,0,,1,1,1.0
-all_prior,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,Championship,0,0,,0,0,
-all_prior,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,R64,25,32,0.78125,25,32,0.78125
-all_prior,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,R32,6,9,0.6666666666666666,11,16,0.6875
-all_prior,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,S16,2,3,0.6666666666666666,5,8,0.625
-all_prior,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,E8,0,1,0.0,1,4,0.25
-all_prior,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,F4,0,0,,0,1,0.0
-all_prior,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,Championship,0,0,,0,0,
-all_prior,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,R64,27,32,0.84375,27,32,0.84375
-all_prior,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,R32,9,12,0.75,13,16,0.8125
-all_prior,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,S16,3,3,1.0,7,8,0.875
-all_prior,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,E8,2,2,1.0,3,4,0.75
-all_prior,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,F4,1,1,1.0,1,1,1.0
-all_prior,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,Championship,0,0,,0,0,
-all_prior,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,R64,21,32,0.65625,21,32,0.65625
-all_prior,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,R32,5,6,0.8333333333333334,14,16,0.875
-all_prior,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,S16,3,3,1.0,7,8,0.875
-all_prior,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,E8,1,2,0.5,2,4,0.5
-all_prior,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,F4,0,0,,0,1,0.0
-all_prior,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,Championship,0,0,,0,0,
-all_prior,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,R64,29,32,0.90625,29,32,0.90625
-all_prior,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,R32,8,13,0.6153846153846154,11,16,0.6875
-all_prior,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,S16,4,4,1.0,5,8,0.625
-all_prior,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,E8,1,1,1.0,2,4,0.5
-all_prior,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,F4,1,1,1.0,1,1,1.0
-all_prior,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,Championship,0,0,,0,0,
-all_prior,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,R64,23,32,0.71875,23,32,0.71875
-all_prior,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,R32,5,8,0.625,10,16,0.625
-all_prior,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,S16,1,2,0.5,4,8,0.5
-all_prior,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,E8,1,1,1.0,3,4,0.75
-all_prior,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,F4,0,0,,1,2,0.5
-all_prior,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,Championship,0,0,,1,1,1.0
-all_prior,2019,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7304793028322439,R64,21,32,0.65625,21,32,0.65625
-all_prior,2019,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7304793028322439,R32,6,6,1.0,16,16,1.0
-all_prior,2019,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7304793028322439,S16,3,6,0.5,5,8,0.625
-all_prior,2019,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7304793028322439,E8,0,1,0.0,1,4,0.25
-all_prior,2019,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7304793028322439,F4,0,0,,2,2,1.0
-all_prior,2019,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7304793028322439,Championship,0,0,,1,1,1.0
-all_prior,2021,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7223743878106295,R64,22,32,0.6875,22,32,0.6875
-all_prior,2021,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7223743878106295,R32,5,8,0.625,10,16,0.625
-all_prior,2021,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7223743878106295,S16,0,0,,6,8,0.75
-all_prior,2021,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7223743878106295,E8,0,0,,3,4,0.75
-all_prior,2021,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7223743878106295,F4,1,1,1.0,1,1,1.0
-all_prior,2021,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7223743878106295,Championship,0,0,,0,0,
-all_prior,2022,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.732274844720497,R64,22,32,0.6875,22,32,0.6875
-all_prior,2022,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.732274844720497,R32,5,7,0.7142857142857143,11,16,0.6875
-all_prior,2022,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.732274844720497,S16,2,2,1.0,5,8,0.625
-all_prior,2022,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.732274844720497,E8,0,1,0.0,2,4,0.5
-all_prior,2022,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.732274844720497,F4,0,0,,1,1,1.0
-all_prior,2022,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.732274844720497,Championship,0,0,,0,0,
-all_prior,2023,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.730326656808711,R64,23,32,0.71875,23,32,0.71875
-all_prior,2023,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.730326656808711,R32,5,9,0.5555555555555556,11,16,0.6875
-all_prior,2023,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.730326656808711,S16,1,3,0.3333333333333333,4,8,0.5
-all_prior,2023,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.730326656808711,E8,0,0,,1,4,0.25
-all_prior,2023,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.730326656808711,F4,0,0,,2,2,1.0
-all_prior,2023,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.730326656808711,Championship,0,0,,0,1,0.0
-all_prior,2024,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7206160999709386,R64,22,32,0.6875,22,32,0.6875
-all_prior,2024,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7206160999709386,R32,7,7,1.0,15,16,0.9375
-all_prior,2024,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7206160999709386,S16,2,4,0.5,3,8,0.375
-all_prior,2024,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7206160999709386,E8,1,1,1.0,3,4,0.75
-all_prior,2024,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7206160999709386,F4,0,0,,2,2,1.0
-all_prior,2024,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7206160999709386,Championship,0,0,,0,1,0.0
-all_prior,2025,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7181818181818183,R64,26,32,0.8125,26,32,0.8125
-all_prior,2025,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7181818181818183,R32,7,10,0.7,12,16,0.75
-all_prior,2025,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7181818181818183,S16,4,4,1.0,8,8,1.0
-all_prior,2025,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7181818181818183,E8,4,4,1.0,4,4,1.0
-all_prior,2025,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7181818181818183,F4,0,1,0.0,0,1,0.0
-all_prior,2025,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7181818181818183,Championship,0,0,,0,0,
-last_1_year,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,R64,22,32,0.6875,22,32,0.6875
-last_1_year,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,R32,6,7,0.8571428571428571,14,16,0.875
-last_1_year,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,S16,2,5,0.4,4,8,0.5
-last_1_year,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,E8,0,0,,1,4,0.25
-last_1_year,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,F4,0,0,,2,2,1.0
-last_1_year,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,Championship,0,0,,1,1,1.0
-last_1_year,2010,[np.int64(2009)],RandomForest,0.7641025641025643,R64,25,32,0.78125,25,32,0.78125
-last_1_year,2010,[np.int64(2009)],RandomForest,0.7641025641025643,R32,4,9,0.4444444444444444,10,16,0.625
-last_1_year,2010,[np.int64(2009)],RandomForest,0.7641025641025643,S16,1,1,1.0,6,8,0.75
-last_1_year,2010,[np.int64(2009)],RandomForest,0.7641025641025643,E8,0,1,0.0,2,4,0.5
-last_1_year,2010,[np.int64(2009)],RandomForest,0.7641025641025643,F4,0,0,,1,1,1.0
-last_1_year,2010,[np.int64(2009)],RandomForest,0.7641025641025643,Championship,0,0,,0,0,
-last_1_year,2011,[np.int64(2010)],BaggingClassifier,0.7205128205128205,R64,23,32,0.71875,23,32,0.71875
-last_1_year,2011,[np.int64(2010)],BaggingClassifier,0.7205128205128205,R32,5,8,0.625,12,16,0.75
-last_1_year,2011,[np.int64(2010)],BaggingClassifier,0.7205128205128205,S16,1,4,0.25,3,8,0.375
-last_1_year,2011,[np.int64(2010)],BaggingClassifier,0.7205128205128205,E8,0,0,,0,4,0.0
-last_1_year,2011,[np.int64(2010)],BaggingClassifier,0.7205128205128205,F4,0,0,,1,1,1.0
-last_1_year,2011,[np.int64(2010)],BaggingClassifier,0.7205128205128205,Championship,0,0,,0,0,
-last_1_year,2012,[np.int64(2011)],RandomForest,0.6897435897435897,R64,17,32,0.53125,17,32,0.53125
-last_1_year,2012,[np.int64(2011)],RandomForest,0.6897435897435897,R32,3,4,0.75,11,16,0.6875
-last_1_year,2012,[np.int64(2011)],RandomForest,0.6897435897435897,S16,1,1,1.0,7,8,0.875
-last_1_year,2012,[np.int64(2011)],RandomForest,0.6897435897435897,E8,0,0,,1,4,0.25
-last_1_year,2012,[np.int64(2011)],RandomForest,0.6897435897435897,F4,1,1,1.0,2,2,1.0
-last_1_year,2012,[np.int64(2011)],RandomForest,0.6897435897435897,Championship,0,0,,1,1,1.0
-last_1_year,2013,[np.int64(2012)],RandomForest,0.6666666666666667,R64,23,32,0.71875,23,32,0.71875
-last_1_year,2013,[np.int64(2012)],RandomForest,0.6666666666666667,R32,7,7,1.0,13,16,0.8125
-last_1_year,2013,[np.int64(2012)],RandomForest,0.6666666666666667,S16,1,5,0.2,4,8,0.5
-last_1_year,2013,[np.int64(2012)],RandomForest,0.6666666666666667,E8,0,0,,2,4,0.5
-last_1_year,2013,[np.int64(2012)],RandomForest,0.6666666666666667,F4,0,0,,1,1,1.0
-last_1_year,2013,[np.int64(2012)],RandomForest,0.6666666666666667,Championship,0,0,,0,0,
-last_1_year,2014,[np.int64(2013)],BaggingClassifier,0.6705128205128206,R64,21,32,0.65625,21,32,0.65625
-last_1_year,2014,[np.int64(2013)],BaggingClassifier,0.6705128205128206,R32,8,8,1.0,13,16,0.8125
-last_1_year,2014,[np.int64(2013)],BaggingClassifier,0.6705128205128206,S16,2,3,0.6666666666666666,6,8,0.75
-last_1_year,2014,[np.int64(2013)],BaggingClassifier,0.6705128205128206,E8,0,1,0.0,2,4,0.5
-last_1_year,2014,[np.int64(2013)],BaggingClassifier,0.6705128205128206,F4,0,0,,0,1,0.0
-last_1_year,2014,[np.int64(2013)],BaggingClassifier,0.6705128205128206,Championship,0,0,,0,0,
-last_1_year,2015,[np.int64(2014)],RandomForest,0.6717948717948719,R64,25,32,0.78125,25,32,0.78125
-last_1_year,2015,[np.int64(2014)],RandomForest,0.6717948717948719,R32,6,10,0.6,12,16,0.75
-last_1_year,2015,[np.int64(2014)],RandomForest,0.6717948717948719,S16,2,2,1.0,7,8,0.875
-last_1_year,2015,[np.int64(2014)],RandomForest,0.6717948717948719,E8,3,3,1.0,4,4,1.0
-last_1_year,2015,[np.int64(2014)],RandomForest,0.6717948717948719,F4,0,1,0.0,0,1,0.0
-last_1_year,2015,[np.int64(2014)],RandomForest,0.6717948717948719,Championship,0,0,,0,0,
-last_1_year,2016,[np.int64(2015)],RandomForest,0.8025641025641026,R64,23,32,0.71875,23,32,0.71875
-last_1_year,2016,[np.int64(2015)],RandomForest,0.8025641025641026,R32,5,8,0.625,13,16,0.8125
-last_1_year,2016,[np.int64(2015)],RandomForest,0.8025641025641026,S16,4,4,1.0,7,8,0.875
-last_1_year,2016,[np.int64(2015)],RandomForest,0.8025641025641026,E8,0,2,0.0,1,4,0.25
-last_1_year,2016,[np.int64(2015)],RandomForest,0.8025641025641026,F4,0,0,,0,1,0.0
-last_1_year,2016,[np.int64(2015)],RandomForest,0.8025641025641026,Championship,0,0,,0,0,
-last_1_year,2017,[np.int64(2016)],RandomForest,0.6871794871794872,R64,27,32,0.84375,27,32,0.84375
-last_1_year,2017,[np.int64(2016)],RandomForest,0.6871794871794872,R32,6,11,0.5454545454545454,9,16,0.5625
-last_1_year,2017,[np.int64(2016)],RandomForest,0.6871794871794872,S16,1,2,0.5,5,8,0.625
-last_1_year,2017,[np.int64(2016)],RandomForest,0.6871794871794872,E8,0,0,,2,4,0.5
-last_1_year,2017,[np.int64(2016)],RandomForest,0.6871794871794872,F4,0,1,0.0,0,1,0.0
-last_1_year,2017,[np.int64(2016)],RandomForest,0.6871794871794872,Championship,0,0,,0,0,
-last_1_year,2018,[np.int64(2017)],RandomForest,0.7397435897435898,R64,25,32,0.78125,25,32,0.78125
-last_1_year,2018,[np.int64(2017)],RandomForest,0.7397435897435898,R32,6,9,0.6666666666666666,10,16,0.625
-last_1_year,2018,[np.int64(2017)],RandomForest,0.7397435897435898,S16,1,1,1.0,4,8,0.5
-last_1_year,2018,[np.int64(2017)],RandomForest,0.7397435897435898,E8,1,2,0.5,2,4,0.5
-last_1_year,2018,[np.int64(2017)],RandomForest,0.7397435897435898,F4,0,0,,1,2,0.5
-last_1_year,2018,[np.int64(2017)],RandomForest,0.7397435897435898,Championship,0,0,,1,1,1.0
-last_1_year,2019,[np.int64(2018)],RandomForest,0.6807692307692308,R64,23,32,0.71875,23,32,0.71875
-last_1_year,2019,[np.int64(2018)],RandomForest,0.6807692307692308,R32,6,8,0.75,14,16,0.875
-last_1_year,2019,[np.int64(2018)],RandomForest,0.6807692307692308,S16,3,5,0.6,6,8,0.75
-last_1_year,2019,[np.int64(2018)],RandomForest,0.6807692307692308,E8,0,1,0.0,2,4,0.5
-last_1_year,2019,[np.int64(2018)],RandomForest,0.6807692307692308,F4,0,0,,2,2,1.0
-last_1_year,2019,[np.int64(2018)],RandomForest,0.6807692307692308,Championship,0,0,,1,1,1.0
-last_1_year,2021,[np.int64(2019)],RandomForest,0.7782051282051282,R64,22,32,0.6875,22,32,0.6875
-last_1_year,2021,[np.int64(2019)],RandomForest,0.7782051282051282,R32,3,6,0.5,10,16,0.625
-last_1_year,2021,[np.int64(2019)],RandomForest,0.7782051282051282,S16,1,1,1.0,5,8,0.625
-last_1_year,2021,[np.int64(2019)],RandomForest,0.7782051282051282,E8,1,1,1.0,3,4,0.75
-last_1_year,2021,[np.int64(2019)],RandomForest,0.7782051282051282,F4,0,1,0.0,0,1,0.0
-last_1_year,2021,[np.int64(2019)],RandomForest,0.7782051282051282,Championship,0,0,,0,0,
-last_1_year,2022,[np.int64(2021)],BaggingClassifier,0.7217948717948718,R64,21,32,0.65625,21,32,0.65625
-last_1_year,2022,[np.int64(2021)],BaggingClassifier,0.7217948717948718,R32,6,7,0.8571428571428571,12,16,0.75
-last_1_year,2022,[np.int64(2021)],BaggingClassifier,0.7217948717948718,S16,0,1,0.0,3,8,0.375
-last_1_year,2022,[np.int64(2021)],BaggingClassifier,0.7217948717948718,E8,1,1,1.0,3,4,0.75
-last_1_year,2022,[np.int64(2021)],BaggingClassifier,0.7217948717948718,F4,0,0,,1,1,1.0
-last_1_year,2022,[np.int64(2021)],BaggingClassifier,0.7217948717948718,Championship,0,0,,0,0,
-last_1_year,2023,[np.int64(2022)],BaggingClassifier,0.7025641025641025,R64,23,32,0.71875,23,32,0.71875
-last_1_year,2023,[np.int64(2022)],BaggingClassifier,0.7025641025641025,R32,4,8,0.5,9,16,0.5625
-last_1_year,2023,[np.int64(2022)],BaggingClassifier,0.7025641025641025,S16,1,2,0.5,3,8,0.375
-last_1_year,2023,[np.int64(2022)],BaggingClassifier,0.7025641025641025,E8,0,0,,1,4,0.25
-last_1_year,2023,[np.int64(2022)],BaggingClassifier,0.7025641025641025,F4,0,0,,1,2,0.5
-last_1_year,2023,[np.int64(2022)],BaggingClassifier,0.7025641025641025,Championship,0,0,,1,1,1.0
-last_1_year,2024,[np.int64(2023)],BaggingClassifier,0.6307692307692307,R64,21,32,0.65625,21,32,0.65625
-last_1_year,2024,[np.int64(2023)],BaggingClassifier,0.6307692307692307,R32,5,6,0.8333333333333334,15,16,0.9375
-last_1_year,2024,[np.int64(2023)],BaggingClassifier,0.6307692307692307,S16,4,5,0.8,5,8,0.625
-last_1_year,2024,[np.int64(2023)],BaggingClassifier,0.6307692307692307,E8,2,2,1.0,3,4,0.75
-last_1_year,2024,[np.int64(2023)],BaggingClassifier,0.6307692307692307,F4,0,1,0.0,1,2,0.5
-last_1_year,2024,[np.int64(2023)],BaggingClassifier,0.6307692307692307,Championship,0,0,,0,1,0.0
-last_1_year,2025,[np.int64(2024)],RandomForest,0.65,R64,27,32,0.84375,27,32,0.84375
-last_1_year,2025,[np.int64(2024)],RandomForest,0.65,R32,9,11,0.8181818181818182,13,16,0.8125
-last_1_year,2025,[np.int64(2024)],RandomForest,0.65,S16,5,5,1.0,8,8,1.0
-last_1_year,2025,[np.int64(2024)],RandomForest,0.65,E8,3,4,0.75,3,4,0.75
-last_1_year,2025,[np.int64(2024)],RandomForest,0.65,F4,0,0,,0,1,0.0
-last_1_year,2025,[np.int64(2024)],RandomForest,0.65,Championship,0,0,,0,0,
-last_3_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,R64,22,32,0.6875,22,32,0.6875
-last_3_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,R32,6,7,0.8571428571428571,14,16,0.875
-last_3_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,S16,2,5,0.4,4,8,0.5
-last_3_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,E8,0,0,,1,4,0.25
-last_3_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,F4,0,0,,2,2,1.0
-last_3_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,Championship,0,0,,1,1,1.0
-last_3_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,R64,22,32,0.6875,22,32,0.6875
-last_3_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,R32,5,7,0.7142857142857143,11,16,0.6875
-last_3_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,S16,2,2,1.0,6,8,0.75
-last_3_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,E8,1,1,1.0,3,4,0.75
-last_3_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,F4,0,0,,1,1,1.0
-last_3_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,Championship,0,0,,0,0,
-last_3_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,R64,25,32,0.78125,25,32,0.78125
-last_3_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,R32,7,9,0.7777777777777778,11,16,0.6875
-last_3_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,S16,0,3,0.0,2,8,0.25
-last_3_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,E8,0,0,,1,4,0.25
-last_3_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,F4,0,0,,1,1,1.0
-last_3_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,Championship,0,0,,0,0,
-last_3_years,2012,"[np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.6756756756756757,R64,19,32,0.59375,19,32,0.59375
-last_3_years,2012,"[np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.6756756756756757,R32,3,5,0.6,11,16,0.6875
-last_3_years,2012,"[np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.6756756756756757,S16,2,2,1.0,6,8,0.75
-last_3_years,2012,"[np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.6756756756756757,E8,1,2,0.5,3,4,0.75
-last_3_years,2012,"[np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.6756756756756757,F4,1,1,1.0,2,2,1.0
-last_3_years,2012,"[np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.6756756756756757,Championship,0,0,,1,1,1.0
-last_3_years,2013,"[np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.6810810810810811,R64,21,32,0.65625,21,32,0.65625
-last_3_years,2013,"[np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.6810810810810811,R32,6,6,1.0,13,16,0.8125
-last_3_years,2013,"[np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.6810810810810811,S16,3,5,0.6,6,8,0.75
-last_3_years,2013,"[np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.6810810810810811,E8,1,2,0.5,2,4,0.5
-last_3_years,2013,"[np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.6810810810810811,F4,0,0,,1,1,1.0
-last_3_years,2013,"[np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.6810810810810811,Championship,0,0,,0,0,
-last_3_years,2014,"[np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7027027027027027,R64,24,32,0.75,24,32,0.75
-last_3_years,2014,"[np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7027027027027027,R32,5,8,0.625,10,16,0.625
-last_3_years,2014,"[np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7027027027027027,S16,2,4,0.5,5,8,0.625
-last_3_years,2014,"[np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7027027027027027,E8,0,0,,1,4,0.25
-last_3_years,2014,"[np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7027027027027027,F4,0,0,,0,1,0.0
-last_3_years,2014,"[np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7027027027027027,Championship,0,0,,0,0,
-last_3_years,2015,"[np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6918918918918918,R64,27,32,0.84375,27,32,0.84375
-last_3_years,2015,"[np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6918918918918918,R32,9,12,0.75,13,16,0.8125
-last_3_years,2015,"[np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6918918918918918,S16,3,3,1.0,8,8,1.0
-last_3_years,2015,"[np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6918918918918918,E8,3,3,1.0,3,4,0.75
-last_3_years,2015,"[np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6918918918918918,F4,0,1,0.0,0,1,0.0
-last_3_years,2015,"[np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6918918918918918,Championship,0,0,,0,0,
-last_3_years,2016,"[np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7214714714714715,R64,23,32,0.71875,23,32,0.71875
-last_3_years,2016,"[np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7214714714714715,R32,6,7,0.8571428571428571,14,16,0.875
-last_3_years,2016,"[np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7214714714714715,S16,3,4,0.75,6,8,0.75
-last_3_years,2016,"[np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7214714714714715,E8,0,1,0.0,1,4,0.25
-last_3_years,2016,"[np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7214714714714715,F4,0,0,,0,1,0.0
-last_3_years,2016,"[np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7214714714714715,Championship,0,0,,0,0,
-last_3_years,2017,"[np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7484984984984985,R64,28,32,0.875,28,32,0.875
-last_3_years,2017,"[np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7484984984984985,R32,6,12,0.5,9,16,0.5625
-last_3_years,2017,"[np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7484984984984985,S16,3,3,1.0,6,8,0.75
-last_3_years,2017,"[np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7484984984984985,E8,1,2,0.5,2,4,0.5
-last_3_years,2017,"[np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7484984984984985,F4,0,1,0.0,0,1,0.0
-last_3_years,2017,"[np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7484984984984985,Championship,0,0,,0,0,
-last_3_years,2018,"[np.int64(2015), np.int64(2016), np.int64(2017)]",BaggingClassifier,0.7761261261261262,R64,21,32,0.65625,21,32,0.65625
-last_3_years,2018,"[np.int64(2015), np.int64(2016), np.int64(2017)]",BaggingClassifier,0.7761261261261262,R32,5,7,0.7142857142857143,10,16,0.625
-last_3_years,2018,"[np.int64(2015), np.int64(2016), np.int64(2017)]",BaggingClassifier,0.7761261261261262,S16,0,1,0.0,3,8,0.375
-last_3_years,2018,"[np.int64(2015), np.int64(2016), np.int64(2017)]",BaggingClassifier,0.7761261261261262,E8,0,0,,3,4,0.75
-last_3_years,2018,"[np.int64(2015), np.int64(2016), np.int64(2017)]",BaggingClassifier,0.7761261261261262,F4,0,0,,1,2,0.5
-last_3_years,2018,"[np.int64(2015), np.int64(2016), np.int64(2017)]",BaggingClassifier,0.7761261261261262,Championship,0,0,,1,1,1.0
-last_3_years,2019,"[np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.6324324324324324,R64,21,32,0.65625,21,32,0.65625
-last_3_years,2019,"[np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.6324324324324324,R32,5,6,0.8333333333333334,15,16,0.9375
-last_3_years,2019,"[np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.6324324324324324,S16,4,6,0.6666666666666666,5,8,0.625
-last_3_years,2019,"[np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.6324324324324324,E8,0,1,0.0,1,4,0.25
-last_3_years,2019,"[np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.6324324324324324,F4,0,0,,2,2,1.0
-last_3_years,2019,"[np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.6324324324324324,Championship,0,0,,1,1,1.0
-last_3_years,2021,"[np.int64(2017), np.int64(2018), np.int64(2019)]",BaggingClassifier,0.6793741109530584,R64,22,32,0.6875,22,32,0.6875
-last_3_years,2021,"[np.int64(2017), np.int64(2018), np.int64(2019)]",BaggingClassifier,0.6793741109530584,R32,3,7,0.42857142857142855,7,16,0.4375
-last_3_years,2021,"[np.int64(2017), np.int64(2018), np.int64(2019)]",BaggingClassifier,0.6793741109530584,S16,1,1,1.0,6,8,0.75
-last_3_years,2021,"[np.int64(2017), np.int64(2018), np.int64(2019)]",BaggingClassifier,0.6793741109530584,E8,0,0,,3,4,0.75
-last_3_years,2021,"[np.int64(2017), np.int64(2018), np.int64(2019)]",BaggingClassifier,0.6793741109530584,F4,0,0,,1,1,1.0
-last_3_years,2021,"[np.int64(2017), np.int64(2018), np.int64(2019)]",BaggingClassifier,0.6793741109530584,Championship,0,0,,0,0,
-last_3_years,2022,"[np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.6843527738264581,R64,23,32,0.71875,23,32,0.71875
-last_3_years,2022,"[np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.6843527738264581,R32,4,7,0.5714285714285714,10,16,0.625
-last_3_years,2022,"[np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.6843527738264581,S16,1,1,1.0,3,8,0.375
-last_3_years,2022,"[np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.6843527738264581,E8,0,1,0.0,3,4,0.75
-last_3_years,2022,"[np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.6843527738264581,F4,0,0,,1,1,1.0
-last_3_years,2022,"[np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.6843527738264581,Championship,0,0,,0,0,
-last_3_years,2023,"[np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7135135135135136,R64,25,32,0.78125,25,32,0.78125
-last_3_years,2023,"[np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7135135135135136,R32,4,10,0.4,9,16,0.5625
-last_3_years,2023,"[np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7135135135135136,S16,0,1,0.0,2,8,0.25
-last_3_years,2023,"[np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7135135135135136,E8,0,0,,0,4,0.0
-last_3_years,2023,"[np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7135135135135136,F4,0,0,,1,2,0.5
-last_3_years,2023,"[np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7135135135135136,Championship,0,0,,1,1,1.0
-last_3_years,2024,"[np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.654054054054054,R64,22,32,0.6875,22,32,0.6875
-last_3_years,2024,"[np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.654054054054054,R32,6,7,0.8571428571428571,15,16,0.9375
-last_3_years,2024,"[np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.654054054054054,S16,3,5,0.6,4,8,0.5
-last_3_years,2024,"[np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.654054054054054,E8,1,1,1.0,3,4,0.75
-last_3_years,2024,"[np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.654054054054054,F4,0,0,,1,2,0.5
-last_3_years,2024,"[np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.654054054054054,Championship,0,0,,0,1,0.0
-last_3_years,2025,"[np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7,R64,24,32,0.75,24,32,0.75
-last_3_years,2025,"[np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7,R32,5,8,0.625,11,16,0.6875
-last_3_years,2025,"[np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7,S16,2,2,1.0,6,8,0.75
-last_3_years,2025,"[np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7,E8,4,4,1.0,4,4,1.0
-last_3_years,2025,"[np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7,F4,1,1,1.0,1,1,1.0
-last_3_years,2025,"[np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7,Championship,0,0,,0,0,
-last_5_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,R64,22,32,0.6875,22,32,0.6875
-last_5_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,R32,6,7,0.8571428571428571,14,16,0.875
-last_5_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,S16,2,5,0.4,4,8,0.5
-last_5_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,E8,0,0,,1,4,0.25
-last_5_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,F4,0,0,,2,2,1.0
-last_5_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,Championship,0,0,,1,1,1.0
-last_5_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,R64,22,32,0.6875,22,32,0.6875
-last_5_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,R32,5,7,0.7142857142857143,11,16,0.6875
-last_5_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,S16,2,2,1.0,6,8,0.75
-last_5_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,E8,1,1,1.0,3,4,0.75
-last_5_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,F4,0,0,,1,1,1.0
-last_5_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,Championship,0,0,,0,0,
-last_5_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,R64,25,32,0.78125,25,32,0.78125
-last_5_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,R32,7,9,0.7777777777777778,11,16,0.6875
-last_5_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,S16,0,3,0.0,2,8,0.25
-last_5_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,E8,0,0,,1,4,0.25
-last_5_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,F4,0,0,,1,1,1.0
-last_5_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,Championship,0,0,,0,0,
-last_5_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,R64,21,32,0.65625,21,32,0.65625
-last_5_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,R32,4,7,0.5714285714285714,13,16,0.8125
-last_5_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,S16,2,2,1.0,6,8,0.75
-last_5_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,E8,1,2,0.5,2,4,0.5
-last_5_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,F4,1,1,1.0,2,2,1.0
-last_5_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,Championship,0,0,,1,1,1.0
-last_5_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,R64,22,32,0.6875,22,32,0.6875
-last_5_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,R32,7,7,1.0,12,16,0.75
-last_5_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,S16,1,5,0.2,4,8,0.5
-last_5_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,E8,0,0,,2,4,0.5
-last_5_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,F4,0,0,,1,1,1.0
-last_5_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,Championship,0,0,,0,0,
-last_5_years,2014,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7185616076150185,R64,26,32,0.8125,26,32,0.8125
-last_5_years,2014,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7185616076150185,R32,7,10,0.7,11,16,0.6875
-last_5_years,2014,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7185616076150185,S16,2,3,0.6666666666666666,3,8,0.375
-last_5_years,2014,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7185616076150185,E8,0,1,0.0,1,4,0.25
-last_5_years,2014,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7185616076150185,F4,0,0,,0,1,0.0
-last_5_years,2014,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7185616076150185,Championship,0,0,,0,0,
-last_5_years,2015,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6939714436805924,R64,26,32,0.8125,26,32,0.8125
-last_5_years,2015,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6939714436805924,R32,9,12,0.75,13,16,0.8125
-last_5_years,2015,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6939714436805924,S16,3,3,1.0,7,8,0.875
-last_5_years,2015,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6939714436805924,E8,2,2,1.0,3,4,0.75
-last_5_years,2015,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6939714436805924,F4,1,1,1.0,1,1,1.0
-last_5_years,2015,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.6939714436805924,Championship,0,0,,0,0,
-last_5_years,2016,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7166578529878371,R64,22,32,0.6875,22,32,0.6875
-last_5_years,2016,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7166578529878371,R32,4,6,0.6666666666666666,14,16,0.875
-last_5_years,2016,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7166578529878371,S16,2,4,0.5,6,8,0.75
-last_5_years,2016,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7166578529878371,E8,0,0,,2,4,0.5
-last_5_years,2016,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7166578529878371,F4,0,0,,0,1,0.0
-last_5_years,2016,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7166578529878371,Championship,0,0,,0,0,
-last_5_years,2017,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7557377049180328,R64,29,32,0.90625,29,32,0.90625
-last_5_years,2017,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7557377049180328,R32,6,13,0.46153846153846156,9,16,0.5625
-last_5_years,2017,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7557377049180328,S16,3,3,1.0,5,8,0.625
-last_5_years,2017,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7557377049180328,E8,1,1,1.0,2,4,0.5
-last_5_years,2017,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7557377049180328,F4,0,1,0.0,0,1,0.0
-last_5_years,2017,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.7557377049180328,Championship,0,0,,0,0,
-last_5_years,2018,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7475409836065575,R64,26,32,0.8125,26,32,0.8125
-last_5_years,2018,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7475409836065575,R32,7,11,0.6363636363636364,10,16,0.625
-last_5_years,2018,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7475409836065575,S16,0,1,0.0,5,8,0.625
-last_5_years,2018,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7475409836065575,E8,1,1,1.0,3,4,0.75
-last_5_years,2018,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7475409836065575,F4,0,0,,1,2,0.5
-last_5_years,2018,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7475409836065575,Championship,0,0,,1,1,1.0
-last_5_years,2019,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7262823902696985,R64,22,32,0.6875,22,32,0.6875
-last_5_years,2019,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7262823902696985,R32,6,7,0.8571428571428571,15,16,0.9375
-last_5_years,2019,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7262823902696985,S16,4,6,0.6666666666666666,5,8,0.625
-last_5_years,2019,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7262823902696985,E8,0,1,0.0,1,4,0.25
-last_5_years,2019,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7262823902696985,F4,0,0,,2,2,1.0
-last_5_years,2019,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7262823902696985,Championship,0,0,,1,1,1.0
-last_5_years,2021,"[np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7346906398730829,R64,24,32,0.75,24,32,0.75
-last_5_years,2021,"[np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7346906398730829,R32,7,10,0.7,10,16,0.625
-last_5_years,2021,"[np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7346906398730829,S16,0,0,,6,8,0.75
-last_5_years,2021,"[np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7346906398730829,E8,0,0,,3,4,0.75
-last_5_years,2021,"[np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7346906398730829,F4,1,1,1.0,1,1,1.0
-last_5_years,2021,"[np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7346906398730829,Championship,0,0,,0,0,
-last_5_years,2022,"[np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.7055526176626123,R64,21,32,0.65625,21,32,0.65625
-last_5_years,2022,"[np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.7055526176626123,R32,4,5,0.8,11,16,0.6875
-last_5_years,2022,"[np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.7055526176626123,S16,2,3,0.6666666666666666,5,8,0.625
-last_5_years,2022,"[np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.7055526176626123,E8,0,1,0.0,3,4,0.75
-last_5_years,2022,"[np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.7055526176626123,F4,0,0,,1,1,1.0
-last_5_years,2022,"[np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.7055526176626123,Championship,0,0,,0,0,
-last_5_years,2023,"[np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.6798519301956637,R64,24,32,0.75,24,32,0.75
-last_5_years,2023,"[np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.6798519301956637,R32,4,9,0.4444444444444444,10,16,0.625
-last_5_years,2023,"[np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.6798519301956637,S16,0,1,0.0,3,8,0.375
-last_5_years,2023,"[np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.6798519301956637,E8,0,0,,1,4,0.25
-last_5_years,2023,"[np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.6798519301956637,F4,0,0,,1,2,0.5
-last_5_years,2023,"[np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.6798519301956637,Championship,0,0,,0,1,0.0
-last_5_years,2024,"[np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",BaggingClassifier,0.6559139784946236,R64,18,32,0.5625,18,32,0.5625
-last_5_years,2024,"[np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",BaggingClassifier,0.6559139784946236,R32,4,4,1.0,14,16,0.875
-last_5_years,2024,"[np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",BaggingClassifier,0.6559139784946236,S16,1,2,0.5,3,8,0.375
-last_5_years,2024,"[np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",BaggingClassifier,0.6559139784946236,E8,1,1,1.0,3,4,0.75
-last_5_years,2024,"[np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",BaggingClassifier,0.6559139784946236,F4,0,0,,1,2,0.5
-last_5_years,2024,"[np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",BaggingClassifier,0.6559139784946236,Championship,0,0,,1,1,1.0
-last_5_years,2025,"[np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.6943676395289298,R64,26,32,0.8125,26,32,0.8125
-last_5_years,2025,"[np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.6943676395289298,R32,9,10,0.9,13,16,0.8125
-last_5_years,2025,"[np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.6943676395289298,S16,4,5,0.8,7,8,0.875
-last_5_years,2025,"[np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.6943676395289298,E8,2,2,1.0,4,4,1.0
-last_5_years,2025,"[np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.6943676395289298,F4,0,0,,0,1,0.0
-last_5_years,2025,"[np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.6943676395289298,Championship,0,0,,0,0,
-last_10_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,R64,22,32,0.6875,22,32,0.6875
-last_10_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,R32,6,7,0.8571428571428571,14,16,0.875
-last_10_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,S16,2,5,0.4,4,8,0.5
-last_10_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,E8,0,0,,1,4,0.25
-last_10_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,F4,0,0,,2,2,1.0
-last_10_years,2009,[np.int64(2008)],BaggingClassifier,0.8256410256410256,Championship,0,0,,1,1,1.0
-last_10_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,R64,22,32,0.6875,22,32,0.6875
-last_10_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,R32,5,7,0.7142857142857143,11,16,0.6875
-last_10_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,S16,2,2,1.0,6,8,0.75
-last_10_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,E8,1,1,1.0,3,4,0.75
-last_10_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,F4,0,0,,1,1,1.0
-last_10_years,2010,"[np.int64(2008), np.int64(2009)]",RandomForest,0.7852307692307692,Championship,0,0,,0,0,
-last_10_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,R64,25,32,0.78125,25,32,0.78125
-last_10_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,R32,7,9,0.7777777777777778,11,16,0.6875
-last_10_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,S16,0,3,0.0,2,8,0.25
-last_10_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,E8,0,0,,1,4,0.25
-last_10_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,F4,0,0,,1,1,1.0
-last_10_years,2011,"[np.int64(2008), np.int64(2009), np.int64(2010)]",RandomForest,0.7382645803698435,Championship,0,0,,0,0,
-last_10_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,R64,21,32,0.65625,21,32,0.65625
-last_10_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,R32,4,7,0.5714285714285714,13,16,0.8125
-last_10_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,S16,2,2,1.0,6,8,0.75
-last_10_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,E8,1,2,0.5,2,4,0.5
-last_10_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,F4,1,1,1.0,2,2,1.0
-last_10_years,2012,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011)]",RandomForest,0.713469387755102,Championship,0,0,,1,1,1.0
-last_10_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,R64,22,32,0.6875,22,32,0.6875
-last_10_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,R32,7,7,1.0,12,16,0.75
-last_10_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,S16,1,5,0.2,4,8,0.5
-last_10_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,E8,0,0,,2,4,0.5
-last_10_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,F4,0,0,,1,1,1.0
-last_10_years,2013,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012)]",RandomForest,0.7362007168458782,Championship,0,0,,0,0,
-last_10_years,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,R64,25,32,0.78125,25,32,0.78125
-last_10_years,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,R32,6,9,0.6666666666666666,11,16,0.6875
-last_10_years,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,S16,2,3,0.6666666666666666,5,8,0.625
-last_10_years,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,E8,0,1,0.0,1,4,0.25
-last_10_years,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,F4,0,0,,0,1,0.0
-last_10_years,2014,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013)]",RandomForest,0.7257297297297297,Championship,0,0,,0,0,
-last_10_years,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,R64,27,32,0.84375,27,32,0.84375
-last_10_years,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,R32,9,12,0.75,13,16,0.8125
-last_10_years,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,S16,3,3,1.0,7,8,0.875
-last_10_years,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,E8,2,2,1.0,3,4,0.75
-last_10_years,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,F4,1,1,1.0,1,1,1.0
-last_10_years,2015,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]",RandomForest,0.718230419673884,Championship,0,0,,0,0,
-last_10_years,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,R64,21,32,0.65625,21,32,0.65625
-last_10_years,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,R32,5,6,0.8333333333333334,14,16,0.875
-last_10_years,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,S16,3,3,1.0,7,8,0.875
-last_10_years,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,E8,1,2,0.5,2,4,0.5
-last_10_years,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,F4,0,0,,0,1,0.0
-last_10_years,2016,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015)]",RandomForest,0.7449598021026592,Championship,0,0,,0,0,
-last_10_years,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,R64,29,32,0.90625,29,32,0.90625
-last_10_years,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,R32,8,13,0.6153846153846154,11,16,0.6875
-last_10_years,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,S16,4,4,1.0,5,8,0.625
-last_10_years,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,E8,1,1,1.0,2,4,0.5
-last_10_years,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,F4,1,1,1.0,1,1,1.0
-last_10_years,2017,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016)]",RandomForest,0.745945945945946,Championship,0,0,,0,0,
-last_10_years,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,R64,23,32,0.71875,23,32,0.71875
-last_10_years,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,R32,5,8,0.625,10,16,0.625
-last_10_years,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,S16,1,2,0.5,4,8,0.5
-last_10_years,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,E8,1,1,1.0,3,4,0.75
-last_10_years,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,F4,0,0,,1,2,0.5
-last_10_years,2018,"[np.int64(2008), np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)]",RandomForest,0.7418830317335432,Championship,0,0,,1,1,1.0
-last_10_years,2019,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7240361919748229,R64,22,32,0.6875,22,32,0.6875
-last_10_years,2019,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7240361919748229,R32,7,7,1.0,16,16,1.0
-last_10_years,2019,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7240361919748229,S16,3,6,0.5,5,8,0.625
-last_10_years,2019,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7240361919748229,E8,0,1,0.0,1,4,0.25
-last_10_years,2019,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7240361919748229,F4,0,0,,2,2,1.0
-last_10_years,2019,"[np.int64(2009), np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018)]",RandomForest,0.7240361919748229,Championship,0,0,,1,1,1.0
-last_10_years,2021,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7240361919748229,R64,24,32,0.75,24,32,0.75
-last_10_years,2021,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7240361919748229,R32,7,9,0.7777777777777778,11,16,0.6875
-last_10_years,2021,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7240361919748229,S16,1,1,1.0,6,8,0.75
-last_10_years,2021,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7240361919748229,E8,1,1,1.0,3,4,0.75
-last_10_years,2021,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7240361919748229,F4,0,1,0.0,0,1,0.0
-last_10_years,2021,"[np.int64(2010), np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019)]",RandomForest,0.7240361919748229,Championship,0,0,,0,0,
-last_10_years,2022,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.719145030159979,R64,24,32,0.75,24,32,0.75
-last_10_years,2022,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.719145030159979,R32,6,9,0.6666666666666666,10,16,0.625
-last_10_years,2022,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.719145030159979,S16,2,2,1.0,4,8,0.5
-last_10_years,2022,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.719145030159979,E8,0,1,0.0,3,4,0.75
-last_10_years,2022,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.719145030159979,F4,0,0,,1,1,1.0
-last_10_years,2022,"[np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021)]",RandomForest,0.719145030159979,Championship,0,0,,0,0,
-last_10_years,2023,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7305009179124049,R64,20,32,0.625,20,32,0.625
-last_10_years,2023,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7305009179124049,R32,3,6,0.5,10,16,0.625
-last_10_years,2023,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7305009179124049,S16,1,4,0.25,3,8,0.375
-last_10_years,2023,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7305009179124049,E8,0,0,,1,4,0.25
-last_10_years,2023,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7305009179124049,F4,0,0,,1,2,0.5
-last_10_years,2023,"[np.int64(2012), np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022)]",RandomForest,0.7305009179124049,Championship,0,0,,0,1,0.0
-last_10_years,2024,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7078022554419092,R64,23,32,0.71875,23,32,0.71875
-last_10_years,2024,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7078022554419092,R32,7,8,0.875,15,16,0.9375
-last_10_years,2024,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7078022554419092,S16,2,4,0.5,3,8,0.375
-last_10_years,2024,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7078022554419092,E8,1,1,1.0,3,4,0.75
-last_10_years,2024,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7078022554419092,F4,0,0,,2,2,1.0
-last_10_years,2024,"[np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023)]",RandomForest,0.7078022554419092,Championship,0,0,,1,1,1.0
-last_10_years,2025,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7167977970102283,R64,26,32,0.8125,26,32,0.8125
-last_10_years,2025,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7167977970102283,R32,8,10,0.8,12,16,0.75
-last_10_years,2025,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7167977970102283,S16,4,4,1.0,8,8,1.0
-last_10_years,2025,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7167977970102283,E8,4,4,1.0,4,4,1.0
-last_10_years,2025,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7167977970102283,F4,0,1,0.0,0,1,0.0
-last_10_years,2025,"[np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2021), np.int64(2022), np.int64(2023), np.int64(2024)]",RandomForest,0.7167977970102283,Championship,0,0,,0,0,
+all_prior,2009,[2008],BaggingClassifier,0.7923076923076924,R64,23,32,0.71875,23,32,0.71875
+all_prior,2009,[2008],BaggingClassifier,0.7923076923076924,R32,7,9,0.7777777777777778,13,16,0.8125
+all_prior,2009,[2008],BaggingClassifier,0.7923076923076924,S16,2,4,0.5,5,8,0.625
+all_prior,2009,[2008],BaggingClassifier,0.7923076923076924,E8,0,0,,2,4,0.5
+all_prior,2009,[2008],BaggingClassifier,0.7923076923076924,F4,0,0,,1,2,0.5
+all_prior,2009,[2008],BaggingClassifier,0.7923076923076924,Championship,0,0,,1,1,1.0
+all_prior,2010,"[2008, 2009]",RandomForest,0.7538461538461538,R64,20,32,0.625,20,32,0.625
+all_prior,2010,"[2008, 2009]",RandomForest,0.7538461538461538,R32,5,5,1.0,12,16,0.75
+all_prior,2010,"[2008, 2009]",RandomForest,0.7538461538461538,S16,1,1,1.0,5,8,0.625
+all_prior,2010,"[2008, 2009]",RandomForest,0.7538461538461538,E8,0,0,,3,4,0.75
+all_prior,2010,"[2008, 2009]",RandomForest,0.7538461538461538,F4,1,1,1.0,1,2,0.5
+all_prior,2010,"[2008, 2009]",RandomForest,0.7538461538461538,Championship,0,0,,1,1,1.0
+all_prior,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,R64,22,32,0.6875,22,32,0.6875
+all_prior,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,R32,4,8,0.5,11,16,0.6875
+all_prior,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,S16,0,3,0.0,2,8,0.25
+all_prior,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,E8,0,0,,1,4,0.25
+all_prior,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,F4,0,0,,2,2,1.0
+all_prior,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,Championship,0,0,,1,1,1.0
+all_prior,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,R64,19,32,0.59375,19,32,0.59375
+all_prior,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,R32,6,6,1.0,13,16,0.8125
+all_prior,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,S16,3,4,0.75,7,8,0.875
+all_prior,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,E8,0,2,0.0,2,4,0.5
+all_prior,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,F4,0,0,,1,2,0.5
+all_prior,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,Championship,0,0,,1,1,1.0
+all_prior,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,R64,21,32,0.65625,21,32,0.65625
+all_prior,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,R32,6,6,1.0,12,16,0.75
+all_prior,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,S16,1,4,0.25,5,8,0.625
+all_prior,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,E8,1,1,1.0,2,4,0.5
+all_prior,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,F4,0,0,,1,2,0.5
+all_prior,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,Championship,0,0,,1,1,1.0
+all_prior,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,R64,25,32,0.78125,25,32,0.78125
+all_prior,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,R32,6,9,0.6666666666666666,11,16,0.6875
+all_prior,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,S16,2,3,0.6666666666666666,5,8,0.625
+all_prior,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,E8,0,1,0.0,2,4,0.5
+all_prior,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,F4,0,0,,0,2,0.0
+all_prior,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,Championship,0,0,,1,1,1.0
+all_prior,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,R64,27,32,0.84375,27,32,0.84375
+all_prior,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,R32,11,13,0.8461538461538461,14,16,0.875
+all_prior,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,S16,4,4,1.0,7,8,0.875
+all_prior,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,E8,3,3,1.0,3,4,0.75
+all_prior,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,F4,0,1,0.0,1,2,0.5
+all_prior,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,Championship,0,0,,0,1,0.0
+all_prior,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,R64,21,32,0.65625,21,32,0.65625
+all_prior,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,R32,4,6,0.6666666666666666,14,16,0.875
+all_prior,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,S16,3,3,1.0,7,8,0.875
+all_prior,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,E8,1,2,0.5,2,4,0.5
+all_prior,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,F4,0,0,,2,2,1.0
+all_prior,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,Championship,0,0,,0,1,0.0
+all_prior,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,R64,28,32,0.875,28,32,0.875
+all_prior,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,R32,8,12,0.6666666666666666,11,16,0.6875
+all_prior,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,S16,4,4,1.0,6,8,0.75
+all_prior,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,E8,1,1,1.0,2,4,0.5
+all_prior,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,F4,0,0,,2,2,1.0
+all_prior,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,Championship,1,1,1.0,1,1,1.0
+all_prior,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,R64,24,32,0.75,24,32,0.75
+all_prior,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,R32,6,9,0.6666666666666666,10,16,0.625
+all_prior,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,S16,1,2,0.5,4,8,0.5
+all_prior,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,E8,1,1,1.0,3,4,0.75
+all_prior,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,F4,1,1,1.0,2,2,1.0
+all_prior,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,Championship,0,0,,1,1,1.0
+all_prior,2019,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7258888541340841,R64,20,32,0.625,20,32,0.625
+all_prior,2019,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7258888541340841,R32,4,5,0.8,15,16,0.9375
+all_prior,2019,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7258888541340841,S16,3,5,0.6,5,8,0.625
+all_prior,2019,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7258888541340841,E8,0,1,0.0,1,4,0.25
+all_prior,2019,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7258888541340841,F4,0,0,,1,2,0.5
+all_prior,2019,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7258888541340841,Championship,0,0,,1,1,1.0
+all_prior,2021,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7248518647612409,R64,23,32,0.71875,23,32,0.71875
+all_prior,2021,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7248518647612409,R32,4,8,0.5,9,16,0.5625
+all_prior,2021,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7248518647612409,S16,0,0,,6,8,0.75
+all_prior,2021,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7248518647612409,E8,0,0,,3,4,0.75
+all_prior,2021,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7248518647612409,F4,0,0,,2,2,1.0
+all_prior,2021,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7248518647612409,Championship,0,0,,1,1,1.0
+all_prior,2022,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.7228265748915158,R64,24,32,0.75,24,32,0.75
+all_prior,2022,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.7228265748915158,R32,6,8,0.75,11,16,0.6875
+all_prior,2022,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.7228265748915158,S16,1,2,0.5,4,8,0.5
+all_prior,2022,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.7228265748915158,E8,0,0,,3,4,0.75
+all_prior,2022,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.7228265748915158,F4,0,0,,0,2,0.0
+all_prior,2022,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.7228265748915158,Championship,0,0,,1,1,1.0
+all_prior,2023,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.722284283513097,R64,22,32,0.6875,22,32,0.6875
+all_prior,2023,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.722284283513097,R32,4,8,0.5,10,16,0.625
+all_prior,2023,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.722284283513097,S16,1,4,0.25,3,8,0.375
+all_prior,2023,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.722284283513097,E8,0,0,,1,4,0.25
+all_prior,2023,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.722284283513097,F4,0,0,,2,2,1.0
+all_prior,2023,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.722284283513097,Championship,0,0,,0,1,0.0
+all_prior,2024,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.725925925925926,R64,23,32,0.71875,23,32,0.71875
+all_prior,2024,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.725925925925926,R32,8,8,1.0,15,16,0.9375
+all_prior,2024,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.725925925925926,S16,2,5,0.4,3,8,0.375
+all_prior,2024,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.725925925925926,E8,1,1,1.0,3,4,0.75
+all_prior,2024,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.725925925925926,F4,0,0,,2,2,1.0
+all_prior,2024,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.725925925925926,Championship,0,0,,1,1,1.0
+all_prior,2025,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7172750110831979,R64,26,32,0.8125,26,32,0.8125
+all_prior,2025,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7172750110831979,R32,7,10,0.7,11,16,0.6875
+all_prior,2025,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7172750110831979,S16,3,3,1.0,8,8,1.0
+all_prior,2025,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7172750110831979,E8,4,4,1.0,4,4,1.0
+all_prior,2025,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7172750110831979,F4,1,2,0.5,1,2,0.5
+all_prior,2025,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7172750110831979,Championship,0,0,,0,1,0.0
+all_prior,2026,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7226994131710497,R64,25,32,0.78125,25,32,0.78125
+all_prior,2026,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7226994131710497,R32,4,9,0.4444444444444444,10,16,0.625
+all_prior,2026,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7226994131710497,S16,2,3,0.6666666666666666,5,8,0.625
+all_prior,2026,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7226994131710497,E8,1,2,0.5,3,4,0.75
+all_prior,2026,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7226994131710497,F4,1,1,1.0,1,2,0.5
+all_prior,2026,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7226994131710497,Championship,0,0,,1,1,1.0
+last_1_year,2009,[2008],BaggingClassifier,0.7923076923076924,R64,23,32,0.71875,23,32,0.71875
+last_1_year,2009,[2008],BaggingClassifier,0.7923076923076924,R32,7,9,0.7777777777777778,13,16,0.8125
+last_1_year,2009,[2008],BaggingClassifier,0.7923076923076924,S16,2,4,0.5,5,8,0.625
+last_1_year,2009,[2008],BaggingClassifier,0.7923076923076924,E8,0,0,,2,4,0.5
+last_1_year,2009,[2008],BaggingClassifier,0.7923076923076924,F4,0,0,,1,2,0.5
+last_1_year,2009,[2008],BaggingClassifier,0.7923076923076924,Championship,0,0,,1,1,1.0
+last_1_year,2010,[2009],RandomForest,0.7641025641025643,R64,24,32,0.75,24,32,0.75
+last_1_year,2010,[2009],RandomForest,0.7641025641025643,R32,5,8,0.625,10,16,0.625
+last_1_year,2010,[2009],RandomForest,0.7641025641025643,S16,1,1,1.0,6,8,0.75
+last_1_year,2010,[2009],RandomForest,0.7641025641025643,E8,0,1,0.0,2,4,0.5
+last_1_year,2010,[2009],RandomForest,0.7641025641025643,F4,0,0,,1,2,0.5
+last_1_year,2010,[2009],RandomForest,0.7641025641025643,Championship,0,0,,1,1,1.0
+last_1_year,2011,[2010],BaggingClassifier,0.7307692307692307,R64,23,32,0.71875,23,32,0.71875
+last_1_year,2011,[2010],BaggingClassifier,0.7307692307692307,R32,8,8,1.0,12,16,0.75
+last_1_year,2011,[2010],BaggingClassifier,0.7307692307692307,S16,1,3,0.3333333333333333,3,8,0.375
+last_1_year,2011,[2010],BaggingClassifier,0.7307692307692307,E8,0,0,,0,4,0.0
+last_1_year,2011,[2010],BaggingClassifier,0.7307692307692307,F4,0,0,,1,2,0.5
+last_1_year,2011,[2010],BaggingClassifier,0.7307692307692307,Championship,0,0,,1,1,1.0
+last_1_year,2012,[2011],BaggingClassifier,0.717948717948718,R64,15,32,0.46875,15,32,0.46875
+last_1_year,2012,[2011],BaggingClassifier,0.717948717948718,R32,3,5,0.6,10,16,0.625
+last_1_year,2012,[2011],BaggingClassifier,0.717948717948718,S16,1,1,1.0,5,8,0.625
+last_1_year,2012,[2011],BaggingClassifier,0.717948717948718,E8,0,0,,1,4,0.25
+last_1_year,2012,[2011],BaggingClassifier,0.717948717948718,F4,0,0,,2,2,1.0
+last_1_year,2012,[2011],BaggingClassifier,0.717948717948718,Championship,0,0,,1,1,1.0
+last_1_year,2013,[2012],RandomForest,0.6666666666666667,R64,22,32,0.6875,22,32,0.6875
+last_1_year,2013,[2012],RandomForest,0.6666666666666667,R32,6,7,0.8571428571428571,11,16,0.6875
+last_1_year,2013,[2012],RandomForest,0.6666666666666667,S16,1,4,0.25,4,8,0.5
+last_1_year,2013,[2012],RandomForest,0.6666666666666667,E8,0,0,,2,4,0.5
+last_1_year,2013,[2012],RandomForest,0.6666666666666667,F4,0,0,,1,2,0.5
+last_1_year,2013,[2012],RandomForest,0.6666666666666667,Championship,0,0,,1,1,1.0
+last_1_year,2014,[2013],BaggingClassifier,0.6346153846153846,R64,22,32,0.6875,22,32,0.6875
+last_1_year,2014,[2013],BaggingClassifier,0.6346153846153846,R32,7,8,0.875,14,16,0.875
+last_1_year,2014,[2013],BaggingClassifier,0.6346153846153846,S16,1,2,0.5,6,8,0.75
+last_1_year,2014,[2013],BaggingClassifier,0.6346153846153846,E8,0,1,0.0,1,4,0.25
+last_1_year,2014,[2013],BaggingClassifier,0.6346153846153846,F4,0,0,,0,2,0.0
+last_1_year,2014,[2013],BaggingClassifier,0.6346153846153846,Championship,0,0,,0,1,0.0
+last_1_year,2015,[2014],BaggingClassifier,0.6820512820512821,R64,24,32,0.75,24,32,0.75
+last_1_year,2015,[2014],BaggingClassifier,0.6820512820512821,R32,6,9,0.6666666666666666,12,16,0.75
+last_1_year,2015,[2014],BaggingClassifier,0.6820512820512821,S16,1,2,0.5,5,8,0.625
+last_1_year,2015,[2014],BaggingClassifier,0.6820512820512821,E8,1,1,1.0,3,4,0.75
+last_1_year,2015,[2014],BaggingClassifier,0.6820512820512821,F4,0,1,0.0,1,2,0.5
+last_1_year,2015,[2014],BaggingClassifier,0.6820512820512821,Championship,0,0,,0,1,0.0
+last_1_year,2016,[2015],RandomForest,0.8115384615384615,R64,23,32,0.71875,23,32,0.71875
+last_1_year,2016,[2015],RandomForest,0.8115384615384615,R32,5,8,0.625,13,16,0.8125
+last_1_year,2016,[2015],RandomForest,0.8115384615384615,S16,4,4,1.0,7,8,0.875
+last_1_year,2016,[2015],RandomForest,0.8115384615384615,E8,0,2,0.0,1,4,0.25
+last_1_year,2016,[2015],RandomForest,0.8115384615384615,F4,0,0,,1,2,0.5
+last_1_year,2016,[2015],RandomForest,0.8115384615384615,Championship,0,0,,0,1,0.0
+last_1_year,2017,[2016],RandomForest,0.7192307692307692,R64,27,32,0.84375,27,32,0.84375
+last_1_year,2017,[2016],RandomForest,0.7192307692307692,R32,6,11,0.5454545454545454,9,16,0.5625
+last_1_year,2017,[2016],RandomForest,0.7192307692307692,S16,1,3,0.3333333333333333,4,8,0.5
+last_1_year,2017,[2016],RandomForest,0.7192307692307692,E8,0,1,0.0,1,4,0.25
+last_1_year,2017,[2016],RandomForest,0.7192307692307692,F4,0,0,,2,2,1.0
+last_1_year,2017,[2016],RandomForest,0.7192307692307692,Championship,0,0,,0,1,0.0
+last_1_year,2018,[2017],RandomForest,0.7474358974358974,R64,24,32,0.75,24,32,0.75
+last_1_year,2018,[2017],RandomForest,0.7474358974358974,R32,6,9,0.6666666666666666,10,16,0.625
+last_1_year,2018,[2017],RandomForest,0.7474358974358974,S16,1,1,1.0,5,8,0.625
+last_1_year,2018,[2017],RandomForest,0.7474358974358974,E8,1,2,0.5,2,4,0.5
+last_1_year,2018,[2017],RandomForest,0.7474358974358974,F4,0,0,,1,2,0.5
+last_1_year,2018,[2017],RandomForest,0.7474358974358974,Championship,0,0,,1,1,1.0
+last_1_year,2019,[2018],BaggingClassifier,0.6974358974358974,R64,24,32,0.75,24,32,0.75
+last_1_year,2019,[2018],BaggingClassifier,0.6974358974358974,R32,5,9,0.5555555555555556,12,16,0.75
+last_1_year,2019,[2018],BaggingClassifier,0.6974358974358974,S16,2,3,0.6666666666666666,5,8,0.625
+last_1_year,2019,[2018],BaggingClassifier,0.6974358974358974,E8,0,1,0.0,3,4,0.75
+last_1_year,2019,[2018],BaggingClassifier,0.6974358974358974,F4,0,0,,1,2,0.5
+last_1_year,2019,[2018],BaggingClassifier,0.6974358974358974,Championship,0,0,,0,1,0.0
+last_1_year,2021,[2019],RandomForest,0.826923076923077,R64,22,32,0.6875,22,32,0.6875
+last_1_year,2021,[2019],RandomForest,0.826923076923077,R32,4,7,0.5714285714285714,10,16,0.625
+last_1_year,2021,[2019],RandomForest,0.826923076923077,S16,2,3,0.6666666666666666,4,8,0.5
+last_1_year,2021,[2019],RandomForest,0.826923076923077,E8,1,1,1.0,3,4,0.75
+last_1_year,2021,[2019],RandomForest,0.826923076923077,F4,0,1,0.0,1,2,0.5
+last_1_year,2021,[2019],RandomForest,0.826923076923077,Championship,0,0,,0,1,0.0
+last_1_year,2022,[2021],RandomForest,0.6987179487179487,R64,23,32,0.71875,23,32,0.71875
+last_1_year,2022,[2021],RandomForest,0.6987179487179487,R32,4,7,0.5714285714285714,10,16,0.625
+last_1_year,2022,[2021],RandomForest,0.6987179487179487,S16,0,0,,4,8,0.5
+last_1_year,2022,[2021],RandomForest,0.6987179487179487,E8,1,1,1.0,4,4,1.0
+last_1_year,2022,[2021],RandomForest,0.6987179487179487,F4,0,0,,1,2,0.5
+last_1_year,2022,[2021],RandomForest,0.6987179487179487,Championship,0,0,,1,1,1.0
+last_1_year,2023,[2022],BaggingClassifier,0.6974358974358974,R64,24,32,0.75,24,32,0.75
+last_1_year,2023,[2022],BaggingClassifier,0.6974358974358974,R32,6,9,0.6666666666666666,11,16,0.6875
+last_1_year,2023,[2022],BaggingClassifier,0.6974358974358974,S16,1,4,0.25,3,8,0.375
+last_1_year,2023,[2022],BaggingClassifier,0.6974358974358974,E8,0,0,,1,4,0.25
+last_1_year,2023,[2022],BaggingClassifier,0.6974358974358974,F4,0,0,,2,2,1.0
+last_1_year,2023,[2022],BaggingClassifier,0.6974358974358974,Championship,0,0,,1,1,1.0
+last_1_year,2024,[2023],BaggingClassifier,0.6820512820512821,R64,21,32,0.65625,21,32,0.65625
+last_1_year,2024,[2023],BaggingClassifier,0.6820512820512821,R32,5,6,0.8333333333333334,14,16,0.875
+last_1_year,2024,[2023],BaggingClassifier,0.6820512820512821,S16,3,4,0.75,4,8,0.5
+last_1_year,2024,[2023],BaggingClassifier,0.6820512820512821,E8,1,1,1.0,3,4,0.75
+last_1_year,2024,[2023],BaggingClassifier,0.6820512820512821,F4,1,1,1.0,2,2,1.0
+last_1_year,2024,[2023],BaggingClassifier,0.6820512820512821,Championship,0,0,,0,1,0.0
+last_1_year,2025,[2024],BaggingClassifier,0.6525641025641026,R64,25,32,0.78125,25,32,0.78125
+last_1_year,2025,[2024],BaggingClassifier,0.6525641025641026,R32,7,10,0.7,13,16,0.8125
+last_1_year,2025,[2024],BaggingClassifier,0.6525641025641026,S16,3,3,1.0,7,8,0.875
+last_1_year,2025,[2024],BaggingClassifier,0.6525641025641026,E8,3,3,1.0,3,4,0.75
+last_1_year,2025,[2024],BaggingClassifier,0.6525641025641026,F4,0,1,0.0,0,2,0.0
+last_1_year,2025,[2024],BaggingClassifier,0.6525641025641026,Championship,0,0,,0,1,0.0
+last_1_year,2026,[2025],BaggingClassifier,0.8115384615384615,R64,24,32,0.75,24,32,0.75
+last_1_year,2026,[2025],BaggingClassifier,0.8115384615384615,R32,6,8,0.75,12,16,0.75
+last_1_year,2026,[2025],BaggingClassifier,0.8115384615384615,S16,3,4,0.75,5,8,0.625
+last_1_year,2026,[2025],BaggingClassifier,0.8115384615384615,E8,1,2,0.5,3,4,0.75
+last_1_year,2026,[2025],BaggingClassifier,0.8115384615384615,F4,1,1,1.0,2,2,1.0
+last_1_year,2026,[2025],BaggingClassifier,0.8115384615384615,Championship,0,0,,1,1,1.0
+last_3_years,2009,[2008],BaggingClassifier,0.7923076923076924,R64,23,32,0.71875,23,32,0.71875
+last_3_years,2009,[2008],BaggingClassifier,0.7923076923076924,R32,7,9,0.7777777777777778,13,16,0.8125
+last_3_years,2009,[2008],BaggingClassifier,0.7923076923076924,S16,2,4,0.5,5,8,0.625
+last_3_years,2009,[2008],BaggingClassifier,0.7923076923076924,E8,0,0,,2,4,0.5
+last_3_years,2009,[2008],BaggingClassifier,0.7923076923076924,F4,0,0,,1,2,0.5
+last_3_years,2009,[2008],BaggingClassifier,0.7923076923076924,Championship,0,0,,1,1,1.0
+last_3_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,R64,20,32,0.625,20,32,0.625
+last_3_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,R32,5,5,1.0,12,16,0.75
+last_3_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,S16,1,1,1.0,5,8,0.625
+last_3_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,E8,0,0,,3,4,0.75
+last_3_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,F4,1,1,1.0,1,2,0.5
+last_3_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,Championship,0,0,,1,1,1.0
+last_3_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,R64,22,32,0.6875,22,32,0.6875
+last_3_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,R32,4,8,0.5,11,16,0.6875
+last_3_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,S16,0,3,0.0,2,8,0.25
+last_3_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,E8,0,0,,1,4,0.25
+last_3_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,F4,0,0,,2,2,1.0
+last_3_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,Championship,0,0,,1,1,1.0
+last_3_years,2012,"[2009, 2010, 2011]",BaggingClassifier,0.6715504978662874,R64,21,32,0.65625,21,32,0.65625
+last_3_years,2012,"[2009, 2010, 2011]",BaggingClassifier,0.6715504978662874,R32,3,6,0.5,12,16,0.75
+last_3_years,2012,"[2009, 2010, 2011]",BaggingClassifier,0.6715504978662874,S16,1,2,0.5,6,8,0.75
+last_3_years,2012,"[2009, 2010, 2011]",BaggingClassifier,0.6715504978662874,E8,1,3,0.3333333333333333,2,4,0.5
+last_3_years,2012,"[2009, 2010, 2011]",BaggingClassifier,0.6715504978662874,F4,0,0,,2,2,1.0
+last_3_years,2012,"[2009, 2010, 2011]",BaggingClassifier,0.6715504978662874,Championship,0,0,,1,1,1.0
+last_3_years,2013,"[2010, 2011, 2012]",RandomForest,0.6930298719772404,R64,19,32,0.59375,19,32,0.59375
+last_3_years,2013,"[2010, 2011, 2012]",RandomForest,0.6930298719772404,R32,4,4,1.0,12,16,0.75
+last_3_years,2013,"[2010, 2011, 2012]",RandomForest,0.6930298719772404,S16,2,5,0.4,5,8,0.625
+last_3_years,2013,"[2010, 2011, 2012]",RandomForest,0.6930298719772404,E8,1,1,1.0,2,4,0.5
+last_3_years,2013,"[2010, 2011, 2012]",RandomForest,0.6930298719772404,F4,0,0,,1,2,0.5
+last_3_years,2013,"[2010, 2011, 2012]",RandomForest,0.6930298719772404,Championship,0,0,,1,1,1.0
+last_3_years,2014,"[2011, 2012, 2013]",BaggingClassifier,0.6930298719772404,R64,21,32,0.65625,21,32,0.65625
+last_3_years,2014,"[2011, 2012, 2013]",BaggingClassifier,0.6930298719772404,R32,5,7,0.7142857142857143,12,16,0.75
+last_3_years,2014,"[2011, 2012, 2013]",BaggingClassifier,0.6930298719772404,S16,0,1,0.0,5,8,0.625
+last_3_years,2014,"[2011, 2012, 2013]",BaggingClassifier,0.6930298719772404,E8,0,0,,3,4,0.75
+last_3_years,2014,"[2011, 2012, 2013]",BaggingClassifier,0.6930298719772404,F4,0,0,,0,2,0.0
+last_3_years,2014,"[2011, 2012, 2013]",BaggingClassifier,0.6930298719772404,Championship,0,0,,1,1,1.0
+last_3_years,2015,"[2012, 2013, 2014]",RandomForest,0.7092460881934567,R64,26,32,0.8125,26,32,0.8125
+last_3_years,2015,"[2012, 2013, 2014]",RandomForest,0.7092460881934567,R32,9,12,0.75,13,16,0.8125
+last_3_years,2015,"[2012, 2013, 2014]",RandomForest,0.7092460881934567,S16,3,3,1.0,7,8,0.875
+last_3_years,2015,"[2012, 2013, 2014]",RandomForest,0.7092460881934567,E8,3,3,1.0,3,4,0.75
+last_3_years,2015,"[2012, 2013, 2014]",RandomForest,0.7092460881934567,F4,1,1,1.0,2,2,1.0
+last_3_years,2015,"[2012, 2013, 2014]",RandomForest,0.7092460881934567,Championship,0,1,0.0,0,1,0.0
+last_3_years,2016,"[2013, 2014, 2015]",RandomForest,0.6985775248933145,R64,23,32,0.71875,23,32,0.71875
+last_3_years,2016,"[2013, 2014, 2015]",RandomForest,0.6985775248933145,R32,5,7,0.7142857142857143,14,16,0.875
+last_3_years,2016,"[2013, 2014, 2015]",RandomForest,0.6985775248933145,S16,2,3,0.6666666666666666,6,8,0.75
+last_3_years,2016,"[2013, 2014, 2015]",RandomForest,0.6985775248933145,E8,0,1,0.0,1,4,0.25
+last_3_years,2016,"[2013, 2014, 2015]",RandomForest,0.6985775248933145,F4,0,0,,2,2,1.0
+last_3_years,2016,"[2013, 2014, 2015]",RandomForest,0.6985775248933145,Championship,0,0,,0,1,0.0
+last_3_years,2017,"[2014, 2015, 2016]",RandomForest,0.7513513513513514,R64,27,32,0.84375,27,32,0.84375
+last_3_years,2017,"[2014, 2015, 2016]",RandomForest,0.7513513513513514,R32,6,11,0.5454545454545454,10,16,0.625
+last_3_years,2017,"[2014, 2015, 2016]",RandomForest,0.7513513513513514,S16,4,4,1.0,6,8,0.75
+last_3_years,2017,"[2014, 2015, 2016]",RandomForest,0.7513513513513514,E8,1,2,0.5,2,4,0.5
+last_3_years,2017,"[2014, 2015, 2016]",RandomForest,0.7513513513513514,F4,0,0,,2,2,1.0
+last_3_years,2017,"[2014, 2015, 2016]",RandomForest,0.7513513513513514,Championship,0,0,,0,1,0.0
+last_3_years,2018,"[2015, 2016, 2017]",RandomForest,0.7826458036984352,R64,24,32,0.75,24,32,0.75
+last_3_years,2018,"[2015, 2016, 2017]",RandomForest,0.7826458036984352,R32,6,9,0.6666666666666666,10,16,0.625
+last_3_years,2018,"[2015, 2016, 2017]",RandomForest,0.7826458036984352,S16,1,2,0.5,4,8,0.5
+last_3_years,2018,"[2015, 2016, 2017]",RandomForest,0.7826458036984352,E8,1,1,1.0,3,4,0.75
+last_3_years,2018,"[2015, 2016, 2017]",RandomForest,0.7826458036984352,F4,1,1,1.0,2,2,1.0
+last_3_years,2018,"[2015, 2016, 2017]",RandomForest,0.7826458036984352,Championship,0,0,,1,1,1.0
+last_3_years,2019,"[2016, 2017, 2018]",RandomForest,0.6559032716927453,R64,22,32,0.6875,22,32,0.6875
+last_3_years,2019,"[2016, 2017, 2018]",RandomForest,0.6559032716927453,R32,6,7,0.8571428571428571,15,16,0.9375
+last_3_years,2019,"[2016, 2017, 2018]",RandomForest,0.6559032716927453,S16,4,6,0.6666666666666666,5,8,0.625
+last_3_years,2019,"[2016, 2017, 2018]",RandomForest,0.6559032716927453,E8,0,1,0.0,1,4,0.25
+last_3_years,2019,"[2016, 2017, 2018]",RandomForest,0.6559032716927453,F4,0,0,,2,2,1.0
+last_3_years,2019,"[2016, 2017, 2018]",RandomForest,0.6559032716927453,Championship,0,0,,1,1,1.0
+last_3_years,2021,"[2017, 2018, 2019]",BaggingClassifier,0.7039829302987197,R64,20,32,0.625,20,32,0.625
+last_3_years,2021,"[2017, 2018, 2019]",BaggingClassifier,0.7039829302987197,R32,5,7,0.7142857142857143,11,16,0.6875
+last_3_years,2021,"[2017, 2018, 2019]",BaggingClassifier,0.7039829302987197,S16,1,1,1.0,7,8,0.875
+last_3_years,2021,"[2017, 2018, 2019]",BaggingClassifier,0.7039829302987197,E8,0,0,,3,4,0.75
+last_3_years,2021,"[2017, 2018, 2019]",BaggingClassifier,0.7039829302987197,F4,0,0,,2,2,1.0
+last_3_years,2021,"[2017, 2018, 2019]",BaggingClassifier,0.7039829302987197,Championship,0,0,,0,1,0.0
+last_3_years,2022,"[2018, 2019, 2021]",RandomForest,0.6927453769559033,R64,23,32,0.71875,23,32,0.71875
+last_3_years,2022,"[2018, 2019, 2021]",RandomForest,0.6927453769559033,R32,6,7,0.8571428571428571,12,16,0.75
+last_3_years,2022,"[2018, 2019, 2021]",RandomForest,0.6927453769559033,S16,1,2,0.5,4,8,0.5
+last_3_years,2022,"[2018, 2019, 2021]",RandomForest,0.6927453769559033,E8,0,1,0.0,3,4,0.75
+last_3_years,2022,"[2018, 2019, 2021]",RandomForest,0.6927453769559033,F4,0,0,,0,2,0.0
+last_3_years,2022,"[2018, 2019, 2021]",RandomForest,0.6927453769559033,Championship,0,0,,1,1,1.0
+last_3_years,2023,"[2019, 2021, 2022]",RandomForest,0.7297297297297297,R64,24,32,0.75,24,32,0.75
+last_3_years,2023,"[2019, 2021, 2022]",RandomForest,0.7297297297297297,R32,4,9,0.4444444444444444,9,16,0.5625
+last_3_years,2023,"[2019, 2021, 2022]",RandomForest,0.7297297297297297,S16,0,2,0.0,2,8,0.25
+last_3_years,2023,"[2019, 2021, 2022]",RandomForest,0.7297297297297297,E8,0,0,,0,4,0.0
+last_3_years,2023,"[2019, 2021, 2022]",RandomForest,0.7297297297297297,F4,0,0,,2,2,1.0
+last_3_years,2023,"[2019, 2021, 2022]",RandomForest,0.7297297297297297,Championship,0,0,,1,1,1.0
+last_3_years,2024,"[2021, 2022, 2023]",RandomForest,0.6763869132290184,R64,22,32,0.6875,22,32,0.6875
+last_3_years,2024,"[2021, 2022, 2023]",RandomForest,0.6763869132290184,R32,6,7,0.8571428571428571,15,16,0.9375
+last_3_years,2024,"[2021, 2022, 2023]",RandomForest,0.6763869132290184,S16,4,5,0.8,5,8,0.625
+last_3_years,2024,"[2021, 2022, 2023]",RandomForest,0.6763869132290184,E8,2,2,1.0,3,4,0.75
+last_3_years,2024,"[2021, 2022, 2023]",RandomForest,0.6763869132290184,F4,0,0,,2,2,1.0
+last_3_years,2024,"[2021, 2022, 2023]",RandomForest,0.6763869132290184,Championship,0,1,0.0,0,1,0.0
+last_3_years,2025,"[2022, 2023, 2024]",RandomForest,0.6564722617354196,R64,25,32,0.78125,25,32,0.78125
+last_3_years,2025,"[2022, 2023, 2024]",RandomForest,0.6564722617354196,R32,7,9,0.7777777777777778,12,16,0.75
+last_3_years,2025,"[2022, 2023, 2024]",RandomForest,0.6564722617354196,S16,4,4,1.0,8,8,1.0
+last_3_years,2025,"[2022, 2023, 2024]",RandomForest,0.6564722617354196,E8,4,4,1.0,4,4,1.0
+last_3_years,2025,"[2022, 2023, 2024]",RandomForest,0.6564722617354196,F4,0,2,0.0,0,2,0.0
+last_3_years,2025,"[2022, 2023, 2024]",RandomForest,0.6564722617354196,Championship,0,0,,1,1,1.0
+last_3_years,2026,"[2023, 2024, 2025]",RandomForest,0.7250355618776672,R64,25,32,0.78125,25,32,0.78125
+last_3_years,2026,"[2023, 2024, 2025]",RandomForest,0.7250355618776672,R32,5,9,0.5555555555555556,11,16,0.6875
+last_3_years,2026,"[2023, 2024, 2025]",RandomForest,0.7250355618776672,S16,3,4,0.75,5,8,0.625
+last_3_years,2026,"[2023, 2024, 2025]",RandomForest,0.7250355618776672,E8,1,2,0.5,3,4,0.75
+last_3_years,2026,"[2023, 2024, 2025]",RandomForest,0.7250355618776672,F4,1,1,1.0,1,2,0.5
+last_3_years,2026,"[2023, 2024, 2025]",RandomForest,0.7250355618776672,Championship,0,0,,1,1,1.0
+last_5_years,2009,[2008],BaggingClassifier,0.7923076923076924,R64,23,32,0.71875,23,32,0.71875
+last_5_years,2009,[2008],BaggingClassifier,0.7923076923076924,R32,7,9,0.7777777777777778,13,16,0.8125
+last_5_years,2009,[2008],BaggingClassifier,0.7923076923076924,S16,2,4,0.5,5,8,0.625
+last_5_years,2009,[2008],BaggingClassifier,0.7923076923076924,E8,0,0,,2,4,0.5
+last_5_years,2009,[2008],BaggingClassifier,0.7923076923076924,F4,0,0,,1,2,0.5
+last_5_years,2009,[2008],BaggingClassifier,0.7923076923076924,Championship,0,0,,1,1,1.0
+last_5_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,R64,20,32,0.625,20,32,0.625
+last_5_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,R32,5,5,1.0,12,16,0.75
+last_5_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,S16,1,1,1.0,5,8,0.625
+last_5_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,E8,0,0,,3,4,0.75
+last_5_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,F4,1,1,1.0,1,2,0.5
+last_5_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,Championship,0,0,,1,1,1.0
+last_5_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,R64,22,32,0.6875,22,32,0.6875
+last_5_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,R32,4,8,0.5,11,16,0.6875
+last_5_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,S16,0,3,0.0,2,8,0.25
+last_5_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,E8,0,0,,1,4,0.25
+last_5_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,F4,0,0,,2,2,1.0
+last_5_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,Championship,0,0,,1,1,1.0
+last_5_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,R64,19,32,0.59375,19,32,0.59375
+last_5_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,R32,6,6,1.0,13,16,0.8125
+last_5_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,S16,3,4,0.75,7,8,0.875
+last_5_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,E8,0,2,0.0,2,4,0.5
+last_5_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,F4,0,0,,1,2,0.5
+last_5_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,Championship,0,0,,1,1,1.0
+last_5_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,R64,21,32,0.65625,21,32,0.65625
+last_5_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,R32,6,6,1.0,12,16,0.75
+last_5_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,S16,1,4,0.25,5,8,0.625
+last_5_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,E8,1,1,1.0,2,4,0.5
+last_5_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,F4,0,0,,1,2,0.5
+last_5_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,Championship,0,0,,1,1,1.0
+last_5_years,2014,"[2009, 2010, 2011, 2012, 2013]",RandomForest,0.7015873015873015,R64,26,32,0.8125,26,32,0.8125
+last_5_years,2014,"[2009, 2010, 2011, 2012, 2013]",RandomForest,0.7015873015873015,R32,5,10,0.5,9,16,0.5625
+last_5_years,2014,"[2009, 2010, 2011, 2012, 2013]",RandomForest,0.7015873015873015,S16,2,3,0.6666666666666666,4,8,0.5
+last_5_years,2014,"[2009, 2010, 2011, 2012, 2013]",RandomForest,0.7015873015873015,E8,0,0,,1,4,0.25
+last_5_years,2014,"[2009, 2010, 2011, 2012, 2013]",RandomForest,0.7015873015873015,F4,0,0,,0,2,0.0
+last_5_years,2014,"[2009, 2010, 2011, 2012, 2013]",RandomForest,0.7015873015873015,Championship,0,0,,1,1,1.0
+last_5_years,2015,"[2010, 2011, 2012, 2013, 2014]",RandomForest,0.6666666666666666,R64,27,32,0.84375,27,32,0.84375
+last_5_years,2015,"[2010, 2011, 2012, 2013, 2014]",RandomForest,0.6666666666666666,R32,9,13,0.6923076923076923,12,16,0.75
+last_5_years,2015,"[2010, 2011, 2012, 2013, 2014]",RandomForest,0.6666666666666666,S16,2,2,1.0,7,8,0.875
+last_5_years,2015,"[2010, 2011, 2012, 2013, 2014]",RandomForest,0.6666666666666666,E8,2,2,1.0,3,4,0.75
+last_5_years,2015,"[2010, 2011, 2012, 2013, 2014]",RandomForest,0.6666666666666666,F4,0,1,0.0,1,2,0.5
+last_5_years,2015,"[2010, 2011, 2012, 2013, 2014]",RandomForest,0.6666666666666666,Championship,0,0,,0,1,0.0
+last_5_years,2016,"[2011, 2012, 2013, 2014, 2015]",RandomForest,0.711111111111111,R64,22,32,0.6875,22,32,0.6875
+last_5_years,2016,"[2011, 2012, 2013, 2014, 2015]",RandomForest,0.711111111111111,R32,5,7,0.7142857142857143,14,16,0.875
+last_5_years,2016,"[2011, 2012, 2013, 2014, 2015]",RandomForest,0.711111111111111,S16,3,4,0.75,6,8,0.75
+last_5_years,2016,"[2011, 2012, 2013, 2014, 2015]",RandomForest,0.711111111111111,E8,1,1,1.0,2,4,0.5
+last_5_years,2016,"[2011, 2012, 2013, 2014, 2015]",RandomForest,0.711111111111111,F4,0,0,,1,2,0.5
+last_5_years,2016,"[2011, 2012, 2013, 2014, 2015]",RandomForest,0.711111111111111,Championship,0,0,,0,1,0.0
+last_5_years,2017,"[2012, 2013, 2014, 2015, 2016]",RandomForest,0.7555555555555555,R64,28,32,0.875,28,32,0.875
+last_5_years,2017,"[2012, 2013, 2014, 2015, 2016]",RandomForest,0.7555555555555555,R32,6,12,0.5,9,16,0.5625
+last_5_years,2017,"[2012, 2013, 2014, 2015, 2016]",RandomForest,0.7555555555555555,S16,3,3,1.0,5,8,0.625
+last_5_years,2017,"[2012, 2013, 2014, 2015, 2016]",RandomForest,0.7555555555555555,E8,1,1,1.0,2,4,0.5
+last_5_years,2017,"[2012, 2013, 2014, 2015, 2016]",RandomForest,0.7555555555555555,F4,0,0,,2,2,1.0
+last_5_years,2017,"[2012, 2013, 2014, 2015, 2016]",RandomForest,0.7555555555555555,Championship,0,0,,1,1,1.0
+last_5_years,2018,"[2013, 2014, 2015, 2016, 2017]",RandomForest,0.7523809523809524,R64,22,32,0.6875,22,32,0.6875
+last_5_years,2018,"[2013, 2014, 2015, 2016, 2017]",RandomForest,0.7523809523809524,R32,4,7,0.5714285714285714,10,16,0.625
+last_5_years,2018,"[2013, 2014, 2015, 2016, 2017]",RandomForest,0.7523809523809524,S16,1,2,0.5,4,8,0.5
+last_5_years,2018,"[2013, 2014, 2015, 2016, 2017]",RandomForest,0.7523809523809524,E8,1,1,1.0,3,4,0.75
+last_5_years,2018,"[2013, 2014, 2015, 2016, 2017]",RandomForest,0.7523809523809524,F4,1,1,1.0,2,2,1.0
+last_5_years,2018,"[2013, 2014, 2015, 2016, 2017]",RandomForest,0.7523809523809524,Championship,0,0,,1,1,1.0
+last_5_years,2019,"[2014, 2015, 2016, 2017, 2018]",RandomForest,0.7428571428571428,R64,22,32,0.6875,22,32,0.6875
+last_5_years,2019,"[2014, 2015, 2016, 2017, 2018]",RandomForest,0.7428571428571428,R32,7,7,1.0,16,16,1.0
+last_5_years,2019,"[2014, 2015, 2016, 2017, 2018]",RandomForest,0.7428571428571428,S16,4,7,0.5714285714285714,5,8,0.625
+last_5_years,2019,"[2014, 2015, 2016, 2017, 2018]",RandomForest,0.7428571428571428,E8,0,1,0.0,1,4,0.25
+last_5_years,2019,"[2014, 2015, 2016, 2017, 2018]",RandomForest,0.7428571428571428,F4,0,0,,1,2,0.5
+last_5_years,2019,"[2014, 2015, 2016, 2017, 2018]",RandomForest,0.7428571428571428,Championship,0,0,,1,1,1.0
+last_5_years,2021,"[2015, 2016, 2017, 2018, 2019]",RandomForest,0.7396825396825397,R64,23,32,0.71875,23,32,0.71875
+last_5_years,2021,"[2015, 2016, 2017, 2018, 2019]",RandomForest,0.7396825396825397,R32,6,9,0.6666666666666666,10,16,0.625
+last_5_years,2021,"[2015, 2016, 2017, 2018, 2019]",RandomForest,0.7396825396825397,S16,1,1,1.0,6,8,0.75
+last_5_years,2021,"[2015, 2016, 2017, 2018, 2019]",RandomForest,0.7396825396825397,E8,0,0,,3,4,0.75
+last_5_years,2021,"[2015, 2016, 2017, 2018, 2019]",RandomForest,0.7396825396825397,F4,1,1,1.0,2,2,1.0
+last_5_years,2021,"[2015, 2016, 2017, 2018, 2019]",RandomForest,0.7396825396825397,Championship,0,0,,1,1,1.0
+last_5_years,2022,"[2016, 2017, 2018, 2019, 2021]",RandomForest,0.7142857142857143,R64,22,32,0.6875,22,32,0.6875
+last_5_years,2022,"[2016, 2017, 2018, 2019, 2021]",RandomForest,0.7142857142857143,R32,4,6,0.6666666666666666,11,16,0.6875
+last_5_years,2022,"[2016, 2017, 2018, 2019, 2021]",RandomForest,0.7142857142857143,S16,1,3,0.3333333333333333,4,8,0.5
+last_5_years,2022,"[2016, 2017, 2018, 2019, 2021]",RandomForest,0.7142857142857143,E8,0,0,,3,4,0.75
+last_5_years,2022,"[2016, 2017, 2018, 2019, 2021]",RandomForest,0.7142857142857143,F4,0,0,,0,2,0.0
+last_5_years,2022,"[2016, 2017, 2018, 2019, 2021]",RandomForest,0.7142857142857143,Championship,0,0,,1,1,1.0
+last_5_years,2023,"[2017, 2018, 2019, 2021, 2022]",RandomForest,0.6952380952380952,R64,23,32,0.71875,23,32,0.71875
+last_5_years,2023,"[2017, 2018, 2019, 2021, 2022]",RandomForest,0.6952380952380952,R32,4,8,0.5,10,16,0.625
+last_5_years,2023,"[2017, 2018, 2019, 2021, 2022]",RandomForest,0.6952380952380952,S16,0,1,0.0,3,8,0.375
+last_5_years,2023,"[2017, 2018, 2019, 2021, 2022]",RandomForest,0.6952380952380952,E8,0,0,,1,4,0.25
+last_5_years,2023,"[2017, 2018, 2019, 2021, 2022]",RandomForest,0.6952380952380952,F4,0,0,,1,2,0.5
+last_5_years,2023,"[2017, 2018, 2019, 2021, 2022]",RandomForest,0.6952380952380952,Championship,0,0,,0,1,0.0
+last_5_years,2024,"[2018, 2019, 2021, 2022, 2023]",BaggingClassifier,0.6603174603174604,R64,20,32,0.625,20,32,0.625
+last_5_years,2024,"[2018, 2019, 2021, 2022, 2023]",BaggingClassifier,0.6603174603174604,R32,5,5,1.0,14,16,0.875
+last_5_years,2024,"[2018, 2019, 2021, 2022, 2023]",BaggingClassifier,0.6603174603174604,S16,3,5,0.6,5,8,0.625
+last_5_years,2024,"[2018, 2019, 2021, 2022, 2023]",BaggingClassifier,0.6603174603174604,E8,1,1,1.0,3,4,0.75
+last_5_years,2024,"[2018, 2019, 2021, 2022, 2023]",BaggingClassifier,0.6603174603174604,F4,0,0,,2,2,1.0
+last_5_years,2024,"[2018, 2019, 2021, 2022, 2023]",BaggingClassifier,0.6603174603174604,Championship,1,1,1.0,1,1,1.0
+last_5_years,2025,"[2019, 2021, 2022, 2023, 2024]",RandomForest,0.6952380952380953,R64,25,32,0.78125,25,32,0.78125
+last_5_years,2025,"[2019, 2021, 2022, 2023, 2024]",RandomForest,0.6952380952380953,R32,6,9,0.6666666666666666,12,16,0.75
+last_5_years,2025,"[2019, 2021, 2022, 2023, 2024]",RandomForest,0.6952380952380953,S16,4,4,1.0,8,8,1.0
+last_5_years,2025,"[2019, 2021, 2022, 2023, 2024]",RandomForest,0.6952380952380953,E8,2,2,1.0,4,4,1.0
+last_5_years,2025,"[2019, 2021, 2022, 2023, 2024]",RandomForest,0.6952380952380953,F4,0,2,0.0,0,2,0.0
+last_5_years,2025,"[2019, 2021, 2022, 2023, 2024]",RandomForest,0.6952380952380953,Championship,0,0,,1,1,1.0
+last_5_years,2026,"[2021, 2022, 2023, 2024, 2025]",RandomForest,0.692063492063492,R64,25,32,0.78125,25,32,0.78125
+last_5_years,2026,"[2021, 2022, 2023, 2024, 2025]",RandomForest,0.692063492063492,R32,5,9,0.5555555555555556,11,16,0.6875
+last_5_years,2026,"[2021, 2022, 2023, 2024, 2025]",RandomForest,0.692063492063492,S16,3,4,0.75,6,8,0.75
+last_5_years,2026,"[2021, 2022, 2023, 2024, 2025]",RandomForest,0.692063492063492,E8,1,2,0.5,3,4,0.75
+last_5_years,2026,"[2021, 2022, 2023, 2024, 2025]",RandomForest,0.692063492063492,F4,1,1,1.0,1,2,0.5
+last_5_years,2026,"[2021, 2022, 2023, 2024, 2025]",RandomForest,0.692063492063492,Championship,0,0,,1,1,1.0
+last_10_years,2009,[2008],BaggingClassifier,0.7923076923076924,R64,23,32,0.71875,23,32,0.71875
+last_10_years,2009,[2008],BaggingClassifier,0.7923076923076924,R32,7,9,0.7777777777777778,13,16,0.8125
+last_10_years,2009,[2008],BaggingClassifier,0.7923076923076924,S16,2,4,0.5,5,8,0.625
+last_10_years,2009,[2008],BaggingClassifier,0.7923076923076924,E8,0,0,,2,4,0.5
+last_10_years,2009,[2008],BaggingClassifier,0.7923076923076924,F4,0,0,,1,2,0.5
+last_10_years,2009,[2008],BaggingClassifier,0.7923076923076924,Championship,0,0,,1,1,1.0
+last_10_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,R64,20,32,0.625,20,32,0.625
+last_10_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,R32,5,5,1.0,12,16,0.75
+last_10_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,S16,1,1,1.0,5,8,0.625
+last_10_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,E8,0,0,,3,4,0.75
+last_10_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,F4,1,1,1.0,1,2,0.5
+last_10_years,2010,"[2008, 2009]",RandomForest,0.7538461538461538,Championship,0,0,,1,1,1.0
+last_10_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,R64,22,32,0.6875,22,32,0.6875
+last_10_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,R32,4,8,0.5,11,16,0.6875
+last_10_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,S16,0,3,0.0,2,8,0.25
+last_10_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,E8,0,0,,1,4,0.25
+last_10_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,F4,0,0,,2,2,1.0
+last_10_years,2011,"[2008, 2009, 2010]",RandomForest,0.7246088193456615,Championship,0,0,,1,1,1.0
+last_10_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,R64,19,32,0.59375,19,32,0.59375
+last_10_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,R32,6,6,1.0,13,16,0.8125
+last_10_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,S16,3,4,0.75,7,8,0.875
+last_10_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,E8,0,2,0.0,2,4,0.5
+last_10_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,F4,0,0,,1,2,0.5
+last_10_years,2012,"[2008, 2009, 2010, 2011]",BaggingClassifier,0.7024313725490196,Championship,0,0,,1,1,1.0
+last_10_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,R64,21,32,0.65625,21,32,0.65625
+last_10_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,R32,6,6,1.0,12,16,0.75
+last_10_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,S16,1,4,0.25,5,8,0.625
+last_10_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,E8,1,1,1.0,2,4,0.5
+last_10_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,F4,0,0,,1,2,0.5
+last_10_years,2013,"[2008, 2009, 2010, 2011, 2012]",RandomForest,0.7047619047619048,Championship,0,0,,1,1,1.0
+last_10_years,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,R64,25,32,0.78125,25,32,0.78125
+last_10_years,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,R32,6,9,0.6666666666666666,11,16,0.6875
+last_10_years,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,S16,2,3,0.6666666666666666,5,8,0.625
+last_10_years,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,E8,0,1,0.0,2,4,0.5
+last_10_years,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,F4,0,0,,0,2,0.0
+last_10_years,2014,"[2008, 2009, 2010, 2011, 2012, 2013]",RandomForest,0.7170877192982456,Championship,0,0,,1,1,1.0
+last_10_years,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,R64,27,32,0.84375,27,32,0.84375
+last_10_years,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,R32,11,13,0.8461538461538461,14,16,0.875
+last_10_years,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,S16,4,4,1.0,7,8,0.875
+last_10_years,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,E8,3,3,1.0,3,4,0.75
+last_10_years,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,F4,0,1,0.0,1,2,0.5
+last_10_years,2015,"[2008, 2009, 2010, 2011, 2012, 2013, 2014]",RandomForest,0.7120786516853932,Championship,0,0,,0,1,0.0
+last_10_years,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,R64,21,32,0.65625,21,32,0.65625
+last_10_years,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,R32,4,6,0.6666666666666666,14,16,0.875
+last_10_years,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,S16,3,3,1.0,7,8,0.875
+last_10_years,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,E8,1,2,0.5,2,4,0.5
+last_10_years,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,F4,0,0,,2,2,1.0
+last_10_years,2016,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015]",RandomForest,0.7340792079207921,Championship,0,0,,0,1,0.0
+last_10_years,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,R64,28,32,0.875,28,32,0.875
+last_10_years,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,R32,8,12,0.6666666666666666,11,16,0.6875
+last_10_years,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,S16,4,4,1.0,6,8,0.75
+last_10_years,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,E8,1,1,1.0,2,4,0.5
+last_10_years,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,F4,0,0,,2,2,1.0
+last_10_years,2017,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016]",RandomForest,0.7249495419965843,Championship,1,1,1.0,1,1,1.0
+last_10_years,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,R64,24,32,0.75,24,32,0.75
+last_10_years,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,R32,6,9,0.6666666666666666,10,16,0.625
+last_10_years,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,S16,1,2,0.5,4,8,0.5
+last_10_years,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,E8,1,1,1.0,3,4,0.75
+last_10_years,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,F4,1,1,1.0,2,2,1.0
+last_10_years,2018,"[2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]",RandomForest,0.7333333333333333,Championship,0,0,,1,1,1.0
+last_10_years,2019,"[2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7174603174603175,R64,20,32,0.625,20,32,0.625
+last_10_years,2019,"[2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7174603174603175,R32,4,5,0.8,15,16,0.9375
+last_10_years,2019,"[2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7174603174603175,S16,3,5,0.6,5,8,0.625
+last_10_years,2019,"[2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7174603174603175,E8,0,1,0.0,1,4,0.25
+last_10_years,2019,"[2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7174603174603175,F4,0,0,,1,2,0.5
+last_10_years,2019,"[2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]",RandomForest,0.7174603174603175,Championship,0,0,,1,1,1.0
+last_10_years,2021,"[2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7317460317460318,R64,23,32,0.71875,23,32,0.71875
+last_10_years,2021,"[2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7317460317460318,R32,5,8,0.625,10,16,0.625
+last_10_years,2021,"[2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7317460317460318,S16,1,1,1.0,6,8,0.75
+last_10_years,2021,"[2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7317460317460318,E8,0,0,,3,4,0.75
+last_10_years,2021,"[2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7317460317460318,F4,1,1,1.0,2,2,1.0
+last_10_years,2021,"[2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]",RandomForest,0.7317460317460318,Championship,0,0,,1,1,1.0
+last_10_years,2022,"[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.734920634920635,R64,23,32,0.71875,23,32,0.71875
+last_10_years,2022,"[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.734920634920635,R32,5,8,0.625,10,16,0.625
+last_10_years,2022,"[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.734920634920635,S16,2,2,1.0,5,8,0.625
+last_10_years,2022,"[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.734920634920635,E8,0,1,0.0,3,4,0.75
+last_10_years,2022,"[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.734920634920635,F4,0,0,,0,2,0.0
+last_10_years,2022,"[2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021]",RandomForest,0.734920634920635,Championship,0,0,,1,1,1.0
+last_10_years,2023,"[2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.734920634920635,R64,24,32,0.75,24,32,0.75
+last_10_years,2023,"[2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.734920634920635,R32,4,9,0.4444444444444444,10,16,0.625
+last_10_years,2023,"[2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.734920634920635,S16,0,3,0.0,2,8,0.25
+last_10_years,2023,"[2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.734920634920635,E8,0,0,,1,4,0.25
+last_10_years,2023,"[2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.734920634920635,F4,0,0,,2,2,1.0
+last_10_years,2023,"[2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022]",RandomForest,0.734920634920635,Championship,0,0,,1,1,1.0
+last_10_years,2024,"[2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.7174603174603176,R64,24,32,0.75,24,32,0.75
+last_10_years,2024,"[2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.7174603174603176,R32,8,9,0.8888888888888888,15,16,0.9375
+last_10_years,2024,"[2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.7174603174603176,S16,2,4,0.5,3,8,0.375
+last_10_years,2024,"[2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.7174603174603176,E8,1,1,1.0,3,4,0.75
+last_10_years,2024,"[2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.7174603174603176,F4,0,0,,2,2,1.0
+last_10_years,2024,"[2013, 2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023]",RandomForest,0.7174603174603176,Championship,0,1,0.0,0,1,0.0
+last_10_years,2025,"[2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7206349206349207,R64,26,32,0.8125,26,32,0.8125
+last_10_years,2025,"[2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7206349206349207,R32,8,10,0.8,13,16,0.8125
+last_10_years,2025,"[2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7206349206349207,S16,5,5,1.0,8,8,1.0
+last_10_years,2025,"[2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7206349206349207,E8,4,4,1.0,4,4,1.0
+last_10_years,2025,"[2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7206349206349207,F4,1,2,0.5,1,2,0.5
+last_10_years,2025,"[2014, 2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024]",RandomForest,0.7206349206349207,Championship,0,0,,0,1,0.0
+last_10_years,2026,"[2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7206349206349205,R64,25,32,0.78125,25,32,0.78125
+last_10_years,2026,"[2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7206349206349205,R32,7,9,0.7777777777777778,13,16,0.8125
+last_10_years,2026,"[2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7206349206349205,S16,4,5,0.8,5,8,0.625
+last_10_years,2026,"[2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7206349206349205,E8,1,2,0.5,3,4,0.75
+last_10_years,2026,"[2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7206349206349205,F4,1,1,1.0,1,2,0.5
+last_10_years,2026,"[2015, 2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024, 2025]",RandomForest,0.7206349206349205,Championship,0,0,,1,1,1.0

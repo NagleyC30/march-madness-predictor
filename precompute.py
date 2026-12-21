@@ -7,7 +7,7 @@
 # Outputs (committed to the repo, consumed by app.py):
 #   data/walk_forward_accuracy.csv   per-year, per-window, per-round accuracy
 #   data/betting_simulation.csv      per-year, per-window, per-threshold P&L
-#   data/bracket_prediction_2026.csv predicted 2026 bracket (best window)
+#   data/bracket_prediction_<year>.csv  forecast for an unplayed field (best window)
 #   data/window_summary.csv          overall accuracy by training window
 
 import os
@@ -113,22 +113,35 @@ def main():
                })).reset_index())
     summary.to_csv(f'{OUT_DIR}/window_summary.csv', index=False)
 
-    # Predict 2026 with the best (highest independent accuracy) window
+    # Forecast any field that is set but not played yet (ROUND all 0) with the
+    # best (highest independent accuracy) window. A played year is never
+    # re-forecast: its bracket_prediction_<year>.csv is the frozen pre-tournament
+    # record (e.g. 2026) and must not be rewritten with hindsight-era code/data.
     best_window = summary.loc[summary['indep_acc'].idxmax(), 'window']
     best_size = mm.TRAINING_WINDOWS[best_window]
     print(f"\nBest window for forecasting: {best_window} "
           f"(indep acc {summary['indep_acc'].max():.1%})")
 
-    for target_year in (2026,):
-        if target_year not in df['YEAR'].unique():
-            print(f"[skip] no data for {target_year}")
+    forecast = sorted(set(int(y) for y in df['YEAR'].unique()) - set(tournament_years))
+    if not forecast:
+        print("No unplayed field to forecast (the next one is set on Selection Sunday).")
+    for target_year in forecast:
+        problems = mm.check_field(df[df['YEAR'] == target_year])
+        if problems:
+            print(f"[skip] the {target_year} field doesn't look like a bracket yet: "
+                  + "; ".join(problems))
             continue
         train_yrs = mm.get_train_years_for_window(tournament_years, target_year, best_size)
         train_rows = [r for r in all_matchup_rows if r['YEAR'] in train_yrs]
         df_train = mm.build_model_dataset(train_rows, df, features)
         model, model_name, cv_score = mm.train_best_model(df_train, features)
         df_target = df[df['YEAR'] == target_year]
-        pred_rows = mm.simulate_full_bracket(df_target, model, target_year, features)
+        play_in = []
+        pred_rows = mm.simulate_full_bracket(df_target, model, target_year, features,
+                                             play_in_rows=play_in)
+        if play_in:
+            pd.DataFrame(play_in).to_csv(
+                f'{OUT_DIR}/bracket_play_in_{target_year}.csv', index=False)
 
         df_pred = pd.DataFrame(pred_rows)
         cat = pd.CategoricalDtype(mm.ALL_ROUND_NAMES, ordered=True)

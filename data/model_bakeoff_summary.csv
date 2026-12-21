@@ -1,13 +1,13 @@
 model,calibrated,games,accuracy,brier,log_loss,ece
-Random Forest,raw,988,0.7115,0.192,0.5658,0.0362
-HistGradientBoosting,isotonic,988,0.7095,0.1937,0.5802,0.0247
-Random Forest,isotonic,988,0.7217,0.1956,0.5828,0.0393
-Bagging,isotonic,988,0.7136,0.1961,0.5783,0.0226
-SVM (RBF),raw,988,0.7136,0.1981,0.5838,0.0289
-MLP (neural net),isotonic,988,0.7115,0.2008,0.6057,0.0361
-SVM (RBF),isotonic,988,0.7095,0.2013,0.6148,0.0466
-Logistic Regression,isotonic,988,0.7055,0.2017,0.6131,0.0536
-Bagging,raw,988,0.7004,0.2068,0.6389,0.0843
-Logistic Regression,raw,988,0.6842,0.2207,0.7133,0.118
-HistGradientBoosting,raw,988,0.6933,0.238,0.8506,0.1865
-MLP (neural net),raw,988,0.666,0.2882,1.6932,0.27
+Random Forest,raw,1071,0.7171,0.1907,0.5611,0.0374
+HistGradientBoosting,isotonic,1071,0.7031,0.1942,0.579,0.0261
+Random Forest,isotonic,1071,0.7171,0.1945,0.5948,0.0287
+Bagging,raw,1071,0.7068,0.1962,0.6491,0.0539
+Bagging,isotonic,1071,0.7115,0.1967,0.5783,0.0231
+SVM (RBF),raw,1071,0.7134,0.1971,0.5812,0.0199
+MLP (neural net),isotonic,1071,0.7134,0.1983,0.5851,0.0402
+SVM (RBF),isotonic,1071,0.704,0.1993,0.5973,0.0322
+Logistic Regression,isotonic,1071,0.6984,0.1994,0.5963,0.0384
+Logistic Regression,raw,1071,0.6872,0.2205,0.7106,0.1226
+HistGradientBoosting,raw,1071,0.6947,0.2336,0.8292,0.1838
+MLP (neural net),raw,1071,0.6601,0.294,1.7105,0.2764

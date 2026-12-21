@@ -1,0 +1,865 @@
+YEAR,DATE,CBBD_ID,AWAY,HOME,NEUTRAL,ML_AWAY,ML_HOME,SPREAD_AWAY,SPREAD_HOME,SPREAD_PRICE_AWAY,SPREAD_PRICE_HOME,SPREAD_OPEN_HOME,TOTAL,TOTAL_OPEN,TOTAL_PRICE_OVER,TOTAL_PRICE_UNDER,AWAY_SCORE,HOME_SCORE,SPREAD_PROVIDER,ML_PROVIDER,AWAY_KEY,HOME_KEY,LINE_CONFLICT,ROUND
+2013,2013-03-19,77614,North Carolina A&T,Liberty,,137.0,-155.0,1.5,-1.5,,,,128.0,,,,73,72,consensus,teamrankings,northcarolinaaandt,liberty,False,First Four
+2013,2013-03-20,77615,Saint Mary's,Middle Tennessee,,-146.0,130.0,3.0,-3.0,,,,130.0,,,,67,54,consensus,teamrankings,saintmarys,middletennessee,True,First Four
+2013,2013-03-20,77628,LIU Brooklyn,James Madison,,-114.0,101.0,-1.0,1.0,,,,146.0,,,,55,68,numberfire,teamrankings,liubrooklyn,jamesmadison,False,First Four
+2013,2013-03-21,77629,La Salle,Boise St.,,108.0,-121.0,1.5,-1.5,,,,139.0,,,,80,71,consensus,teamrankings,lasalle,boisestate,False,First Four
+2013,2013-03-21,77645,Valparaiso,Michigan St.,,396.0,-480.0,10.5,-10.5,,,,129.0,,,,54,65,consensus,teamrankings,valparaiso,michiganstate,False,R64
+2013,2013-03-21,77655,Bucknell,Butler,,147.0,-166.0,3.0,-3.0,,,,122.0,,,,56,68,consensus,teamrankings,bucknell,butler,False,R64
+2013,2013-03-21,77653,Wichita St.,Pittsburgh,,176.0,-200.0,4.5,-4.5,,,,120.0,,,,73,55,consensus,teamrankings,wichitastate,pittsburgh,False,R64
+2013,2013-03-21,77648,New Mexico St.,Saint Louis,,374.0,-450.0,9.0,-9.0,,,,125.5,,,,44,64,consensus,teamrankings,newmexicostate,saintlouis,False,R64
+2013,2013-03-21,77652,Saint Mary's,Memphis,,107.0,-120.0,1.5,-1.5,,,,141.5,,,,52,54,consensus,teamrankings,saintmarys,memphis,False,R64
+2013,2013-03-21,77649,Davidson,Marquette,,156.0,-177.0,4.0,-4.0,,,,137.0,,,,58,59,consensus,teamrankings,davidson,marquette,False,R64
+2013,2013-03-21,77643,Southern,Gonzaga,,3500.0,-7000.0,21.5,-21.5,,,,126.5,,,,58,64,consensus,teamrankings,southern,gonzaga,False,R64
+2013,2013-03-21,77651,Oregon,Oklahoma St.,,118.0,-133.0,3.0,-3.0,,,,135.5,,,,68,55,consensus,teamrankings,oregon,oklahomastate,False,R64
+2013,2013-03-21,77644,North Carolina A&T,Louisville,,6000.0,-15000.0,25.0,-25.0,,,,124.0,,,,48,79,consensus,teamrankings,northcarolinaaandt,louisville,False,R64
+2013,2013-03-21,77646,South Dakota St.,Michigan,,674.0,-900.0,11.0,-11.0,,,,140.0,,,,56,71,consensus,teamrankings,southdakotastate,michigan,False,R64
+2013,2013-03-21,77654,Belmont,Arizona,,172.0,-195.0,4.5,-4.5,,,,139.5,,,,64,81,consensus,teamrankings,belmont,arizona,False,R64
+2013,2013-03-21,77656,California,UNLV,,153.0,-173.0,3.0,-3.0,,,,130.0,,,,64,61,consensus,teamrankings,california,unlv,False,R64
+2013,2013-03-22,77657,Missouri,Colorado St.,,-148.0,131.0,-3.0,3.0,,,,144.5,,,,72,84,consensus,teamrankings,missouri,coloradostate,False,R64
+2013,2013-03-22,77658,Akron,VCU,,298.0,-350.0,7.0,-7.0,,,,135.0,,,,42,88,consensus,teamrankings,akron,vcu,False,R64
+2013,2013-03-22,77647,Harvard,New Mexico,,516.0,-650.0,11.0,-11.0,,,,126.0,,,,68,62,consensus,teamrankings,harvard,newmexico,False,R64
+2013,2013-03-22,77650,Montana,Syracuse,,733.0,-1000.0,13.5,-13.5,,,,126.5,,,,34,81,consensus,teamrankings,montana,syracuse,False,R64
+2013,2013-03-22,77663,Albany,Duke,,2097.0,-6000.0,18.0,-18.0,,,,134.5,,,,61,73,consensus,teamrankings,albany,duke,False,R64
+2013,2013-03-22,77668,Mississippi,Wisconsin,,246.0,-285.0,5.0,-5.0,,,,129.0,,,,57,46,consensus,teamrankings,mississippi,wisconsin,False,R64
+2013,2013-03-22,77672,Temple,North Carolina St.,,180.0,-205.0,4.0,-4.0,,,,150.0,,,,76,72,consensus,teamrankings,temple,northcarolinastate,False,R64
+2013,2013-03-22,77662,Pacific,Miami FL,,894.0,-1300.0,11.5,-11.5,,,,124.5,,,,49,78,consensus,teamrankings,pacific,miamifl,False,R64
+2013,2013-03-22,77669,Cincinnati,Creighton,,150.0,-170.0,3.0,-3.0,,,,128.5,,,,63,67,consensus,teamrankings,cincinnati,creighton,False,R64
+2013,2013-03-22,77666,La Salle,Kansas St.,,218.0,-250.0,5.0,-5.0,,,,133.0,,,,63,61,consensus,teamrankings,lasalle,kansasstate,False,R64
+2013,2013-03-22,77661,James Madison,Indiana,,2214.0,-7000.0,21.0,-21.0,,,,137.0,,,,62,83,consensus,teamrankings,jamesmadison,indiana,False,R64
+2013,2013-03-22,77673,Colorado,Illinois,,-101.0,-111.0,1.5,-1.5,,,,127.0,,,,49,57,consensus,teamrankings,colorado,illinois,False,R64
+2013,2013-03-22,77665,Florida Gulf Coast,Georgetown,,733.0,-1000.0,13.0,-13.0,,,,123.0,,,,78,68,consensus,teamrankings,floridagulfcoastate,georgetown,False,R64
+2013,2013-03-22,77664,Iona,Ohio St.,,1023.0,-1600.0,13.5,-13.5,,,,144.5,,,,70,95,consensus,teamrankings,iona,ohiostate,False,R64
+2013,2013-03-22,77674,Villanova,North Carolina,,189.0,-215.0,3.5,-3.5,,,,144.0,,,,71,78,consensus,teamrankings,villanova,northcarolina,False,R64
+2013,2013-03-22,77667,Northwestern St.,Florida,,1866.0,-4500.0,20.5,-20.5,,,,143.5,,,,47,79,consensus,teamrankings,northwesternstate,florida,False,R64
+2013,2013-03-23,77675,Oklahoma,San Diego St.,,137.0,-155.0,2.5,-2.5,,,,133.5,,,,55,70,consensus,teamrankings,oklahoma,sandiegostate,False,R64
+2013,2013-03-23,77670,Iowa St.,Notre Dame,,-102.0,-110.0,1.0,-1.0,,,,140.0,,,,76,58,teamrankings,teamrankings,iowastate,notredame,False,R64
+2013,2013-03-23,77660,Western Kentucky,Kansas,,2097.0,-6000.0,19.5,-19.5,,,,131.5,,,,57,64,consensus,teamrankings,westernkentucky,kansas,False,R64
+2013,2013-03-23,77671,Minnesota,UCLA,,-170.0,150.0,-3.0,3.0,,,,136.0,,,,83,63,consensus,teamrankings,minnesota,ucla,False,R64
+2013,2013-03-23,77681,VCU,Michigan,,155.0,-175.0,2.5,-2.5,,,,144.0,,,,53,78,consensus,teamrankings,vcu,michigan,False,R32
+2013,2013-03-23,77680,Memphis,Michigan St.,,238.0,-275.0,5.5,-5.5,,,,130.5,,,,48,70,consensus,teamrankings,memphis,michiganstate,False,R32
+2013,2013-03-23,77679,Colorado St.,Louisville,,516.0,-650.0,10.5,-10.5,,,,135.0,,,,56,82,consensus,teamrankings,coloradostate,louisville,False,R32
+2013,2013-03-23,77685,Harvard,Arizona,,516.0,-650.0,10.0,-10.0,,,,133.5,,,,51,74,consensus,teamrankings,harvard,arizona,False,R32
+2013,2013-03-23,77682,Oregon,Saint Louis,,180.0,-205.0,3.5,-3.5,,,,125.0,,,,74,57,consensus,teamrankings,oregon,saintlouis,False,R32
+2013,2013-03-24,77683,Butler,Marquette,,114.0,-128.0,1.5,-1.5,,,,127.0,,,,72,74,consensus,teamrankings,butler,marquette,False,R32
+2013,2013-03-24,77678,Wichita St.,Gonzaga,,258.0,-300.0,6.0,-6.0,,,,130.5,,,,76,70,consensus,teamrankings,wichitastate,gonzaga,False,R32
+2013,2013-03-24,77684,California,Syracuse,,274.0,-320.0,7.5,-7.5,,,,126.5,,,,60,66,consensus,teamrankings,california,syracuse,False,R32
+2013,2013-03-24,77691,Iowa St.,Ohio St.,,321.0,-380.0,7.0,-7.0,,,,143.0,,,,75,78,consensus,teamrankings,iowastate,ohiostate,False,R32
+2013,2013-03-24,77688,Temple,Indiana,,733.0,-1000.0,11.5,-11.5,,,,147.0,,,,52,58,consensus,teamrankings,temple,indiana,False,R32
+2013,2013-03-24,77687,North Carolina,Kansas,,258.0,-300.0,6.0,-6.0,,,,144.5,,,,58,70,consensus,teamrankings,northcarolina,kansas,False,R32
+2013,2013-03-24,77692,Minnesota,Florida,,294.0,-345.0,8.5,-8.5,,,,125.0,,,,64,78,consensus,teamrankings,minnesota,florida,False,R32
+2013,2013-03-24,77693,Florida Gulf Coast,San Diego St.,,298.0,-350.0,7.5,-7.5,,,,134.5,,,,81,71,consensus,teamrankings,floridagulfcoastate,sandiegostate,False,R32
+2013,2013-03-25,77694,La Salle,Mississippi,,159.0,-180.0,3.0,-3.0,,,,144.0,,,,76,74,consensus,teamrankings,lasalle,mississippi,False,R32
+2013,2013-03-25,77689,Illinois,Miami FL,,306.0,-360.0,6.0,-6.0,,,,128.5,,,,59,63,consensus,teamrankings,illinois,miamifl,False,R32
+2013,2013-03-25,77690,Creighton,Duke,,226.0,-260.0,5.0,-5.0,,,,146.0,,,,50,66,consensus,teamrankings,creighton,duke,False,R32
+2013,2013-03-28,77707,Marquette,Miami FL,,234.0,-270.0,5.5,-5.5,,,,127.0,,,,71,61,consensus,teamrankings,marquette,miamifl,False,S16
+2013,2013-03-28,77708,Arizona,Ohio St.,,149.0,-169.0,3.5,-3.5,,,,133.5,,,,70,73,consensus,teamrankings,arizona,ohiostate,False,S16
+2013,2013-03-29,77709,Syracuse,Indiana,,198.0,-226.0,6.0,-6.0,,,,135.5,,,,61,50,consensus,teamrankings,syracuse,indiana,False,S16
+2013,2013-03-29,77710,La Salle,Wichita St.,,180.0,-205.0,3.5,-3.5,,,,134.5,,,,58,72,consensus,teamrankings,lasalle,wichitastate,False,S16
+2013,2013-03-29,77711,Oregon,Louisville,,549.0,-700.0,9.5,-9.5,,,,134.0,,,,69,77,consensus,teamrankings,oregon,louisville,False,S16
+2013,2013-03-29,77712,Michigan,Kansas,,106.0,-119.0,1.5,-1.5,,,,138.0,,,,87,85,consensus,teamrankings,michigan,kansas,False,S16
+2013,2013-03-30,77713,Michigan St.,Duke,,124.0,-140.0,1.0,-1.0,,,,132.5,,,,61,71,consensus,teamrankings,michiganstate,duke,False,S16
+2013,2013-03-30,77714,Florida Gulf Coast,Florida,,843.0,-1200.0,12.0,-12.0,,,,137.0,,,,50,62,consensus,teamrankings,floridagulfcoastate,florida,False,S16
+2013,2013-03-30,77715,Syracuse,Marquette,,-210.0,184.0,-3.0,3.0,,,,126.5,,,,55,39,consensus,teamrankings,syracuse,marquette,False,E8
+2013,2013-03-30,77716,Wichita St.,Ohio St.,,209.0,-240.0,6.5,-6.5,,,,129.0,,,,70,66,consensus,teamrankings,wichitastate,ohiostate,False,E8
+2013,2013-03-31,77717,Michigan,Florida,,163.0,-185.0,1.0,-1.0,,,,134.5,,,,79,59,consensus,teamrankings,michigan,florida,False,E8
+2013,2013-03-31,77718,Duke,Louisville,,155.0,-175.0,3.5,-3.5,,,,137.5,,,,63,85,consensus,teamrankings,duke,louisville,False,E8
+2013,2013-04-06,77723,Wichita St.,Louisville,,447.0,-550.0,9.5,-9.5,,,,132.5,,,,68,72,consensus,teamrankings,wichitastate,louisville,False,F4
+2013,2013-04-07,77724,Syracuse,Michigan,,113.0,-127.0,-2.5,2.5,,,,128.5,,,,56,61,consensus,teamrankings,syracuse,michigan,True,F4
+2013,2013-04-09,77725,Michigan,Louisville,,173.0,-197.0,4.0,-4.0,,,,137.5,,,,76,82,consensus,teamrankings,michigan,louisville,False,Championship
+2014,2014-03-18,71743,Albany,Mount St. Mary's,,116.0,-130.0,-1.0,1.0,,,,139.5,,,,71,64,consensus,teamrankings,albany,mountstatemarys,False,First Four
+2014,2014-03-19,71744,North Carolina St.,Xavier,,169.0,-192.0,1.0,-1.0,,,,139.5,,,,74,59,consensus,teamrankings,northcarolinastate,xavier,False,First Four
+2014,2014-03-19,71762,Cal Poly,Texas Southern,,161.0,-182.0,-2.0,2.0,,,,128.5,,,,81,69,consensus,teamrankings,calpoly,texassouthern,True,First Four
+2014,2014-03-20,71763,Iowa,Tennessee,,108.0,-121.0,1.5,-1.5,,,,143.5,,,,65,78,consensus,teamrankings,iowa,tennessee,False,First Four
+2014,2014-03-20,71786,Dayton,Ohio St.,,266.0,-310.0,5.0,-5.0,,,,130.0,,,,60,59,consensus,teamrankings,dayton,ohiostate,False,R64
+2014,2014-03-20,71787,American,Wisconsin,,893.0,-1350.0,10.0,-10.0,,,,119.5,,,,35,75,consensus,teamrankings,american,wisconsin,False,R64
+2014,2014-03-20,71788,Pittsburgh,Colorado,,-280.0,242.0,-6.5,6.5,,,,126.0,,,,77,48,consensus,teamrankings,pittsburgh,colorado,False,R64
+2014,2014-03-20,71789,Harvard,Cincinnati,,133.0,-150.0,3.5,-3.5,,,,120.5,,,,61,57,consensus,teamrankings,harvard,cincinnati,False,R64
+2014,2014-03-20,71790,Western Michigan,Syracuse,,793.0,-1150.0,12.5,-12.5,,,,127.0,,,,53,77,consensus,teamrankings,westernmichigan,syracuse,False,R64
+2014,2014-03-20,71791,BYU,Oregon,,184.0,-210.0,2.0,-2.0,,,,157.0,,,,68,87,consensus,teamrankings,byu,oregon,False,R64
+2014,2014-03-20,71792,Albany,Florida,,3625.0,-5750.0,21.5,-21.5,,,,120.0,,,,55,67,consensus,numberfire,albany,florida,False,R64
+2014,2014-03-20,71793,Delaware,Michigan St.,,1023.0,-1600.0,13.0,-13.0,,,,153.5,,,,78,93,consensus,teamrankings,delaware,michiganstate,False,R64
+2014,2014-03-20,71794,Saint Joseph's,Connecticut,,184.0,-210.0,4.0,-4.0,,,,132.0,,,,81,89,consensus,teamrankings,saintjosephs,connecticut,False,R64
+2014,2014-03-20,71795,Wofford,Michigan,,1023.0,-1600.0,14.0,-14.0,,,,128.0,,,,40,57,consensus,teamrankings,wofford,michigan,False,R64
+2014,2014-03-20,71796,North Carolina St.,Saint Louis,,142.0,-160.0,2.0,-2.0,,,,131.0,,,,80,83,consensus,teamrankings,northcarolinastate,saintlouis,False,R64
+2014,2014-03-20,71797,North Dakota St.,Oklahoma,,141.0,-159.0,2.5,-2.5,,,,151.5,,,,80,75,consensus,teamrankings,northdakotastate,oklahoma,False,R64
+2014,2014-03-21,71798,Arizona St.,Texas,,129.0,-145.0,2.5,-2.5,,,,139.5,,,,85,87,consensus,teamrankings,arizonastate,texas,False,R64
+2014,2014-03-21,71799,Milwaukee,Villanova,,1379.0,-2500.0,14.5,-14.5,,,,137.5,,,,53,73,consensus,teamrankings,milwaukee,villanova,False,R64
+2014,2014-03-21,71800,Manhattan,Louisville,,1063.0,-1800.0,12.5,-12.5,,,,141.0,,,,64,71,consensus,teamrankings,manhattan,louisville,False,R64
+2014,2014-03-21,71801,New Mexico St.,San Diego St.,,336.0,-400.0,6.0,-6.0,,,,124.0,,,,69,73,consensus,teamrankings,newmexicostate,sandiegostate,False,R64
+2014,2014-03-21,71802,Mercer,Duke,,844.0,-1250.0,10.5,-10.5,,,,140.0,,,,78,71,consensus,teamrankings,mercer,duke,False,R64
+2014,2014-03-21,71803,Nebraska,Baylor,,143.0,-162.0,2.5,-2.5,,,,130.0,,,,60,74,consensus,teamrankings,nebraska,baylor,False,R64
+2014,2014-03-21,71804,Stanford,New Mexico,,193.0,-220.0,2.0,-2.0,,,,135.5,,,,58,53,consensus,teamrankings,stanford,newmexico,False,R64
+2014,2014-03-21,71805,Weber St.,Arizona,,2097.0,-6000.0,15.0,-15.0,,,,126.5,,,,59,68,consensus,teamrankings,weberstate,arizona,False,R64
+2014,2014-03-21,71806,Tennessee,Massachusetts,,-250.0,218.0,-2.5,2.5,,,,136.5,,,,86,67,consensus,teamrankings,tennessee,massachusetts,False,R64
+2014,2014-03-21,71807,Louisiana Lafayette,Creighton,,733.0,-1000.0,13.5,-13.5,,,,154.5,,,,66,76,consensus,teamrankings,louisianalafayette,creighton,False,R64
+2014,2014-03-21,71808,Eastern Kentucky,Kansas,,894.0,-1300.0,13.0,-13.0,,,,152.0,,,,69,80,consensus,teamrankings,easternkentucky,kansas,False,R64
+2014,2014-03-21,71809,Oklahoma St.,Gonzaga,,-181.0,160.0,-2.5,2.5,,,,138.5,,,,77,85,consensus,teamrankings,oklahomastate,gonzaga,False,R64
+2014,2014-03-21,71810,George Washington,Memphis,,163.0,-185.0,2.5,-2.5,,,,141.0,,,,66,71,consensus,teamrankings,georgewashington,memphis,False,R64
+2014,2014-03-21,71811,Providence,North Carolina,,180.0,-205.0,5.0,-5.0,,,,142.5,,,,77,79,consensus,teamrankings,providence,northcarolina,False,R64
+2014,2014-03-21,71812,Cal Poly,Wichita St.,,1163.0,-1900.0,18.0,-18.0,,,,125.0,,,,37,64,consensus,teamrankings,calpoly,wichitastate,False,R64
+2014,2014-03-22,71813,Stephen F. Austin,VCU,,222.0,-255.0,6.5,-6.5,,,,134.5,,,,77,75,consensus,teamrankings,stephenfaustin,vcu,False,R64
+2014,2014-03-22,71814,Coastal Carolina,Virginia,,1597.0,-5500.0,19.0,-19.0,,,,120.0,,,,59,70,consensus,teamrankings,coastalcarolina,virginia,False,R64
+2014,2014-03-22,71815,Kansas St.,Kentucky,,234.0,-270.0,4.0,-4.0,,,,131.5,,,,49,56,consensus,teamrankings,kansasstate,kentucky,False,R64
+2014,2014-03-22,71816,North Carolina Central,Iowa St.,,355.0,-425.0,9.0,-9.0,,,,144.5,,,,75,93,consensus,teamrankings,northcarolinacentral,iowastate,False,R64
+2014,2014-03-22,71817,Tulsa,UCLA,,348.0,-415.0,9.0,-9.0,,,,146.5,,,,59,76,consensus,teamrankings,tulsa,ucla,False,R64
+2014,2014-03-22,71820,Pittsburgh,Florida,,213.0,-245.0,6.0,-6.0,,,,123.5,,,,45,61,consensus,teamrankings,pittsburgh,florida,False,R32
+2014,2014-03-22,71821,Saint Louis,Louisville,,481.0,-600.0,9.0,-9.0,,,,132.5,,,,51,66,consensus,teamrankings,saintlouis,louisville,False,R32
+2014,2014-03-22,71822,Texas,Michigan,,205.0,-235.0,4.5,-4.5,,,,141.0,,,,65,79,consensus,teamrankings,texas,michigan,False,R32
+2014,2014-03-22,71823,North Dakota St.,San Diego St.,,161.0,-182.0,4.0,-4.0,,,,126.0,,,,44,63,consensus,teamrankings,northdakotastate,sandiegostate,False,R32
+2014,2014-03-22,71824,Dayton,Syracuse,,355.0,-425.0,7.5,-7.5,,,,130.5,,,,55,53,consensus,teamrankings,dayton,syracuse,False,R32
+2014,2014-03-23,71825,Oregon,Wisconsin,,222.0,-255.0,4.0,-4.0,,,,145.5,,,,77,85,consensus,teamrankings,oregon,wisconsin,False,R32
+2014,2014-03-23,71826,Harvard,Michigan St.,,379.0,-456.0,4.5,-4.5,,,,136.5,,,,73,80,consensus,teamrankings,harvard,michiganstate,False,R32
+2014,2014-03-23,71827,Connecticut,Villanova,,163.0,-185.0,6.5,-6.5,,,,132.5,,,,77,65,consensus,teamrankings,connecticut,villanova,False,R32
+2014,2014-03-23,71835,Stanford,Kansas,,270.0,-315.0,5.5,-5.5,,,,144.0,,,,60,57,consensus,teamrankings,stanford,kansas,False,R32
+2014,2014-03-23,71836,Kentucky,Wichita St.,,189.0,-215.0,3.5,-3.5,,,,132.5,,,,78,76,consensus,teamrankings,kentucky,wichitastate,False,R32
+2014,2014-03-23,71837,North Carolina,Iowa St.,,102.0,-115.0,1.5,-1.5,,,,160.0,,,,83,85,consensus,teamrankings,northcarolina,iowastate,False,R32
+2014,2014-03-23,71838,Mercer,Tennessee,,348.0,-415.0,8.5,-8.5,,,,130.5,,,,63,83,consensus,teamrankings,mercer,tennessee,False,R32
+2014,2014-03-23,71839,Stephen F. Austin,UCLA,,481.0,-600.0,8.5,-8.5,,,,142.0,,,,60,77,consensus,teamrankings,stephenfaustin,ucla,False,R32
+2014,2014-03-24,71840,Baylor,Creighton,,155.0,-175.0,3.5,-3.5,,,,142.0,,,,85,55,consensus,teamrankings,baylor,creighton,False,R32
+2014,2014-03-24,71841,Memphis,Virginia,,286.0,-335.0,5.5,-5.5,,,,127.0,,,,60,78,consensus,teamrankings,memphis,virginia,False,R32
+2014,2014-03-24,71842,Gonzaga,Arizona,,328.0,-389.0,6.5,-6.5,,,,128.5,,,,61,84,consensus,teamrankings,gonzaga,arizona,False,R32
+2014,2014-03-27,71863,Dayton,Stanford,,149.0,-168.0,2.0,-2.0,,,,132.5,,,,82,72,consensus,teamrankings,dayton,stanford,False,S16
+2014,2014-03-27,71864,Baylor,Wisconsin,,163.0,-185.0,4.0,-4.0,,,,136.0,,,,52,69,consensus,teamrankings,baylor,wisconsin,False,S16
+2014,2014-03-28,71865,UCLA,Florida,,180.0,-205.0,5.5,-5.5,,,,139.5,,,,68,79,consensus,teamrankings,ucla,florida,False,S16
+2014,2014-03-28,71866,San Diego St.,Arizona,,310.0,-366.0,6.0,-6.0,,,,120.5,,,,64,70,consensus,teamrankings,sandiegostate,arizona,False,S16
+2014,2014-03-28,71868,Tennessee,Michigan,,116.0,-130.0,2.0,-2.0,,,,136.0,,,,71,73,consensus,teamrankings,tennessee,michigan,False,S16
+2014,2014-03-28,71869,Connecticut,Iowa St.,,-111.0,-101.0,,,,,,148.5,,,,81,76,,teamrankings,connecticut,iowastate,False,S16
+2014,2014-03-29,71870,Kentucky,Louisville,,172.0,-195.0,5.5,-5.5,,,,139.0,,,,74,69,consensus,teamrankings,kentucky,louisville,False,S16
+2014,2014-03-29,71871,Michigan St.,Virginia,,-153.0,136.0,-1.0,1.0,,,,128.5,,,,61,59,consensus,teamrankings,michiganstate,virginia,False,S16
+2014,2014-03-29,71872,Dayton,Florida,,565.0,-725.0,10.0,-10.0,,,,134.0,,,,52,62,consensus,teamrankings,dayton,florida,False,E8
+2014,2014-03-30,71873,Wisconsin,Arizona,,155.0,-176.0,1.5,-1.5,,,,133.0,,,,64,63,consensus,teamrankings,wisconsin,arizona,False,E8
+2014,2014-03-30,71874,Connecticut,Michigan St.,,230.0,-265.0,6.0,-6.0,,,,140.0,,,,60,54,consensus,teamrankings,connecticut,michiganstate,False,E8
+2014,2014-03-30,71875,Kentucky,Michigan,,-140.0,124.0,-2.5,2.5,,,,140.0,,,,75,72,teamrankings,teamrankings,kentucky,michigan,False,E8
+2014,2014-04-05,71884,Connecticut,Florida,,294.0,-345.0,6.0,-6.0,,,,127.0,,,,63,53,consensus,teamrankings,connecticut,florida,False,F4
+2014,2014-04-06,71885,Kentucky,Wisconsin,,-107.0,-105.0,-1.0,1.0,,,,138.0,,,,74,73,consensus,teamrankings,kentucky,wisconsin,False,F4
+2014,2014-04-08,71887,Kentucky,Connecticut,,-143.0,127.0,-2.5,2.5,,,,135.0,,,,54,60,consensus,teamrankings,kentucky,connecticut,False,Championship
+2015,2015-03-17,65755,Hampton,Manhattan,,389.0,-470.0,7.5,-7.5,,,,141.5,,,,74,64,consensus,teamrankings,hampton,manhattan,False,First Four
+2015,2015-03-18,65756,BYU,Mississippi,,-170.0,150.0,-2.0,2.0,,,,158.0,,,,90,94,consensus,teamrankings,byu,mississippi,False,First Four
+2015,2015-03-18,65782,Robert Morris,North Florida,,142.0,-160.0,2.0,-2.0,,,,138.5,,,,81,77,consensus,teamrankings,robertmorris,northflorida,False,First Four
+2015,2015-03-19,65783,Dayton,Boise St.,,-178.0,157.0,-2.0,2.0,,,,127.0,,,,56,55,consensus,teamrankings,dayton,boisestate,False,First Four
+2015,2015-03-19,65792,Northeastern,Notre Dame,,581.0,-750.0,12.0,-12.0,,,,142.5,,,,65,69,consensus,teamrankings,northeastern,notredame,False,R64
+2015,2015-03-19,65793,UAB,Iowa St.,,991.0,-1500.0,12.5,-12.5,,,,146.0,,,,60,59,consensus,teamrankings,uab,iowastate,False,R64
+2015,2015-03-19,65794,Georgia St.,Baylor,,447.0,-550.0,7.5,-7.5,,,,125.5,,,,57,56,consensus,teamrankings,georgiastate,baylor,False,R64
+2015,2015-03-19,65795,Texas Southern,Arizona,,1714.0,-6500.0,22.5,-22.5,,,,134.5,,,,72,93,consensus,teamrankings,texassouthern,arizona,False,R64
+2015,2015-03-19,65796,Texas,Butler,,-145.0,129.0,-2.0,2.0,,,,123.5,,,,48,56,teamrankings,teamrankings,texas,butler,False,R64
+2015,2015-03-19,65797,UCLA,SMU,,155.0,-175.0,2.0,-2.0,,,,133.5,,,,60,59,consensus,teamrankings,ucla,smu,False,R64
+2015,2015-03-19,65798,Mississippi,Xavier,,116.0,-130.0,2.0,-2.0,,,,144.5,,,,57,76,consensus,teamrankings,mississippi,xavier,False,R64
+2015,2015-03-19,65799,Ohio St.,VCU,,-168.0,149.0,-1.0,1.0,,,,138.0,,,,75,72,consensus,teamrankings,ohiostate,vcu,False,R64
+2015,2015-03-19,65800,Lafayette,Villanova,,2097.0,-6000.0,22.5,-22.5,,,,145.0,,,,52,93,consensus,teamrankings,lafayette,villanova,False,R64
+2015,2015-03-19,65801,Purdue,Cincinnati,,114.0,-128.0,2.0,-2.0,,,,116.5,,,,65,66,teamrankings,teamrankings,purdue,cincinnati,False,R64
+2015,2015-03-19,65802,Harvard,North Carolina,,429.0,-525.0,9.0,-9.0,,,,137.0,,,,65,67,consensus,teamrankings,harvard,northcarolina,False,R64
+2015,2015-03-20,65803,Stephen F. Austin,Utah,,261.0,-304.0,6.0,-6.0,,,,131.0,,,,50,57,consensus,teamrankings,stephenfaustin,utah,False,R64
+2015,2015-03-20,65804,LSU,North Carolina St.,,122.0,-137.0,1.5,-1.5,,,,140.5,,,,65,66,consensus,teamrankings,lsu,northcarolinastate,False,R64
+2015,2015-03-20,65805,Wofford,Arkansas,,274.0,-320.0,7.0,-7.0,,,,136.0,,,,53,56,consensus,teamrankings,wofford,arkansas,False,R64
+2015,2015-03-20,65806,Hampton,Kentucky,,10000.0,-50000.0,32.0,-32.0,,,,134.5,,,,56,79,consensus,teamrankings,hampton,kentucky,False,R64
+2015,2015-03-20,65807,Eastern Washington,Georgetown,,317.0,-375.0,9.0,-9.0,,,,149.0,,,,74,84,consensus,teamrankings,easternwashington,georgetown,False,R64
+2015,2015-03-20,65809,New Mexico St.,Kansas,,447.0,-550.0,12.0,-12.0,,,,133.0,,,,56,75,consensus,teamrankings,newmexicostate,kansas,False,R64
+2015,2015-03-20,65810,Georgia,Michigan St.,,226.0,-260.0,4.5,-4.5,,,,127.0,,,,63,70,consensus,teamrankings,georgia,michiganstate,False,R64
+2015,2015-03-20,65811,Wyoming,Northern Iowa,,242.0,-280.0,7.5,-7.5,,,,110.5,,,,54,71,consensus,teamrankings,wyoming,northerniowa,False,R64
+2015,2015-03-20,65812,Buffalo,West Virginia,,189.0,-215.0,4.0,-4.0,,,,149.0,,,,62,68,consensus,teamrankings,buffalo,westvirginia,False,R64
+2015,2015-03-20,65813,Indiana,Wichita St.,,242.0,-280.0,5.5,-5.5,,,,140.5,,,,76,81,consensus,teamrankings,indiana,wichitastate,False,R64
+2015,2015-03-20,65814,Belmont,Virginia,,1371.0,-2700.0,16.5,-16.5,,,,122.0,,,,67,79,consensus,teamrankings,belmont,virginia,False,R64
+2015,2015-03-20,65815,UC Irvine,Louisville,,381.0,-460.0,8.5,-8.5,,,,123.5,,,,55,57,consensus,teamrankings,ucirvine,louisville,False,R64
+2015,2015-03-20,65816,Valparaiso,Maryland,,197.0,-225.0,3.5,-3.5,,,,123.5,,,,62,65,consensus,teamrankings,valparaiso,maryland,False,R64
+2015,2015-03-20,65817,Oklahoma St.,Oregon,,-109.0,-103.0,-1.0,1.0,,,,136.0,,,,73,79,teamrankings,teamrankings,oklahomastate,oregon,False,R64
+2015,2015-03-20,65818,Robert Morris,Duke,,2214.0,-7000.0,22.0,-22.0,,,,143.5,,,,56,85,consensus,teamrankings,robertmorris,duke,False,R64
+2015,2015-03-20,65819,Davidson,Iowa,,126.0,-142.0,1.0,-1.0,,,,145.5,,,,52,83,consensus,teamrankings,davidson,iowa,False,R64
+2015,2015-03-21,65820,Albany,Oklahoma,,743.0,-1100.0,12.5,-12.5,,,,131.5,,,,60,69,consensus,teamrankings,albany,oklahoma,False,R64
+2015,2015-03-21,65821,Coastal Carolina,Wisconsin,,1752.0,-4800.0,19.5,-19.5,,,,131.5,,,,72,86,consensus,teamrankings,coastalcarolina,wisconsin,False,R64
+2015,2015-03-21,65822,St. John's,San Diego St.,,177.0,-201.0,1.0,-1.0,,,,122.5,,,,64,76,consensus,teamrankings,statejohns,sandiegostate,False,R64
+2015,2015-03-21,65823,North Dakota St.,Gonzaga,,1500.0,-3000.0,17.0,-17.0,,,,129.0,,,,76,86,consensus,teamrankings,northdakotastate,gonzaga,False,R64
+2015,2015-03-21,65824,Dayton,Providence,,138.0,-156.0,2.5,-2.5,,,,130.5,,,,66,53,consensus,teamrankings,dayton,providence,False,R64
+2015,2015-03-21,65830,UAB,UCLA,,205.0,-235.0,5.5,-5.5,,,,134.5,,,,75,92,teamrankings,teamrankings,uab,ucla,False,R32
+2015,2015-03-21,65831,Cincinnati,Kentucky,,1312.0,-2300.0,15.5,-15.5,,,,121.5,,,,51,64,teamrankings,teamrankings,cincinnati,kentucky,False,R32
+2015,2015-03-21,65832,Ohio St.,Arizona,,447.0,-550.0,10.0,-10.0,,,,140.0,,,,58,73,teamrankings,teamrankings,ohiostate,arizona,False,R32
+2015,2015-03-21,65833,Georgia St.,Xavier,,226.0,-260.0,6.0,-6.0,,,,132.0,,,,67,75,teamrankings,teamrankings,georgiastate,xavier,False,R32
+2015,2015-03-21,65834,North Carolina St.,Villanova,,464.0,-575.0,10.0,-10.0,,,,138.0,,,,71,68,teamrankings,teamrankings,northcarolinastate,villanova,False,R32
+2015,2015-03-22,65835,Utah,Georgetown,,-185.0,163.0,-4.5,4.5,,,,125.5,,,,75,64,teamrankings,teamrankings,utah,georgetown,False,R32
+2015,2015-03-22,65836,Arkansas,North Carolina,,195.0,-223.0,5.0,-5.0,,,,158.0,,,,78,87,teamrankings,teamrankings,arkansas,northcarolina,False,R32
+2015,2015-03-22,65837,Butler,Notre Dame,,165.0,-187.0,4.0,-4.0,,,,135.5,,,,64,67,teamrankings,teamrankings,butler,notredame,False,R32
+2015,2015-03-22,65839,Michigan St.,Virginia,,177.0,-201.0,4.5,-4.5,,,,117.0,,,,60,54,teamrankings,teamrankings,michiganstate,virginia,False,R32
+2015,2015-03-22,65840,San Diego St.,Duke,,471.0,-585.0,9.0,-9.0,,,,130.0,,,,49,68,teamrankings,teamrankings,sandiegostate,duke,False,R32
+2015,2015-03-22,65841,Wichita St.,Kansas,,-104.0,-108.0,-1.0,1.0,,,,134.0,,,,78,65,teamrankings,teamrankings,wichitastate,kansas,False,R32
+2015,2015-03-22,65842,Dayton,Oklahoma,,174.0,-198.0,4.0,-4.0,,,,129.0,,,,66,72,teamrankings,teamrankings,dayton,oklahoma,False,R32
+2015,2015-03-22,65843,Iowa,Gonzaga,,230.0,-265.0,6.0,-6.0,,,,137.5,,,,68,87,teamrankings,teamrankings,iowa,gonzaga,False,R32
+2015,2015-03-23,65844,Oregon,Wisconsin,,743.0,-1100.0,12.5,-12.5,,,,143.0,,,,65,72,teamrankings,teamrankings,oregon,wisconsin,False,R32
+2015,2015-03-23,65845,West Virginia,Maryland,,-128.0,114.0,-1.5,1.5,,,,136.0,,,,69,59,teamrankings,teamrankings,westvirginia,maryland,False,R32
+2015,2015-03-23,65846,Northern Iowa,Louisville,,-140.0,124.0,-2.0,2.0,,,,119.0,,,,53,66,teamrankings,teamrankings,northerniowa,louisville,False,R32
+2015,2015-03-26,65868,Wichita St.,Notre Dame,,-140.0,124.0,-1.0,1.0,,,,137.5,,,,70,81,consensus,teamrankings,wichitastate,notredame,False,S16
+2015,2015-03-26,65869,North Carolina,Wisconsin,,242.0,-280.0,3.5,-3.5,,,,144.5,,,,72,79,consensus,teamrankings,northcarolina,wisconsin,False,S16
+2015,2015-03-27,65870,West Virginia,Kentucky,,844.0,-1250.0,12.5,-12.5,,,,136.5,,,,39,78,consensus,teamrankings,westvirginia,kentucky,False,S16
+2015,2015-03-27,65871,Xavier,Arizona,,549.0,-700.0,9.0,-9.0,,,,135.5,,,,60,68,consensus,teamrankings,xavier,arizona,False,S16
+2015,2015-03-27,65873,UCLA,Gonzaga,,381.0,-460.0,10.0,-10.0,,,,144.0,,,,62,74,consensus,teamrankings,ucla,gonzaga,False,S16
+2015,2015-03-27,65874,North Carolina St.,Louisville,,127.0,-143.0,1.5,-1.5,,,,129.0,,,,65,75,consensus,teamrankings,northcarolinastate,louisville,False,S16
+2015,2015-03-28,65875,Utah,Duke,,184.0,-210.0,4.5,-4.5,,,,133.0,,,,57,63,consensus,teamrankings,utah,duke,False,S16
+2015,2015-03-28,65876,Michigan St.,Oklahoma,,-114.0,101.0,-2.0,2.0,,,,137.0,,,,62,58,consensus,teamrankings,michiganstate,oklahoma,False,S16
+2015,2015-03-28,65878,Arizona,Wisconsin,,-125.0,111.0,-2.0,2.0,,,,132.0,,,,78,85,consensus,teamrankings,arizona,wisconsin,False,E8
+2015,2015-03-29,65879,Notre Dame,Kentucky,,613.0,-800.0,10.5,-10.5,,,,138.5,,,,66,68,consensus,teamrankings,notredame,kentucky,False,E8
+2015,2015-03-29,65880,Michigan St.,Louisville,,-138.0,123.0,-1.0,1.0,,,,127.5,,,,76,70,consensus,teamrankings,michiganstate,louisville,False,E8
+2015,2015-03-29,65881,Gonzaga,Duke,,111.0,-125.0,2.0,-2.0,,,,144.5,,,,52,66,consensus,teamrankings,gonzaga,duke,False,E8
+2015,2015-04-04,65890,Michigan St.,Duke,,216.0,-248.0,4.5,-4.5,,,,138.0,,,,61,81,consensus,teamrankings,michiganstate,duke,False,F4
+2015,2015-04-05,65891,Wisconsin,Kentucky,,211.0,-242.0,6.0,-6.0,,,,131.0,,,,71,64,consensus,teamrankings,wisconsin,kentucky,False,F4
+2015,2015-04-07,65892,Wisconsin,Duke,,-114.0,101.0,-1.0,1.0,,,,139.5,,,,63,68,teamrankings,teamrankings,wisconsin,duke,False,Championship
+2016,2016-03-15,59803,Fairleigh Dickinson,Florida Gulf Coast,,-215.0,189.0,-6.0,6.0,,,,153.0,,,,65,96,consensus,teamrankings,fairleighdickinson,floridagulfcoastate,False,First Four
+2016,2016-03-16,59804,Wichita St.,Vanderbilt,,148.0,-167.0,2.5,-2.5,,,,134.0,,,,70,50,consensus,teamrankings,wichitastate,vanderbilt,False,First Four
+2016,2016-03-16,59829,Holy Cross,Southern,,122.0,-137.0,2.5,-2.5,,,,129.0,,,,59,55,consensus,teamrankings,holycross,southern,False,First Four
+2016,2016-03-17,59830,Tulsa,Michigan,,-128.0,114.0,2.5,-2.5,,,,142.5,,,,62,67,consensus,teamrankings,tulsa,michigan,True,First Four
+2016,2016-03-17,59839,UNC Wilmington,Duke,,519.0,-655.0,9.5,-9.5,,,,154.0,,,,85,93,consensus,teamrankings,uncwilmington,duke,False,R64
+2016,2016-03-17,59840,Butler,Texas Tech,,-175.0,155.0,-2.5,2.5,,,,143.5,,,,71,61,consensus,teamrankings,butler,texastech,False,R64
+2016,2016-03-17,59841,Connecticut,Colorado,,-170.0,150.0,-3.5,3.5,,,,131.0,,,,74,67,consensus,teamrankings,connecticut,colorado,False,R64
+2016,2016-03-17,59842,Iona,Iowa St.,,274.0,-320.0,7.5,-7.5,,,,165.0,,,,81,94,consensus,teamrankings,iona,iowastate,False,R64
+2016,2016-03-17,59843,Yale,Baylor,,213.0,-245.0,5.0,-5.0,,,,136.5,,,,79,75,consensus,teamrankings,yale,baylor,False,R64
+2016,2016-03-17,59844,Hampton,Virginia,,3000.0,-10000.0,24.0,-24.0,,,,130.0,,,,45,81,consensus,teamrankings,hampton,virginia,False,R64
+2016,2016-03-17,59845,Austin Peay,Kansas,,4000.0,-12000.0,25.0,-25.0,,,,150.5,,,,79,105,consensus,teamrankings,austinpeay,kansas,False,R64
+2016,2016-03-17,59846,Little Rock,Purdue,,346.0,-413.0,8.0,-8.0,,,,127.5,,,,85,83,consensus,teamrankings,littlerock,purdue,False,R64
+2016,2016-03-17,59847,Buffalo,Miami FL,,894.0,-1300.0,13.5,-13.5,,,,148.0,,,,72,79,consensus,teamrankings,buffalo,miamifl,False,R64
+2016,2016-03-17,59848,Chattanooga,Indiana,,502.0,-630.0,11.0,-11.0,,,,147.0,,,,74,99,consensus,teamrankings,chattanooga,indiana,False,R64
+2016,2016-03-17,59849,Florida Gulf Coast,North Carolina,,3000.0,-10000.0,22.0,-22.0,,,,148.0,,,,67,83,consensus,teamrankings,floridagulfcoastate,northcarolina,False,R64
+2016,2016-03-18,59850,Fresno St.,Utah,,344.0,-410.0,8.5,-8.5,,,,139.0,,,,69,80,consensus,teamrankings,fresnostate,utah,False,R64
+2016,2016-03-18,59851,Wichita St.,Arizona,,-106.0,-106.0,1.0,-1.0,,,,136.0,,,,65,55,consensus,teamrankings,wichitastate,arizona,False,R64
+2016,2016-03-18,59852,Stony Brook,Kentucky,,761.0,-1050.0,13.5,-13.5,,,,143.5,,,,57,85,consensus,teamrankings,stonybrook,kentucky,False,R64
+2016,2016-03-18,59853,Providence,USC,,-138.0,123.0,-1.0,1.0,,,,149.5,,,,70,69,consensus,teamrankings,providence,usc,False,R64
+2016,2016-03-18,59854,Gonzaga,Seton Hall,,-141.0,125.0,-1.0,1.0,,,,145.0,,,,68,52,consensus,teamrankings,gonzaga,setonhall,False,R64
+2016,2016-03-18,59856,Syracuse,Dayton,,-114.0,101.0,-1.0,1.0,,,,128.5,,,,70,51,consensus,teamrankings,syracuse,dayton,False,R64
+2016,2016-03-18,59857,UNC Asheville,Villanova,,1769.0,-4000.0,15.5,-15.5,,,,142.5,,,,56,86,consensus,teamrankings,uncasheville,villanova,False,R64
+2016,2016-03-18,59858,VCU,Oregon St.,,-200.0,176.0,-3.0,3.0,,,,141.5,,,,75,67,consensus,teamrankings,vcu,oregonstate,False,R64
+2016,2016-03-18,59859,Hawaii,California,,226.0,-260.0,6.5,-6.5,,,,139.5,,,,77,66,consensus,teamrankings,hawaii,california,False,R64
+2016,2016-03-18,59860,Middle Tennessee,Michigan St.,,1529.0,-3000.0,17.0,-17.0,,,,141.5,,,,90,81,consensus,teamrankings,middletennessee,michiganstate,False,R64
+2016,2016-03-18,59861,Temple,Iowa,,286.0,-335.0,6.5,-6.5,,,,139.0,,,,70,72,consensus,teamrankings,temple,iowa,False,R64
+2016,2016-03-18,59862,Cal St. Bakersfield,Oklahoma,,894.0,-1300.0,13.5,-13.5,,,,140.0,,,,68,82,consensus,teamrankings,calstatebakersfield,oklahoma,False,R64
+2016,2016-03-18,59863,South Dakota St.,Maryland,,374.0,-450.0,8.5,-8.5,,,,142.5,,,,74,79,consensus,teamrankings,southdakotastate,maryland,False,R64
+2016,2016-03-18,59864,Pittsburgh,Wisconsin,,-113.0,101.0,3.0,-3.0,,,,130.5,,,,43,47,consensus,teamrankings,pittsburgh,wisconsin,True,R64
+2016,2016-03-18,59865,Stephen F. Austin,West Virginia,,250.0,-290.0,7.0,-7.0,,,,145.5,,,,70,56,consensus,teamrankings,stephenfaustin,westvirginia,False,R64
+2016,2016-03-18,59866,Green Bay,Texas A&M,,789.0,-1100.0,12.5,-12.5,,,,153.5,,,,65,92,consensus,teamrankings,greenbay,texasaandm,False,R64
+2016,2016-03-18,59867,Holy Cross,Oregon,,3000.0,-10000.0,23.5,-23.5,,,,133.5,,,,52,91,consensus,teamrankings,holycross,oregon,False,R64
+2016,2016-03-19,59868,Weber St.,Xavier,,789.0,-1100.0,13.5,-13.5,,,,147.0,,,,53,71,consensus,teamrankings,weberstate,xavier,False,R64
+2016,2016-03-19,59869,Northern Iowa,Texas,,151.0,-171.0,4.5,-4.5,,,,125.0,,,,75,72,consensus,teamrankings,northerniowa,texas,False,R64
+2016,2016-03-19,59870,Michigan,Notre Dame,,140.0,-158.0,1.5,-1.5,,,,143.0,,,,63,70,consensus,teamrankings,michigan,notredame,False,R64
+2016,2016-03-19,59871,Cincinnati,Saint Joseph's,,-167.0,148.0,-2.0,2.0,,,,136.5,,,,76,78,consensus,teamrankings,cincinnati,saintjosephs,False,R64
+2016,2016-03-19,59875,Wichita St.,Miami FL,,-135.0,120.0,-1.5,1.5,,,,129.0,,,,57,65,consensus,teamrankings,wichitastate,miamifl,False,R32
+2016,2016-03-19,59876,Yale,Duke,,230.0,-265.0,6.5,-6.5,,,,147.5,,,,64,71,consensus,teamrankings,yale,duke,False,R32
+2016,2016-03-19,59877,Indiana,Kentucky,,167.0,-190.0,3.0,-3.0,,,,157.0,,,,73,67,consensus,teamrankings,indiana,kentucky,False,R32
+2016,2016-03-19,59878,Little Rock,Iowa St.,,218.0,-250.0,6.0,-6.0,,,,143.5,,,,61,78,consensus,teamrankings,littlerock,iowastate,False,R32
+2016,2016-03-19,59879,Butler,Virginia,,336.0,-400.0,7.5,-7.5,,,,130.0,,,,69,77,consensus,teamrankings,butler,virginia,False,R32
+2016,2016-03-20,59880,Connecticut,Kansas,,290.0,-340.0,8.0,-8.0,,,,139.5,,,,61,73,consensus,teamrankings,connecticut,kansas,False,R32
+2016,2016-03-20,59881,Gonzaga,Utah,,-118.0,105.0,-1.5,1.5,,,,137.0,,,,82,59,teamrankings,teamrankings,gonzaga,utah,False,R32
+2016,2016-03-20,59882,Providence,North Carolina,,549.0,-700.0,9.5,-9.5,,,,152.0,,,,66,85,consensus,teamrankings,providence,northcarolina,False,R32
+2016,2016-03-20,59885,Iowa,Villanova,,218.0,-250.0,6.5,-6.5,,,,146.5,,,,68,87,consensus,teamrankings,iowa,villanova,False,R32
+2016,2016-03-20,59886,Stephen F. Austin,Notre Dame,,116.0,-130.0,2.5,-2.5,,,,139.5,,,,75,76,consensus,teamrankings,stephenfaustin,notredame,False,R32
+2016,2016-03-20,59887,VCU,Oklahoma,,225.0,-259.0,7.0,-7.0,,,,147.0,,,,81,85,consensus,teamrankings,vcu,oklahoma,False,R32
+2016,2016-03-20,59888,Middle Tennessee,Syracuse,,225.0,-259.0,7.0,-7.0,,,,128.5,,,,50,75,consensus,teamrankings,middletennessee,syracuse,False,R32
+2016,2016-03-20,59889,Hawaii,Maryland,,301.0,-354.0,6.5,-6.5,,,,144.0,,,,60,73,consensus,teamrankings,hawaii,maryland,False,R32
+2016,2016-03-21,59890,Northern Iowa,Texas A&M,,270.0,-315.0,6.5,-6.5,,,,129.5,,,,88,92,consensus,teamrankings,northerniowa,texasaandm,False,R32
+2016,2016-03-21,59891,Wisconsin,Xavier,,188.0,-214.0,6.5,-6.5,,,,137.0,,,,66,63,consensus,teamrankings,wisconsin,xavier,False,R32
+2016,2016-03-21,59892,Saint Joseph's,Oregon,,281.0,-329.0,6.5,-6.5,,,,156.0,,,,64,69,consensus,teamrankings,saintjosephs,oregon,False,R32
+2016,2016-03-24,59913,Miami FL,Villanova,,167.0,-190.0,4.5,-4.5,,,,140.0,,,,69,92,consensus,teamrankings,miamifl,villanova,False,S16
+2016,2016-03-24,59914,Texas A&M,Oklahoma,,125.0,-141.0,2.0,-2.0,,,,145.0,,,,63,77,consensus,teamrankings,texasaandm,oklahoma,False,S16
+2016,2016-03-25,59915,Maryland,Kansas,,218.0,-250.0,7.0,-7.0,,,,143.0,,,,63,79,consensus,teamrankings,maryland,kansas,False,S16
+2016,2016-03-25,59916,Duke,Oregon,,149.0,-168.0,2.5,-2.5,,,,155.5,,,,68,82,consensus,teamrankings,duke,oregon,False,S16
+2016,2016-03-25,59917,Iowa St.,Virginia,,258.0,-300.0,4.5,-4.5,,,,140.5,,,,71,84,consensus,teamrankings,iowastate,virginia,False,S16
+2016,2016-03-25,59918,Wisconsin,Notre Dame,,101.0,-114.0,7.0,-7.0,,,,131.5,,,,56,61,consensus,teamrankings,wisconsin,notredame,False,S16
+2016,2016-03-26,59919,Gonzaga,Syracuse,,-195.0,172.0,-5.0,5.0,,,,135.5,,,,60,63,consensus,teamrankings,gonzaga,syracuse,False,S16
+2016,2016-03-26,59920,Indiana,North Carolina,,214.0,-246.0,6.5,-6.5,,,,157.5,,,,86,101,consensus,teamrankings,indiana,northcarolina,False,S16
+2016,2016-03-26,59921,Oklahoma,Oregon,,102.0,-115.0,-1.0,1.0,,,,153.0,,,,80,68,consensus,teamrankings,oklahoma,oregon,False,E8
+2016,2016-03-27,59922,Villanova,Kansas,,120.0,-135.0,2.0,-2.0,,,,145.0,,,,64,59,consensus,teamrankings,villanova,kansas,False,E8
+2016,2016-03-27,59925,Syracuse,Virginia,,374.0,-450.0,8.0,-8.0,,,,122.5,,,,68,62,consensus,teamrankings,syracuse,virginia,False,E8
+2016,2016-03-28,59926,Notre Dame,North Carolina,,454.0,-560.0,8.5,-8.5,,,,153.5,,,,74,88,consensus,teamrankings,notredame,northcarolina,False,E8
+2016,2016-04-02,59941,Villanova,Oklahoma,,-146.0,130.0,-1.0,1.0,,,,144.0,,,,95,51,consensus,teamrankings,villanova,oklahoma,False,F4
+2016,2016-04-03,59942,Syracuse,North Carolina,,439.0,-540.0,10.0,-10.0,,,,142.5,,,,66,83,consensus,teamrankings,syracuse,northcarolina,False,F4
+2016,2016-04-05,59943,Villanova,North Carolina,,114.0,-128.0,3.0,-3.0,,,,149.5,,,,77,74,consensus,teamrankings,villanova,northcarolina,False,Championship
+2017,2017-03-15,53838,North Carolina Central,UC Davis,,-162.0,143.0,-3.0,3.0,,,,131.0,,,,63,67,consensus,teamrankings,northcarolinacentral,ucdavis,False,First Four
+2017,2017-03-16,53839,USC,Providence,,-136.0,121.0,-2.0,2.0,,,,141.0,,,,75,71,teamrankings,teamrankings,usc,providence,False,First Four
+2017,2017-03-16,53854,Princeton,Notre Dame,,222.0,-255.0,7.0,-7.0,,,,134.0,,,,58,60,consensus,teamrankings,princeton,notredame,False,R64
+2017,2017-03-16,53855,UNC Wilmington,Virginia,,298.0,-350.0,8.0,-8.0,,,,134.5,,,,71,76,consensus,teamrankings,uncwilmington,virginia,False,R64
+2017,2017-03-16,53856,Winthrop,Butler,,568.0,-730.0,12.0,-12.0,,,,145.5,,,,64,76,consensus,teamrankings,winthrop,butler,False,R64
+2017,2017-03-16,53857,South Dakota St.,Gonzaga,,2393.0,-9000.0,18.0,-18.0,,,,157.0,,,,46,66,consensus,teamrankings,southdakotastate,gonzaga,False,R64
+2017,2017-03-16,53858,Bucknell,West Virginia,,719.0,-975.0,16.5,-16.5,,,,148.5,,,,80,86,consensus,teamrankings,bucknell,westvirginia,False,R64
+2017,2017-03-16,53859,East Tennessee St.,Florida,,407.0,-495.0,11.5,-11.5,,,,148.0,,,,65,80,consensus,teamrankings,easttennesseestate,florida,False,R64
+2017,2017-03-16,53860,Middle Tennessee,Minnesota,,-127.0,113.0,1.0,-1.0,,,,138.0,,,,81,72,consensus,teamrankings,middletennessee,minnesota,False,R64
+2017,2017-03-16,53861,Vanderbilt,Northwestern,,-133.0,118.0,-4.0,4.0,,,,129.5,,,,66,68,consensus,teamrankings,vanderbilt,northwestern,False,R64
+2017,2017-03-16,53862,Xavier,Maryland,,120.0,-135.0,1.5,-1.5,,,,142.0,,,,76,65,consensus,teamrankings,xavier,maryland,False,R64
+2017,2017-03-16,53863,Mount St. Mary's,Villanova,,2574.0,-12000.0,26.5,-26.5,,,,131.5,,,,56,76,consensus,teamrankings,mountstatemarys,villanova,False,R64
+2017,2017-03-16,53864,VCU,Saint Mary's,,167.0,-190.0,5.0,-5.0,,,,128.5,,,,77,85,consensus,teamrankings,vcu,saintmarys,False,R64
+2017,2017-03-16,53865,Vermont,Purdue,,302.0,-355.0,9.0,-9.0,,,,134.5,,,,70,80,consensus,teamrankings,vermont,purdue,False,R64
+2017,2017-03-17,53866,Florida Gulf Coast,Florida St.,,565.0,-725.0,12.0,-12.0,,,,148.5,,,,80,86,consensus,teamrankings,floridagulfcoastate,floridastate,False,R64
+2017,2017-03-17,53867,Virginia Tech,Wisconsin,,238.0,-275.0,4.5,-4.5,,,,136.0,,,,74,84,consensus,teamrankings,virginiatech,wisconsin,False,R64
+2017,2017-03-17,53868,Nevada,Iowa St.,,230.0,-265.0,6.5,-6.5,,,,156.0,,,,73,84,consensus,teamrankings,nevada,iowastate,False,R64
+2017,2017-03-17,53869,North Dakota,Arizona,,1529.0,-3000.0,16.5,-16.5,,,,146.5,,,,82,100,consensus,teamrankings,northdakota,arizona,False,R64
+2017,2017-03-17,53870,Oklahoma St.,Michigan,,129.0,-145.0,3.0,-3.0,,,,155.0,,,,91,92,consensus,teamrankings,oklahomastate,michigan,False,R64
+2017,2017-03-17,53871,New Mexico St.,Baylor,,568.0,-730.0,13.0,-13.0,,,,135.0,,,,73,91,consensus,teamrankings,newmexicostate,baylor,False,R64
+2017,2017-03-17,53872,Seton Hall,Arkansas,,-102.0,-110.0,1.0,-1.0,,,,146.5,,,,71,77,consensus,teamrankings,setonhall,arkansas,False,R64
+2017,2017-03-17,53873,Iona,Oregon,,991.0,-1500.0,16.0,-16.0,,,,155.5,,,,77,93,consensus,teamrankings,iona,oregon,False,R64
+2017,2017-03-17,53874,Jacksonville St.,Louisville,,1603.0,-3279.0,19.0,-19.0,,,,133.0,,,,63,78,consensus,teamrankings,jacksonvillestate,louisville,False,R64
+2017,2017-03-17,53875,USC,SMU,,315.0,-372.0,6.5,-6.5,,,,141.0,,,,66,65,consensus,teamrankings,usc,smu,False,R64
+2017,2017-03-17,53876,Texas Southern,North Carolina,,2462.0,-10000.0,25.0,-25.0,,,,157.0,,,,64,103,consensus,teamrankings,texassouthern,northcarolina,False,R64
+2017,2017-03-17,53877,Rhode Island,Creighton,,-130.0,116.0,2.0,-2.0,,,,143.5,,,,84,72,consensus,teamrankings,rhodeisland,creighton,True,R64
+2017,2017-03-17,53878,UC Davis,Kansas,,2462.0,-10000.0,22.5,-22.5,,,,144.0,,,,62,100,consensus,teamrankings,ucdavis,kansas,False,R64
+2017,2017-03-17,53879,Wichita St.,Dayton,,-279.0,241.0,-6.0,6.0,,,,144.0,,,,64,58,consensus,teamrankings,wichitastate,dayton,False,R64
+2017,2017-03-17,53880,Troy,Duke,,2640.0,-13468.0,19.0,-19.0,,,,155.0,,,,65,87,consensus,teamrankings,troy,duke,False,R64
+2017,2017-03-17,53881,Kansas St.,Cincinnati,,134.0,-151.0,3.0,-3.0,,,,129.5,,,,61,75,consensus,teamrankings,kansasstate,cincinnati,False,R64
+2017,2017-03-18,53882,Michigan St.,Miami FL,,113.0,-127.0,2.0,-2.0,,,,126.0,,,,78,58,consensus,teamrankings,michiganstate,miamifl,False,R64
+2017,2017-03-18,53883,Marquette,South Carolina,,-106.0,-106.0,1.5,-1.5,,,,144.0,,,,73,93,consensus,teamrankings,marquette,southcarolina,False,R64
+2017,2017-03-18,53884,Northern Kentucky,Kentucky,,2603.0,-12605.0,19.0,-19.0,,,,154.0,,,,70,79,consensus,teamrankings,northernkentucky,kentucky,False,R64
+2017,2017-03-18,53885,Kent St.,UCLA,,1436.0,-2680.0,17.0,-17.0,,,,163.0,,,,80,97,consensus,teamrankings,kentstate,ucla,False,R64
+2017,2017-03-18,53887,Notre Dame,West Virginia,,137.0,-155.0,3.0,-3.0,,,,149.5,,,,71,83,consensus,teamrankings,notredame,westvirginia,False,R32
+2017,2017-03-18,53888,Wisconsin,Villanova,,213.0,-245.0,5.0,-5.0,,,,133.0,,,,65,62,consensus,teamrankings,wisconsin,villanova,False,R32
+2017,2017-03-18,53889,Northwestern,Gonzaga,,457.0,-565.0,10.5,-10.5,,,,140.0,,,,73,79,consensus,teamrankings,northwestern,gonzaga,False,R32
+2017,2017-03-18,53890,Xavier,Florida St.,,270.0,-315.0,5.5,-5.5,,,,154.0,,,,91,66,consensus,teamrankings,xavier,floridastate,False,R32
+2017,2017-03-18,53891,Middle Tennessee,Butler,,130.0,-147.0,4.0,-4.0,,,,139.5,,,,65,74,consensus,teamrankings,middletennessee,butler,False,R32
+2017,2017-03-19,53892,Saint Mary's,Arizona,,187.0,-213.0,2.5,-2.5,,,,136.5,,,,60,69,consensus,teamrankings,saintmarys,arizona,False,R32
+2017,2017-03-19,53893,Virginia,Florida,,109.0,-123.0,1.5,-1.5,,,,126.0,,,,39,65,consensus,teamrankings,virginia,florida,False,R32
+2017,2017-03-19,53894,Iowa St.,Purdue,,101.0,-114.0,1.0,-1.0,,,,154.5,,,,76,80,consensus,teamrankings,iowastate,purdue,False,R32
+2017,2017-03-19,53896,Michigan,Louisville,,137.0,-155.0,1.0,-1.0,,,,142.0,,,,73,69,consensus,teamrankings,michigan,louisville,False,R32
+2017,2017-03-19,53897,Wichita St.,Kentucky,,139.0,-157.0,2.0,-2.0,,,,148.5,,,,62,65,consensus,teamrankings,wichitastate,kentucky,False,R32
+2017,2017-03-19,53898,Michigan St.,Kansas,,313.0,-370.0,8.5,-8.5,,,,148.5,,,,70,90,consensus,teamrankings,michiganstate,kansas,False,R32
+2017,2017-03-19,53899,Arkansas,North Carolina,,733.0,-1000.0,8.0,-8.0,,,,165.5,,,,65,72,consensus,teamrankings,arkansas,northcarolina,False,R32
+2017,2017-03-19,53900,Rhode Island,Oregon,,180.0,-205.0,5.0,-5.0,,,,143.0,,,,72,75,consensus,teamrankings,rhodeisland,oregon,False,R32
+2017,2017-03-20,53901,USC,Baylor,,209.0,-240.0,6.0,-6.0,,,,141.5,,,,78,82,consensus,teamrankings,usc,baylor,False,R32
+2017,2017-03-20,53902,South Carolina,Duke,,270.0,-315.0,7.0,-7.0,,,,145.0,,,,88,81,consensus,teamrankings,southcarolina,duke,False,R32
+2017,2017-03-20,53903,Cincinnati,UCLA,,162.0,-184.0,3.0,-3.0,,,,153.5,,,,67,79,consensus,teamrankings,cincinnati,ucla,False,R32
+2017,2017-03-23,53925,Michigan,Oregon,,-105.0,-107.0,1.0,-1.0,,,,148.0,,,,68,69,teamrankings,teamrankings,michigan,oregon,False,S16
+2017,2017-03-23,53926,West Virginia,Gonzaga,,143.0,-162.0,3.0,-3.0,,,,150.0,,,,58,61,consensus,teamrankings,westvirginia,gonzaga,False,S16
+2017,2017-03-24,53927,Purdue,Kansas,,201.0,-230.0,4.5,-4.5,,,,156.0,,,,66,98,consensus,teamrankings,purdue,kansas,False,S16
+2017,2017-03-24,53928,Xavier,Arizona,,310.0,-365.0,8.0,-8.0,,,,143.5,,,,73,71,consensus,teamrankings,xavier,arizona,False,S16
+2017,2017-03-24,53929,Butler,North Carolina,,258.0,-300.0,7.0,-7.0,,,,154.5,,,,80,92,consensus,teamrankings,butler,northcarolina,False,S16
+2017,2017-03-24,53930,South Carolina,Baylor,,140.0,-158.0,3.5,-3.5,,,,135.5,,,,70,50,consensus,teamrankings,southcarolina,baylor,False,S16
+2017,2017-03-25,53931,UCLA,Kentucky,,-115.0,102.0,-1.5,1.5,,,,167.0,,,,75,86,teamrankings,teamrankings,ucla,kentucky,False,S16
+2017,2017-03-25,53932,Wisconsin,Florida,,-102.0,-110.0,1.5,-1.5,,,,130.5,,,,83,84,consensus,teamrankings,wisconsin,florida,False,S16
+2017,2017-03-25,53935,Xavier,Gonzaga,,339.0,-404.0,9.0,-9.0,,,,144.5,,,,59,83,consensus,teamrankings,xavier,gonzaga,False,E8
+2017,2017-03-26,53936,Oregon,Kansas,,282.0,-330.0,5.0,-5.0,,,,157.5,,,,74,60,consensus,teamrankings,oregon,kansas,False,E8
+2017,2017-03-26,53939,South Carolina,Florida,,141.0,-159.0,3.5,-3.5,,,,136.0,,,,77,70,consensus,teamrankings,southcarolina,florida,False,E8
+2017,2017-03-26,53940,Kentucky,North Carolina,,120.0,-135.0,3.0,-3.0,,,,160.5,,,,73,75,consensus,teamrankings,kentucky,northcarolina,False,E8
+2017,2017-04-01,53950,South Carolina,Gonzaga,,250.0,-290.0,6.5,-6.5,,,,138.0,,,,73,77,consensus,teamrankings,southcarolina,gonzaga,False,F4
+2017,2017-04-02,53951,Oregon,North Carolina,,187.0,-213.0,4.5,-4.5,,,,152.5,,,,76,77,consensus,teamrankings,oregon,northcarolina,False,F4
+2017,2017-04-04,53952,Gonzaga,North Carolina,,-102.0,-110.0,2.0,-2.0,,,,154.0,,,,65,71,consensus,teamrankings,gonzaga,northcarolina,False,Championship
+2018,2018-03-13,47841,LIU Brooklyn,Radford,,201.0,-230.0,5.5,-5.5,,,,136.5,,,,61,71,teamrankings,teamrankings,liubrooklyn,radford,False,First Four
+2018,2018-03-14,47842,St. Bonaventure,UCLA,,133.0,-150.0,2.5,-2.5,,,,156.0,,,,65,58,teamrankings,teamrankings,statebonaventure,ucla,False,First Four
+2018,2018-03-14,47853,Texas Southern,North Carolina Central,,-240.0,210.0,-5.0,5.0,,,,145.0,,,,64,46,teamrankings,teamrankings,texassouthern,northcarolinacentral,False,First Four
+2018,2018-03-15,47854,Syracuse,Arizona St.,,-100.0,-112.0,1.0,-1.0,,,,139.5,,,,60,56,teamrankings,teamrankings,syracuse,arizonastate,False,First Four
+2018,2018-03-15,47872,Oklahoma,Rhode Island,,109.0,-129.0,1.5,-1.5,,,,158.5,,,,78,83,consensus,consensus,oklahoma,rhodeisland,False,R64
+2018,2018-03-15,47873,Wright St.,Tennessee,,657.0,-1009.0,11.5,-11.5,,,,130.0,,,,47,73,consensus,consensus,wrightstate,tennessee,False,R64
+2018,2018-03-15,47874,UNC Greensboro,Gonzaga,,700.0,-1101.0,12.5,-12.5,,,,136.5,,,,64,68,consensus,consensus,uncgreensboro,gonzaga,False,R64
+2018,2018-03-15,47875,Penn,Kansas,,836.0,-1486.0,14.0,-14.0,,,,146.0,,,,60,76,consensus,consensus,penn,kansas,False,R64
+2018,2018-03-15,47876,Iona,Duke,,1700.0,-4769.0,21.0,-21.0,,,,160.0,,,,67,89,consensus,consensus,iona,duke,False,R64
+2018,2018-03-15,47877,Loyola Chicago,Miami FL,,101.0,-121.0,1.0,-1.0,,,,133.5,,,,64,62,consensus,consensus,loyolachicago,miamifl,False,R64
+2018,2018-03-15,47878,South Dakota St.,Ohio St.,,299.0,-376.0,7.5,-7.5,,,,148.5,,,,73,81,consensus,consensus,southdakotastate,ohiostate,False,R64
+2018,2018-03-15,47879,North Carolina St.,Seton Hall,,148.0,-170.0,3.5,-3.5,,,,158.0,,,,83,94,consensus,consensus,northcarolinastate,setonhall,False,R64
+2018,2018-03-15,47880,Radford,Villanova,,3500.0,-7519.0,22.5,-22.5,,,,139.0,,,,61,87,consensus,consensus,radford,villanova,False,R64
+2018,2018-03-15,47881,Davidson,Kentucky,,179.0,-214.0,4.5,-4.5,,,,141.0,,,,73,78,consensus,consensus,davidson,kentucky,False,R64
+2018,2018-03-15,47882,Stephen F. Austin,Texas Tech,,525.0,-750.0,11.0,-11.0,,,,137.0,,,,60,70,consensus,consensus,stephenfaustin,texastech,False,R64
+2018,2018-03-15,47883,San Diego St.,Houston,,167.0,-195.0,4.5,-4.5,,,,140.5,,,,65,67,consensus,consensus,sandiegostate,houston,False,R64
+2018,2018-03-16,47884,Alabama,Virginia Tech,,126.0,-147.0,2.5,-2.5,,,,141.0,,,,86,83,consensus,consensus,alabama,virginiatech,False,R64
+2018,2018-03-16,47885,Buffalo,Arizona,,392.0,-503.0,9.0,-9.0,,,,158.0,,,,89,68,consensus,consensus,buffalo,arizona,False,R64
+2018,2018-03-16,47886,St. Bonaventure,Florida,,221.0,-266.0,6.0,-6.0,,,,143.0,,,,62,77,consensus,consensus,statebonaventure,florida,False,R64
+2018,2018-03-16,47887,Montana,Michigan,,484.0,-687.0,10.5,-10.5,,,,135.0,,,,47,61,consensus,consensus,montana,michigan,False,R64
+2018,2018-03-16,47889,Providence,Texas A&M,,128.0,-150.0,2.5,-2.5,,,,138.5,,,,69,73,consensus,consensus,providence,texasaandm,False,R64
+2018,2018-03-16,47890,Cal St. Fullerton,Purdue,,2000.0,-5907.0,20.5,-20.5,,,,145.0,,,,48,74,consensus,consensus,calstatefullerton,purdue,False,R64
+2018,2018-03-16,47891,Marshall,Wichita St.,,721.0,-1137.0,13.5,-13.5,,,,167.0,,,,81,75,consensus,consensus,marshall,wichitastate,False,R64
+2018,2018-03-16,47892,Georgia St.,Cincinnati,,829.0,-1433.0,14.0,-14.0,,,,130.0,,,,53,68,consensus,consensus,georgiastate,cincinnati,False,R64
+2018,2018-03-16,47893,Lipscomb,North Carolina,,2333.0,-6410.0,22.0,-22.0,,,,165.5,,,,66,84,consensus,consensus,lipscomb,northcarolina,False,R64
+2018,2018-03-16,47894,Butler,Arkansas,,-142.0,120.0,-2.0,2.0,,,,151.0,,,,79,62,consensus,consensus,butler,arkansas,False,R64
+2018,2018-03-16,47895,Murray St.,West Virginia,,431.0,-577.0,10.0,-10.0,,,,145.5,,,,68,85,consensus,consensus,murraystate,westvirginia,False,R64
+2018,2018-03-16,47896,Texas,Nevada,,-124.0,112.0,-2.5,2.5,,,,143.5,,,,83,87,consensus,consensus,texas,nevada,False,R64
+2018,2018-03-16,47897,Kansas St.,Creighton,,117.0,-134.0,2.5,-2.5,,,,144.0,,,,69,59,consensus,consensus,kansasstate,creighton,False,R64
+2018,2018-03-16,47898,Bucknell,Michigan St.,,886.0,-1596.0,14.5,-14.5,,,,150.5,,,,78,82,consensus,consensus,bucknell,michiganstate,False,R64
+2018,2018-03-16,47899,College of Charleston,Auburn,,344.0,-444.0,9.0,-9.0,,,,148.0,,,,58,62,consensus,consensus,collegeofcharleston,auburn,False,R64
+2018,2018-03-16,47900,Texas Southern,Xavier,,1520.0,-4052.0,19.5,-19.5,,,,160.5,,,,83,102,consensus,consensus,texassouthern,xavier,False,R64
+2018,2018-03-17,47901,UMBC,Virginia,,1447.0,-1160.0,20.5,-20.5,,,,119.5,,,,74,54,consensus,consensus,umbc,virginia,False,R64
+2018,2018-03-17,47902,Syracuse,TCU,,169.0,-197.0,4.5,-4.5,,,,135.5,,,,57,52,consensus,consensus,syracuse,tcu,False,R64
+2018,2018-03-17,47903,New Mexico St.,Clemson,,147.0,-169.0,3.5,-3.5,,,,133.5,,,,68,79,consensus,consensus,newmexicostate,clemson,False,R64
+2018,2018-03-17,47904,Florida St.,Missouri,,-123.0,102.0,-1.5,1.5,,,,146.5,,,,67,54,consensus,consensus,floridastate,missouri,False,R64
+2018,2018-03-17,47906,Alabama,Villanova,,718.0,-1015.0,11.5,-11.5,,,,149.5,,,,58,81,consensus,consensus,alabama,villanova,False,R32
+2018,2018-03-17,47907,Rhode Island,Duke,,429.0,-579.0,9.5,-9.5,,,,148.5,,,,62,87,consensus,consensus,rhodeisland,duke,False,R32
+2018,2018-03-17,47908,Buffalo,Kentucky,,384.0,-300.0,5.5,-5.5,,,,154.5,,,,75,95,consensus,consensus,buffalo,kentucky,False,R32
+2018,2018-03-17,47909,Loyola Chicago,Tennessee,,211.0,-255.0,5.0,-5.0,,,,131.5,,,,63,62,consensus,consensus,loyolachicago,tennessee,False,R32
+2018,2018-03-17,47910,Seton Hall,Kansas,,193.0,-232.0,4.5,-4.5,,,,154.5,,,,79,83,consensus,consensus,setonhall,kansas,False,R32
+2018,2018-03-17,47911,Ohio St.,Gonzaga,,182.0,-217.0,4.5,-4.5,,,,143.5,,,,84,90,consensus,consensus,ohiostate,gonzaga,False,R32
+2018,2018-03-18,47912,Florida,Texas Tech,,104.0,-124.0,1.5,-1.5,,,,134.0,,,,66,69,consensus,consensus,florida,texastech,False,R32
+2018,2018-03-18,47913,Houston,Michigan,,160.0,-185.0,4.0,-4.0,,,,135.5,,,,63,64,consensus,consensus,houston,michigan,False,R32
+2018,2018-03-18,47916,Butler,Purdue,,162.0,-186.0,4.0,-4.0,,,,144.0,,,,73,76,consensus,consensus,butler,purdue,False,R32
+2018,2018-03-18,47917,Syracuse,Michigan St.,,469.0,-659.0,10.0,-10.0,,,,127.0,,,,55,53,consensus,consensus,syracuse,michiganstate,False,R32
+2018,2018-03-18,47918,Texas A&M,North Carolina,,300.0,-377.0,7.5,-7.5,,,,151.5,,,,86,65,consensus,consensus,texasaandm,northcarolina,False,R32
+2018,2018-03-18,47919,Nevada,Cincinnati,,346.0,-392.0,4.5,-4.5,,,,140.0,,,,75,73,consensus,consensus,nevada,cincinnati,False,R32
+2018,2018-03-18,47920,Clemson,Auburn,,104.0,-125.0,1.5,-1.5,,,,146.5,,,,84,53,consensus,consensus,clemson,auburn,False,R32
+2018,2018-03-18,47921,UMBC,Kansas St.,,384.0,-492.0,10.0,-10.0,,,,136.5,,,,43,50,consensus,consensus,umbc,kansasstate,False,R32
+2018,2018-03-19,47922,Florida St.,Xavier,,224.0,-271.0,6.0,-6.0,,,,157.5,,,,75,70,consensus,consensus,floridastate,xavier,False,R32
+2018,2018-03-19,47923,Marshall,West Virginia,,604.0,-896.0,12.5,-12.5,,,,156.0,,,,71,94,consensus,consensus,marshall,westvirginia,False,R32
+2018,2018-03-22,47944,Loyola Chicago,Nevada,,105.0,-126.0,1.5,-1.5,,,,144.5,,,,69,68,consensus,consensus,loyolachicago,nevada,False,S16
+2018,2018-03-22,47945,Texas A&M,Michigan,,125.0,-146.0,2.5,-2.5,,,,136.5,,,,72,99,consensus,consensus,texasaandm,michigan,False,S16
+2018,2018-03-23,47946,Kansas St.,Kentucky,,219.0,-263.0,5.5,-5.5,,,,137.0,,,,61,58,consensus,consensus,kansasstate,kentucky,False,S16
+2018,2018-03-23,47947,Florida St.,Gonzaga,,223.0,-268.0,6.0,-6.0,,,,153.5,,,,75,60,consensus,consensus,floridastate,gonzaga,False,S16
+2018,2018-03-23,47950,Clemson,Kansas,,182.0,-218.0,5.0,-5.0,,,,144.0,,,,76,80,consensus,consensus,clemson,kansas,False,S16
+2018,2018-03-23,47951,West Virginia,Villanova,,216.0,-259.0,5.5,-5.5,,,,152.5,,,,78,90,consensus,consensus,westvirginia,villanova,False,S16
+2018,2018-03-24,47952,Syracuse,Duke,,529.0,-756.0,11.0,-11.0,,,,131.5,,,,65,69,consensus,consensus,syracuse,duke,False,S16
+2018,2018-03-24,47953,Texas Tech,Purdue,,111.0,-133.0,2.0,-2.0,,,,137.5,,,,78,65,consensus,consensus,texastech,purdue,False,S16
+2018,2018-03-24,47954,Loyola Chicago,Kansas St.,,105.0,-125.0,1.5,-1.5,,,,126.5,,,,78,62,consensus,consensus,loyolachicago,kansasstate,False,E8
+2018,2018-03-25,47955,Florida St.,Michigan,,173.0,-206.0,4.5,-4.5,,,,144.5,,,,54,58,consensus,consensus,floridastate,michigan,False,E8
+2018,2018-03-25,47957,Texas Tech,Villanova,,269.0,-335.0,6.5,-6.5,,,,146.0,,,,59,71,consensus,consensus,texastech,villanova,False,E8
+2018,2018-03-25,47958,Duke,Kansas,,-179.0,154.0,-3.5,3.5,,,,156.5,,,,81,85,consensus,consensus,duke,kansas,False,E8
+2018,2018-03-31,47968,Loyola Chicago,Michigan,,221.0,-265.0,5.5,-5.5,,,,129.0,,,,57,69,consensus,consensus,loyolachicago,michigan,False,F4
+2018,2018-04-01,47969,Kansas,Villanova,,188.0,-227.0,5.0,-5.0,,,,154.5,,,,79,95,consensus,consensus,kansas,villanova,False,F4
+2018,2018-04-03,47970,Michigan,Villanova,,256.0,-317.0,6.5,-6.5,,,,144.5,,,,62,79,consensus,consensus,michigan,villanova,False,Championship
+2019,2019-03-19,41844,Fairleigh Dickinson,Prairie View A&M,,-136.0,115.0,-2.0,2.0,,,,149.0,,,,82,76,consensus,consensus,fairleighdickinson,prairieviewaandm,False,First Four
+2019,2019-03-20,41845,Temple,Belmont,,131.0,-153.0,2.5,-2.5,,,,155.5,,,,70,81,consensus,consensus,temple,belmont,False,First Four
+2019,2019-03-20,41859,North Carolina Central,North Dakota St.,,175.0,-210.0,4.5,-4.5,,,,131.0,,,,74,78,consensus,consensus,northcarolinacentral,northdakotastate,False,First Four
+2019,2019-03-21,41860,St. John's,Arizona St.,,116.0,-137.0,2.0,-2.0,,,,152.5,,,,65,74,consensus,consensus,statejohns,arizonastate,False,First Four
+2019,2019-03-21,41878,Minnesota,Louisville,,198.0,-243.0,5.5,-5.5,,,,137.0,,,,86,76,consensus,consensus,minnesota,louisville,False,R64
+2019,2019-03-21,41879,Yale,LSU,,254.0,-311.0,7.0,-7.0,,,,157.0,,,,74,79,consensus,consensus,yale,lsu,False,R64
+2019,2019-03-21,41880,New Mexico St.,Auburn,,235.0,-285.0,6.0,-6.0,,,,145.5,,,,77,78,consensus,consensus,newmexicostate,auburn,False,R64
+2019,2019-03-21,41881,Vermont,Florida St.,,354.0,-454.0,8.5,-8.5,,,,132.5,,,,69,76,consensus,consensus,vermont,floridastate,False,R64
+2019,2019-03-21,41882,Bradley,Michigan St.,,1310.0,-3397.0,18.0,-18.0,,,,134.0,,,,65,76,consensus,consensus,bradley,michiganstate,False,R64
+2019,2019-03-21,41883,Belmont,Maryland,,144.0,-167.0,3.0,-3.0,,,,150.5,,,,77,79,consensus,consensus,belmont,maryland,False,R64
+2019,2019-03-21,41884,Northeastern,Kansas,,246.0,-304.0,6.5,-6.5,,,,143.0,,,,53,87,consensus,consensus,northeastern,kansas,False,R64
+2019,2019-03-21,41885,Murray St.,Marquette,,132.0,-154.0,3.0,-3.0,,,,154.5,,,,83,64,consensus,consensus,murraystate,marquette,False,R64
+2019,2019-03-21,41886,Florida,Nevada,,140.0,-162.0,3.0,-3.0,,,,136.0,,,,70,61,consensus,consensus,florida,nevada,False,R64
+2019,2019-03-21,41887,Abilene Christian,Kentucky,,1488.0,-4188.0,20.0,-20.0,,,,132.0,,,,44,79,consensus,consensus,abilenechristian,kentucky,False,R64
+2019,2019-03-21,41888,Fairleigh Dickinson,Gonzaga,,1941.0,-9401.0,28.5,-28.5,,,,152.5,,,,49,87,consensus,teamrankings,fairleighdickinson,gonzaga,False,R64
+2019,2019-03-21,41889,Saint Mary's,Villanova,,298.0,-246.0,3.5,-3.5,,,,127.5,,,,57,61,consensus,consensus,saintmarys,villanova,False,R64
+2019,2019-03-22,41890,Seton Hall,Wofford,,142.0,-165.0,3.5,-3.5,,,,145.0,,,,68,84,consensus,consensus,setonhall,wofford,False,R64
+2019,2019-03-22,41891,Montana,Michigan,,940.0,-1778.0,15.5,-15.5,,,,128.5,,,,55,74,consensus,consensus,montana,michigan,False,R64
+2019,2019-03-22,41892,Baylor,Syracuse,,126.0,-147.0,2.5,-2.5,,,,129.0,,,,78,69,consensus,consensus,baylor,syracuse,False,R64
+2019,2019-03-22,41893,Old Dominion,Purdue,,650.0,-990.0,12.5,-12.5,,,,126.5,,,,48,61,consensus,consensus,olddominion,purdue,False,R64
+2019,2019-03-22,41898,Iowa,Cincinnati,,175.0,-207.0,4.5,-4.5,,,,137.0,,,,79,72,consensus,consensus,iowa,cincinnati,False,R64
+2019,2019-03-22,41899,Oklahoma,Mississippi,,-104.0,-116.0,1.0,-1.0,,,,142.5,,,,95,72,consensus,consensus,oklahoma,mississippi,False,R64
+2019,2019-03-22,41900,Northern Kentucky,Texas Tech,,750.0,-1206.0,13.5,-13.5,,,,135.5,,,,57,72,consensus,consensus,northernkentucky,texastech,False,R64
+2019,2019-03-22,41901,UC Irvine,Kansas St.,,154.0,-177.0,3.5,-3.5,,,,119.0,,,,70,64,consensus,consensus,ucirvine,kansasstate,False,R64
+2019,2019-03-22,41902,Colgate,Tennessee,,1460.0,-3946.0,17.5,-17.5,,,,147.0,,,,70,77,consensus,consensus,colgate,tennessee,False,R64
+2019,2019-03-22,41903,Gardner Webb,Virginia,,2000.0,-6993.0,22.5,-22.5,,,,129.0,,,,56,71,consensus,consensus,gardnerwebb,virginia,False,R64
+2019,2019-03-22,41904,Arizona St.,Buffalo,,231.0,-280.0,6.0,-6.0,,,,160.0,,,,74,91,consensus,consensus,arizonastate,buffalo,False,R64
+2019,2019-03-22,41905,Oregon,Wisconsin,,111.0,-132.0,2.0,-2.0,,,,117.0,,,,72,54,consensus,consensus,oregon,wisconsin,False,R64
+2019,2019-03-22,41906,Washington,Utah St.,,160.0,-186.0,3.5,-3.5,,,,135.5,,,,78,61,consensus,consensus,washington,utahstate,False,R64
+2019,2019-03-22,41907,North Dakota St.,Duke,,2000.0,-5988.0,27.5,-27.5,,,,149.0,,,,62,85,consensus,consensus,northdakotastate,duke,False,R64
+2019,2019-03-22,41908,Georgia St.,Houston,,642.0,-982.0,12.5,-12.5,,,,145.5,,,,55,84,consensus,consensus,georgiastate,houston,False,R64
+2019,2019-03-22,41909,Liberty,Mississippi St.,,364.0,-339.0,7.0,-7.0,,,,132.5,,,,80,76,consensus,consensus,liberty,mississippistate,False,R64
+2019,2019-03-23,41910,Iona,North Carolina,,2000.0,-6993.0,24.5,-24.5,,,,166.5,,,,73,88,consensus,consensus,iona,northcarolina,False,R64
+2019,2019-03-23,41911,UCF,VCU,,-127.0,106.0,-1.5,1.5,,,,126.5,,,,73,58,consensus,consensus,ucf,vcu,False,R64
+2019,2019-03-23,41912,Ohio St.,Iowa St.,,196.0,-237.0,5.5,-5.5,,,,140.0,,,,62,59,consensus,consensus,ohiostate,iowastate,False,R64
+2019,2019-03-23,41913,Saint Louis,Virginia Tech,,431.0,-577.0,10.0,-10.0,,,,126.0,,,,52,66,consensus,consensus,saintlouis,virginiatech,False,R64
+2019,2019-03-23,41916,Maryland,LSU,,150.0,-174.0,3.0,-3.0,,,,147.0,,,,67,69,consensus,consensus,maryland,lsu,False,R32
+2019,2019-03-23,41917,Wofford,Kentucky,,346.0,-305.0,5.5,-5.5,,,,140.0,,,,56,62,consensus,consensus,wofford,kentucky,False,R32
+2019,2019-03-23,41918,Florida,Michigan,,234.0,-283.0,6.0,-6.0,,,,125.5,,,,49,64,consensus,consensus,florida,michigan,False,R32
+2019,2019-03-23,41919,Murray St.,Florida St.,,164.0,-189.0,4.0,-4.0,,,,146.5,,,,62,90,consensus,consensus,murraystate,floridastate,False,R32
+2019,2019-03-23,41920,Baylor,Gonzaga,,908.0,-1659.0,14.0,-14.0,,,,147.5,,,,71,83,consensus,consensus,baylor,gonzaga,False,R32
+2019,2019-03-24,41921,Minnesota,Michigan St.,,715.0,-761.0,10.5,-10.5,,,,123.5,,,,50,70,consensus,consensus,minnesota,michiganstate,False,R32
+2019,2019-03-24,41922,Villanova,Purdue,,141.0,-164.0,3.5,-3.5,,,,138.0,,,,61,87,consensus,consensus,villanova,purdue,False,R32
+2019,2019-03-24,41923,Auburn,Kansas,,-140.0,119.0,-2.0,2.0,,,,147.5,,,,89,75,consensus,consensus,auburn,kansas,False,R32
+2019,2019-03-24,41927,Iowa,Tennessee,,329.0,-422.0,8.0,-8.0,,,,156.0,,,,77,83,consensus,consensus,iowa,tennessee,False,R32
+2019,2019-03-24,41928,Washington,North Carolina,,592.0,-883.0,11.5,-11.5,,,,152.0,,,,59,81,consensus,consensus,washington,northcarolina,False,R32
+2019,2019-03-24,41929,UCF,Duke,,900.0,-1539.0,13.5,-13.5,,,,142.0,,,,76,77,consensus,consensus,ucf,duke,False,R32
+2019,2019-03-24,41930,Buffalo,Texas Tech,,166.0,-195.0,4.0,-4.0,,,,151.0,,,,58,78,consensus,consensus,buffalo,texastech,False,R32
+2019,2019-03-24,41931,Liberty,Virginia Tech,,678.0,-653.0,9.5,-9.5,,,,127.0,,,,58,67,consensus,consensus,liberty,virginiatech,False,R32
+2019,2019-03-25,41932,Oklahoma,Virginia,,471.0,-661.0,10.5,-10.5,,,,126.5,,,,51,63,consensus,consensus,oklahoma,virginia,False,R32
+2019,2019-03-25,41933,Ohio St.,Houston,,255.0,-317.0,6.5,-6.5,,,,132.5,,,,59,74,consensus,consensus,ohiostate,houston,False,R32
+2019,2019-03-25,41934,UC Irvine,Oregon,,192.0,-233.0,4.5,-4.5,,,,127.0,,,,54,73,consensus,consensus,ucirvine,oregon,False,R32
+2019,2019-03-28,41955,Florida St.,Gonzaga,,359.0,-433.0,7.5,-7.5,,,,148.5,,,,58,72,consensus,consensus,floridastate,gonzaga,False,S16
+2019,2019-03-28,41956,Purdue,Tennessee,,-109.0,101.0,1.5,-1.5,,,,147.5,,,,99,94,consensus,consensus,purdue,tennessee,False,S16
+2019,2019-03-29,41957,Texas Tech,Michigan,,111.0,-132.0,1.5,-1.5,,,,125.0,,,,63,44,consensus,consensus,texastech,michigan,False,S16
+2019,2019-03-29,41958,Oregon,Virginia,,359.0,-465.0,8.5,-8.5,,,,119.5,,,,49,53,consensus,consensus,oregon,virginia,False,S16
+2019,2019-03-29,41962,LSU,Michigan St.,,242.0,-299.0,6.0,-6.0,,,,148.0,,,,63,80,consensus,consensus,lsu,michiganstate,False,S16
+2019,2019-03-29,41963,Auburn,North Carolina,,224.0,-271.0,5.5,-5.5,,,,163.5,,,,97,80,consensus,consensus,auburn,northcarolina,False,S16
+2019,2019-03-30,41964,Virginia Tech,Duke,,313.0,-400.0,7.5,-7.5,,,,143.0,,,,73,75,consensus,consensus,virginiatech,duke,False,S16
+2019,2019-03-30,41965,Houston,Kentucky,,114.0,-136.0,2.0,-2.0,,,,135.0,,,,58,62,consensus,consensus,houston,kentucky,False,S16
+2019,2019-03-30,41967,Texas Tech,Gonzaga,,219.0,-265.0,5.0,-5.0,,,,140.0,,,,75,69,consensus,consensus,texastech,gonzaga,False,E8
+2019,2019-03-31,41968,Purdue,Virginia,,183.0,-220.0,4.5,-4.5,,,,127.5,,,,75,80,consensus,consensus,purdue,virginia,False,E8
+2019,2019-03-31,41969,Auburn,Kentucky,,188.0,-226.0,4.5,-4.5,,,,143.0,,,,77,71,consensus,consensus,auburn,kentucky,False,E8
+2019,2019-03-31,41970,Michigan St.,Duke,,141.0,-164.0,2.5,-2.5,,,,149.5,,,,68,67,consensus,consensus,michiganstate,duke,False,E8
+2019,2019-04-06,41980,Auburn,Virginia,,316.0,-366.0,6.5,-6.5,,,,132.0,,,,62,63,consensus,consensus,auburn,virginia,False,F4
+2019,2019-04-07,41981,Texas Tech,Michigan St.,,117.0,-143.0,2.0,-2.0,,,,133.5,,,,61,51,consensus,consensus,texastech,michiganstate,False,F4
+2019,2019-04-09,41982,Texas Tech,Virginia,,113.0,-139.0,1.5,-1.5,,,,119.5,,,,77,85,consensus,consensus,texastech,virginia,False,Championship
+2021,2021-03-18,29973,Texas Southern,Mount St. Mary's,,103.0,-124.0,1.5,-1.5,,,,133.5,,,,60,52,consensus,consensus,texassouthern,mountstatemarys,False,First Four
+2021,2021-03-18,29974,Drake,Wichita St.,,-138.0,116.0,-2.0,2.0,,,,140.5,,,,53,52,consensus,consensus,drake,wichitastate,False,First Four
+2021,2021-03-19,29975,Appalachian St.,Norfolk St.,,-167.0,141.0,-3.5,3.5,,,,133.5,,,,53,54,consensus,consensus,appalachianstate,norfolkstate,False,First Four
+2021,2021-03-19,29976,UCLA,Michigan St.,,130.0,-155.0,2.5,-2.5,,,,134.0,,,,86,80,consensus,consensus,ucla,michiganstate,False,First Four
+2021,2021-03-19,29979,Virginia Tech,Florida,,-122.0,101.0,-1.5,1.5,,,,134.5,,,,70,75,consensus,consensus,virginiatech,florida,False,R64
+2021,2021-03-19,29980,Colgate,Arkansas,,324.0,-428.0,8.5,-8.5,,,,161.5,,,,68,85,consensus,consensus,colgate,arkansas,False,R64
+2021,2021-03-19,29981,Drexel,Illinois,,1650.0,-7339.0,22.5,-22.5,,,,143.0,,,,49,78,consensus,consensus,drexel,illinois,False,R64
+2021,2021-03-19,29982,Utah St.,Texas Tech,,162.0,-194.0,4.0,-4.0,,,,129.0,,,,53,65,consensus,consensus,utahstate,texastech,False,R64
+2021,2021-03-19,29983,Oral Roberts,Ohio St.,,982.0,-1906.0,15.0,-15.0,,,,156.5,,,,75,72,consensus,consensus,oralroberts,ohiostate,False,R64
+2021,2021-03-19,29984,Hartford,Baylor,,1657.0,-6848.0,25.5,-25.5,,,,138.5,,,,55,79,consensus,consensus,hartford,baylor,False,R64
+2021,2021-03-19,29985,Georgia Tech,Loyola Chicago,,200.0,-248.0,5.5,-5.5,,,,124.5,,,,60,71,consensus,consensus,georgiatech,loyolachicago,False,R64
+2021,2021-03-19,29986,Oregon St.,Tennessee,,347.0,-458.0,8.5,-8.5,,,,130.5,,,,70,56,consensus,consensus,oregonstate,tennessee,False,R64
+2021,2021-03-19,29987,Liberty,Oklahoma St.,,268.0,-343.0,7.0,-7.0,,,,139.5,,,,60,69,consensus,consensus,liberty,oklahomastate,False,R64
+2021,2021-03-19,29988,Wisconsin,North Carolina,,112.0,-136.0,2.0,-2.0,,,,136.5,,,,85,62,consensus,consensus,wisconsin,northcarolina,False,R64
+2021,2021-03-19,29989,Cleveland St.,Houston,,1478.0,-4416.0,20.5,-20.5,,,,134.5,,,,56,87,consensus,consensus,clevelandstate,houston,False,R64
+2021,2021-03-19,29990,North Texas,Purdue,,262.0,-330.0,7.5,-7.5,,,,124.5,,,,78,69,consensus,consensus,northtexas,purdue,False,R64
+2021,2021-03-20,29991,Rutgers,Clemson,,-149.0,126.0,-2.5,2.5,,,,125.0,,,,60,56,consensus,consensus,rutgers,clemson,False,R64
+2021,2021-03-20,29992,Syracuse,San Diego St.,,134.0,-158.0,3.0,-3.0,,,,138.0,,,,78,62,consensus,consensus,syracuse,sandiegostate,False,R64
+2021,2021-03-20,29993,Winthrop,Villanova,,211.0,-263.0,6.0,-6.0,,,,144.5,,,,63,73,consensus,consensus,winthrop,villanova,False,R64
+2021,2021-03-20,29994,Morehead St.,West Virginia,,651.0,-1026.0,13.0,-13.0,,,,136.0,,,,67,84,consensus,consensus,moreheadstate,westvirginia,False,R64
+2021,2021-03-20,29997,Georgetown,Colorado,,199.0,-244.0,6.0,-6.0,,,,137.0,,,,73,96,consensus,consensus,georgetown,colorado,False,R64
+2021,2021-03-20,29998,UNC Greensboro,Florida St.,,480.0,-690.0,10.5,-10.5,,,,143.5,,,,54,64,consensus,consensus,uncgreensboro,floridastate,False,R64
+2021,2021-03-20,29999,Eastern Washington,Kansas,,470.0,-671.0,10.5,-10.5,,,,145.5,,,,84,93,consensus,consensus,easternwashington,kansas,False,R64
+2021,2021-03-20,30000,St. Bonaventure,LSU,,113.0,-137.0,2.0,-2.0,,,,143.5,,,,61,76,consensus,consensus,statebonaventure,lsu,False,R64
+2021,2021-03-20,30001,Texas Southern,Michigan,,1529.0,-6702.0,24.5,-24.5,,,,141.5,,,,66,82,consensus,consensus,texassouthern,michigan,False,R64
+2021,2021-03-20,30002,UC Santa Barbara,Creighton,,268.0,-340.0,7.5,-7.5,,,,137.5,,,,62,63,consensus,consensus,ucsantabarbara,creighton,False,R64
+2021,2021-03-20,30003,Iona,Alabama,,1056.0,-2058.0,16.5,-16.5,,,,147.0,,,,55,68,consensus,consensus,iona,alabama,False,R64
+2021,2021-03-20,30004,Drake,USC,,267.0,-344.0,7.5,-7.5,,,,134.5,,,,56,72,consensus,consensus,drake,usc,False,R64
+2021,2021-03-20,30005,Grand Canyon,Iowa,,756.0,-1290.0,13.5,-13.5,,,,144.5,,,,74,86,consensus,consensus,grandcanyon,iowa,False,R64
+2021,2021-03-20,30006,Maryland,Connecticut,,150.0,-179.0,3.5,-3.5,,,,130.0,,,,63,54,consensus,consensus,maryland,connecticut,False,R64
+2021,2021-03-20,30007,Ohio,Virginia,,253.0,-321.0,7.0,-7.0,,,,130.0,,,,62,58,consensus,consensus,ohio,virginia,False,R64
+2021,2021-03-20,30008,Missouri,Oklahoma,,-121.0,-101.0,-1.0,1.0,,,,139.5,,,,68,72,consensus,consensus,missouri,oklahoma,False,R64
+2021,2021-03-21,30009,Norfolk St.,Gonzaga,,2000.0,-10000.0,33.0,-33.0,,,,154.0,,,,55,98,consensus,consensus,norfolkstate,gonzaga,False,R64
+2021,2021-03-21,30010,UCLA,BYU,,141.0,-166.0,3.5,-3.5,,,,138.5,,,,73,62,consensus,consensus,ucla,byu,False,R64
+2021,2021-03-21,30011,VCU,Oregon,,196.0,-242.0,5.5,-5.5,,,,137.5,,,,0,1,consensus,consensus,vcu,oregon,False,R64
+2021,2021-03-21,30012,Abilene Christian,Texas,,319.0,-420.0,8.5,-8.5,,,,139.5,,,,53,52,consensus,consensus,abilenechristian,texas,False,R64
+2021,2021-03-21,30015,Loyola Chicago,Illinois,,262.0,-339.0,7.0,-7.0,,,,133.0,,,,71,58,consensus,consensus,loyolachicago,illinois,False,R32
+2021,2021-03-21,30016,Wisconsin,Baylor,,240.0,-306.0,6.5,-6.5,,,,136.5,,,,63,76,consensus,consensus,wisconsin,baylor,False,R32
+2021,2021-03-21,30017,Syracuse,West Virginia,,155.0,-187.0,3.5,-3.5,,,,148.0,,,,75,72,consensus,consensus,syracuse,westvirginia,False,R32
+2021,2021-03-21,30018,Texas Tech,Arkansas,,-130.0,108.0,-1.5,1.5,,,,140.5,,,,66,68,consensus,consensus,texastech,arkansas,False,R32
+2021,2021-03-21,30019,Rutgers,Houston,,278.0,-367.0,7.5,-7.5,,,,131.0,,,,60,63,consensus,consensus,rutgers,houston,False,R32
+2021,2021-03-21,30020,Oral Roberts,Florida,,320.0,-419.0,9.0,-9.0,,,,149.5,,,,81,78,consensus,consensus,oralroberts,florida,False,R32
+2021,2021-03-22,30021,North Texas,Villanova,,221.0,-285.0,6.0,-6.0,,,,125.5,,,,61,84,consensus,consensus,northtexas,villanova,False,R32
+2021,2021-03-22,30022,Oregon St.,Oklahoma St.,,227.0,-284.0,6.0,-6.0,,,,140.5,,,,80,70,consensus,consensus,oregonstate,oklahomastate,False,R32
+2021,2021-03-22,30023,Oregon,Iowa,,174.0,-213.0,5.0,-5.0,,,,150.5,,,,95,80,consensus,consensus,oregon,iowa,False,R32
+2021,2021-03-22,30024,Oklahoma,Gonzaga,,911.0,-1725.0,15.5,-15.5,,,,156.0,,,,71,87,consensus,consensus,oklahoma,gonzaga,False,R32
+2021,2021-03-22,30025,Abilene Christian,UCLA,,200.0,-246.0,5.5,-5.5,,,,132.0,,,,47,67,consensus,consensus,abilenechristian,ucla,False,R32
+2021,2021-03-22,30026,Ohio,Creighton,,190.0,-234.0,5.5,-5.5,,,,150.5,,,,58,72,consensus,consensus,ohio,creighton,False,R32
+2021,2021-03-22,30027,LSU,Michigan,,165.0,-196.0,4.5,-4.5,,,,147.5,,,,78,86,consensus,consensus,lsu,michigan,False,R32
+2021,2021-03-22,30028,Colorado,Florida St.,,-105.0,-115.0,1.0,-1.0,,,,141.5,,,,53,71,consensus,consensus,colorado,floridastate,False,R32
+2021,2021-03-23,30029,Maryland,Alabama,,224.0,-282.0,6.0,-6.0,,,,138.5,,,,77,96,consensus,consensus,maryland,alabama,False,R32
+2021,2021-03-23,30030,USC,Kansas,,-124.0,103.0,-1.5,1.5,,,,135.5,,,,85,51,consensus,consensus,usc,kansas,False,R32
+2021,2021-03-27,30042,Oregon St.,Loyola Chicago,,249.0,-316.0,7.0,-7.0,,,,125.0,,,,65,58,consensus,consensus,oregonstate,loyolachicago,False,S16
+2021,2021-03-27,30043,Villanova,Baylor,,302.0,-385.0,7.5,-7.5,,,,142.5,,,,51,62,consensus,consensus,villanova,baylor,False,S16
+2021,2021-03-27,30044,Oral Roberts,Arkansas,,479.0,-692.0,11.5,-11.5,,,,157.0,,,,70,72,consensus,consensus,oralroberts,arkansas,False,S16
+2021,2021-03-28,30045,Syracuse,Houston,,218.0,-275.0,6.5,-6.5,,,,140.0,,,,46,62,consensus,consensus,syracuse,houston,False,S16
+2021,2021-03-28,30048,Creighton,Gonzaga,,638.0,-1003.0,12.5,-12.5,,,,159.0,,,,65,83,consensus,consensus,creighton,gonzaga,False,S16
+2021,2021-03-28,30049,Florida St.,Michigan,,111.0,-134.0,1.5,-1.5,,,,140.5,,,,58,76,consensus,consensus,floridastate,michigan,False,S16
+2021,2021-03-28,30050,UCLA,Alabama,,249.0,-319.0,7.0,-7.0,,,,144.5,,,,88,78,consensus,consensus,ucla,alabama,False,S16
+2021,2021-03-29,30051,Oregon,USC,,112.0,-134.0,2.0,-2.0,,,,138.5,,,,68,82,consensus,consensus,oregon,usc,False,S16
+2021,2021-03-29,30054,Oregon St.,Houston,,289.0,-371.0,8.0,-8.0,,,,130.0,,,,61,67,consensus,consensus,oregonstate,houston,False,E8
+2021,2021-03-30,30055,Arkansas,Baylor,,298.0,-387.0,7.5,-7.5,,,,147.5,,,,72,81,consensus,consensus,arkansas,baylor,False,E8
+2021,2021-03-30,30056,USC,Gonzaga,,348.0,-462.0,8.5,-8.5,,,,152.0,,,,66,85,consensus,consensus,usc,gonzaga,False,E8
+2021,2021-03-31,30057,UCLA,Michigan,,241.0,-307.0,6.5,-6.5,,,,137.0,,,,51,49,consensus,consensus,ucla,michigan,False,E8
+2021,2021-04-03,30058,Houston,Baylor,,193.0,-238.0,5.0,-5.0,,,,135.5,,,,59,78,consensus,consensus,houston,baylor,False,F4
+2021,2021-04-04,30059,UCLA,Gonzaga,,772.0,-1353.0,14.5,-14.5,,,,147.5,,,,90,93,consensus,consensus,ucla,gonzaga,False,F4
+2021,2021-04-06,30060,Baylor,Gonzaga,,169.0,-201.0,4.5,-4.5,,,,159.5,,,,86,70,consensus,consensus,baylor,gonzaga,False,Championship
+2022,2022-03-15,24648,Texas A&M Corpus Chris,Texas Southern,,143.0,-170.0,3.5,-3.5,,,,136.5,,,,67,76,consensus,consensus,texasaandmcorpuschris,texassouthern,False,First Four
+2022,2022-03-16,24649,Indiana,Wyoming,,-199.0,166.0,-4.5,4.5,,,,132.0,,,,66,58,consensus,consensus,indiana,wyoming,False,First Four
+2022,2022-03-16,24665,Bryant,Wright St.,,121.0,-146.0,2.5,-2.5,,,,155.5,,,,82,93,consensus,consensus,bryant,wrightstate,False,First Four
+2022,2022-03-17,24666,Notre Dame,Rutgers,,-107.0,-114.0,1.0,-1.0,,,,134.0,,,,89,87,consensus,consensus,notredame,rutgers,False,First Four
+2022,2022-03-17,24675,Michigan,Colorado St.,,-135.0,111.0,-2.0,2.0,,,,137.0,,,,75,63,consensus,consensus,michigan,coloradostate,False,R64
+2022,2022-03-17,24676,South Dakota St.,Providence,,128.0,-153.0,2.5,-2.5,,,,148.5,,,,57,66,consensus,consensus,southdakotastate,providence,False,R64
+2022,2022-03-17,24677,Memphis,Boise St.,,-181.0,151.0,-3.5,3.5,,,,133.5,,,,64,53,consensus,consensus,memphis,boisestate,False,R64
+2022,2022-03-17,24678,Norfolk St.,Baylor,,1714.0,-5998.0,20.5,-20.5,,,,138.0,,,,49,85,consensus,consensus,norfolkstate,baylor,False,R64
+2022,2022-03-17,24679,Longwood,Tennessee,,1243.0,-3330.0,18.0,-18.0,,,,133.5,,,,56,88,consensus,consensus,longwood,tennessee,False,R64
+2022,2022-03-17,24680,Richmond,Iowa,,386.0,-537.0,9.5,-9.5,,,,150.5,,,,67,63,consensus,consensus,richmond,iowa,False,R64
+2022,2022-03-17,24681,Georgia St.,Gonzaga,,1533.0,-6176.0,22.5,-22.5,,,,149.5,,,,72,93,consensus,consensus,georgiastate,gonzaga,False,R64
+2022,2022-03-17,24682,Marquette,North Carolina,,154.0,-182.0,4.0,-4.0,,,,153.5,,,,63,95,consensus,consensus,marquette,northcarolina,False,R64
+2022,2022-03-17,24683,New Mexico St.,Connecticut,,229.0,-285.0,6.5,-6.5,,,,131.5,,,,70,63,consensus,consensus,newmexicostate,connecticut,False,R64
+2022,2022-03-17,24684,Saint Peter's,Kentucky,,1350.0,-3637.0,18.5,-18.5,,,,132.0,,,,85,79,consensus,consensus,saintpeters,kentucky,False,R64
+2022,2022-03-17,24685,Indiana,Saint Mary's,,119.0,-144.0,2.5,-2.5,,,,124.5,,,,53,82,consensus,consensus,indiana,saintmarys,False,R64
+2022,2022-03-17,24686,Creighton,San Diego St.,,121.0,-143.0,2.5,-2.5,,,,120.5,,,,72,69,consensus,consensus,creighton,sandiegostate,False,R64
+2022,2022-03-18,24687,Vermont,Arkansas,,170.0,-209.0,5.5,-5.5,,,,139.5,,,,71,75,consensus,consensus,vermont,arkansas,False,R64
+2022,2022-03-18,24688,Akron,UCLA,,771.0,-1330.0,13.5,-13.5,,,,128.5,,,,53,57,consensus,consensus,akron,ucla,False,R64
+2022,2022-03-18,24689,San Francisco,Murray St.,,113.0,-135.0,2.0,-2.0,,,,137.5,,,,87,92,consensus,consensus,sanfrancisco,murraystate,False,R64
+2022,2022-03-18,24690,Texas Southern,Kansas,,1800.0,-5781.0,22.0,-22.0,,,,145.5,,,,56,83,consensus,consensus,texassouthern,kansas,False,R64
+2022,2022-03-18,24691,Loyola Chicago,Ohio St.,,-112.0,-109.0,,,,,,133.5,,,,41,54,,consensus,loyolachicago,ohiostate,False,R64
+2022,2022-03-18,24692,Jacksonville St.,Auburn,,921.0,-1724.0,14.5,-14.5,,,,138.5,,,,61,80,consensus,consensus,jacksonvillestate,auburn,False,R64
+2022,2022-03-18,24693,Montana St.,Texas Tech,,914.0,-1710.0,15.0,-15.0,,,,132.5,,,,62,97,consensus,consensus,montanastate,texastech,False,R64
+2022,2022-03-18,24694,Yale,Purdue,,1007.0,-2028.0,16.5,-16.5,,,,144.5,,,,56,78,consensus,consensus,yale,purdue,False,R64
+2022,2022-03-18,24695,Delaware,Villanova,,921.0,-1752.0,15.0,-15.0,,,,135.5,,,,60,80,consensus,consensus,delaware,villanova,False,R64
+2022,2022-03-18,24696,Miami FL,USC,,118.0,-141.0,2.5,-2.5,,,,139.5,,,,68,66,consensus,consensus,miamifl,usc,False,R64
+2022,2022-03-18,24697,Notre Dame,Alabama,,161.0,-194.0,4.5,-4.5,,,,152.5,,,,78,64,consensus,consensus,notredame,alabama,False,R64
+2022,2022-03-18,24698,Virginia Tech,Texas,,105.0,-127.0,1.5,-1.5,,,,124.5,,,,73,81,consensus,consensus,virginiatech,texas,False,R64
+2022,2022-03-18,24699,Chattanooga,Illinois,,284.0,-374.0,7.5,-7.5,,,,137.0,,,,53,54,consensus,consensus,chattanooga,illinois,False,R64
+2022,2022-03-18,24700,Cal St. Fullerton,Duke,,1357.0,-3599.0,18.5,-18.5,,,,145.5,,,,61,78,consensus,consensus,calstatefullerton,duke,False,R64
+2022,2022-03-18,24701,Wright St.,Arizona,,1686.0,-6667.0,21.5,-21.5,,,,157.5,,,,70,87,consensus,consensus,wrightstate,arizona,False,R64
+2022,2022-03-18,24702,Iowa St.,LSU,,145.0,-173.0,3.5,-3.5,,,,129.0,,,,59,54,consensus,consensus,iowastate,lsu,False,R64
+2022,2022-03-19,24703,Davidson,Michigan St.,,-122.0,101.0,-1.5,1.5,,,,140.5,,,,73,74,consensus,consensus,davidson,michiganstate,False,R64
+2022,2022-03-19,24704,UAB,Houston,,323.0,-425.0,8.5,-8.5,,,,137.5,,,,68,82,consensus,consensus,uab,houston,False,R64
+2022,2022-03-19,24705,TCU,Seton Hall,,104.0,-126.0,1.5,-1.5,,,,128.5,,,,69,42,consensus,consensus,tcu,setonhall,False,R64
+2022,2022-03-19,24706,Colgate,Wisconsin,,265.0,-340.0,7.5,-7.5,,,,139.5,,,,60,67,consensus,consensus,colgate,wisconsin,False,R64
+2022,2022-03-19,24710,North Carolina,Baylor,,189.0,-236.0,5.5,-5.5,,,,149.0,,,,93,86,consensus,consensus,northcarolina,baylor,False,R32
+2022,2022-03-19,24711,Creighton,Kansas,,629.0,-967.0,13.0,-13.0,,,,141.0,,,,72,79,consensus,consensus,creighton,kansas,False,R32
+2022,2022-03-19,24712,Michigan,Tennessee,,244.0,-318.0,7.0,-7.0,,,,136.5,,,,76,68,consensus,consensus,michigan,tennessee,False,R32
+2022,2022-03-19,24713,Richmond,Providence,,148.0,-176.0,3.5,-3.5,,,,134.5,,,,51,79,consensus,consensus,richmond,providence,False,R32
+2022,2022-03-19,24714,Saint Mary's,UCLA,,132.0,-157.0,2.5,-2.5,,,,126.5,,,,56,72,consensus,consensus,saintmarys,ucla,False,R32
+2022,2022-03-20,24715,Saint Peter's,Murray St.,,295.0,-384.0,8.0,-8.0,,,,129.0,,,,70,60,consensus,consensus,saintpeters,murraystate,False,R32
+2022,2022-03-20,24716,New Mexico St.,Arkansas,,234.0,-293.0,6.5,-6.5,,,,138.5,,,,48,53,consensus,consensus,newmexicostate,arkansas,False,R32
+2022,2022-03-20,24717,Memphis,Gonzaga,,443.0,-627.0,9.5,-9.5,,,,154.5,,,,78,82,consensus,consensus,memphis,gonzaga,False,R32
+2022,2022-03-20,24725,Houston,Illinois,,-169.0,141.0,-3.5,3.5,,,,133.5,,,,68,53,consensus,consensus,houston,illinois,False,R32
+2022,2022-03-20,24726,Ohio St.,Villanova,,184.0,-230.0,5.0,-5.0,,,,134.5,,,,61,71,consensus,consensus,ohiostate,villanova,False,R32
+2022,2022-03-20,24727,Michigan St.,Duke,,226.0,-292.0,6.5,-6.5,,,,146.5,,,,76,85,consensus,consensus,michiganstate,duke,False,R32
+2022,2022-03-20,24728,Iowa St.,Wisconsin,,151.0,-185.0,4.0,-4.0,,,,126.0,,,,54,49,consensus,consensus,iowastate,wisconsin,False,R32
+2022,2022-03-20,24729,Notre Dame,Texas Tech,,291.0,-387.0,8.0,-8.0,,,,133.5,,,,53,59,consensus,consensus,notredame,texastech,False,R32
+2022,2022-03-21,24730,Miami FL,Auburn,,244.0,-313.0,6.5,-6.5,,,,145.0,,,,79,61,consensus,consensus,miamifl,auburn,False,R32
+2022,2022-03-21,24731,Texas,Purdue,,140.0,-165.0,3.5,-3.5,,,,135.5,,,,71,81,consensus,consensus,texas,purdue,False,R32
+2022,2022-03-21,24732,TCU,Arizona,,392.0,-537.0,10.0,-10.0,,,,145.5,,,,80,85,consensus,consensus,tcu,arizona,False,R32
+2022,2022-03-24,24757,Arkansas,Gonzaga,,394.0,-545.0,9.5,-9.5,,,,154.5,,,,74,68,consensus,consensus,arkansas,gonzaga,False,S16
+2022,2022-03-24,24758,Michigan,Villanova,,179.0,-220.0,4.5,-4.5,,,,136.5,,,,55,63,consensus,consensus,michigan,villanova,False,S16
+2022,2022-03-25,24759,Texas Tech,Duke,,-110.0,-110.0,,,,,,136.5,,,,73,78,,consensus,texastech,duke,False,S16
+2022,2022-03-25,24760,Houston,Arizona,,108.0,-129.0,1.5,-1.5,,,,146.5,,,,72,60,consensus,consensus,houston,arizona,False,S16
+2022,2022-03-25,24761,Saint Peter's,Purdue,,650.0,-1054.0,13.0,-13.0,,,,134.5,,,,67,64,consensus,consensus,saintpeters,purdue,False,S16
+2022,2022-03-25,24762,Providence,Kansas,,249.0,-314.0,6.5,-6.5,,,,141.5,,,,61,66,consensus,consensus,providence,kansas,False,S16
+2022,2022-03-26,24763,North Carolina,UCLA,,120.0,-144.0,2.5,-2.5,,,,141.5,,,,73,66,consensus,consensus,northcarolina,ucla,False,S16
+2022,2022-03-26,24764,Iowa St.,Miami FL,,146.0,-177.0,3.5,-3.5,,,,131.5,,,,56,70,consensus,consensus,iowastate,miamifl,False,S16
+2022,2022-03-26,24766,Houston,Villanova,,-161.0,135.0,-3.0,3.0,,,,127.0,,,,44,50,consensus,consensus,houston,villanova,False,E8
+2022,2022-03-27,24767,Arkansas,Duke,,166.0,-203.0,4.5,-4.5,,,,147.5,,,,69,78,consensus,consensus,arkansas,duke,False,E8
+2022,2022-03-27,24768,Miami FL,Kansas,,209.0,-263.0,5.5,-5.5,,,,145.0,,,,50,76,consensus,consensus,miamifl,kansas,False,E8
+2022,2022-03-27,24769,Saint Peter's,North Carolina,,305.0,-422.0,8.5,-8.5,,,,139.5,,,,49,69,consensus,consensus,saintpeters,northcarolina,False,E8
+2022,2022-04-02,24776,Villanova,Kansas,,164.0,-198.0,4.0,-4.0,,,,133.0,,,,65,81,consensus,consensus,villanova,kansas,False,F4
+2022,2022-04-03,24777,North Carolina,Duke,,170.0,-206.0,4.5,-4.5,,,,153.5,,,,81,77,consensus,consensus,northcarolina,duke,False,F4
+2022,2022-04-05,24778,North Carolina,Kansas,,172.0,-209.0,4.5,-4.5,,,,151.5,,,,69,72,consensus,consensus,northcarolina,kansas,False,Championship
+2023,2023-03-14,18277,Southeast Missouri St.,Texas A&M Corpus Chris,,130.0,-165.0,3.5,-3.5,,,,158.5,,,,71,75,ESPN BET,ESPN BET,southeastmissouristate,texasaandmcorpuschris,False,First Four
+2023,2023-03-15,18278,Pittsburgh,Mississippi St.,,115.0,-140.0,2.5,-2.5,,,,133.5,,,,60,59,ESPN BET,ESPN BET,pittsburgh,mississippistate,False,First Four
+2023,2023-03-15,18287,Fairleigh Dickinson,Texas Southern,,120.0,-150.0,2.5,-2.5,,,,147.5,,,,84,61,ESPN BET,ESPN BET,fairleighdickinson,texassouthern,False,First Four
+2023,2023-03-16,18288,Nevada,Arizona St.,,115.0,-145.0,2.5,-2.5,,,,135.5,,,,73,98,ESPN BET,ESPN BET,nevada,arizonastate,False,First Four
+2023,2023-03-16,18297,West Virginia,Maryland,,-140.0,110.0,-2.5,2.5,,,,136.5,,,,65,67,ESPN BET,ESPN BET,westvirginia,maryland,False,R64
+2023,2023-03-16,18298,Furman,Virginia,,180.0,-240.0,5.5,-5.5,,,,130.5,,,,68,67,ESPN BET,ESPN BET,furman,virginia,False,R64
+2023,2023-03-16,18299,Utah St.,Missouri,,-124.0,103.0,-1.5,1.5,,,,155.5,,,,65,76,ESPN BET,consensus,utahstate,missouri,False,R64
+2023,2023-03-16,18300,Howard,Kansas,,2000.0,-7000.0,21.5,-21.5,,,,146.5,,,,68,96,ESPN BET,ESPN BET,howard,kansas,False,R64
+2023,2023-03-16,18301,Texas A&M Corpus Chris,Alabama,,1400.0,-5000.0,24.5,-24.5,,,,154.5,,,,75,96,ESPN BET,ESPN BET,texasaandmcorpuschris,alabama,False,R64
+2023,2023-03-16,18302,College of Charleston,San Diego St.,,180.0,-240.0,5.5,-5.5,,,,141.5,,,,57,63,ESPN BET,ESPN BET,collegeofcharleston,sandiegostate,False,R64
+2023,2023-03-16,18303,Princeton,Arizona,,650.0,-1100.0,14.5,-14.5,,,,154.5,,,,59,55,ESPN BET,ESPN BET,princeton,arizona,False,R64
+2023,2023-03-16,18304,Illinois,Arkansas,,130.0,-150.0,2.5,-2.5,,,,144.5,,,,63,73,ESPN BET,ESPN BET,illinois,arkansas,False,R64
+2023,2023-03-16,18305,Auburn,Iowa,,-135.0,110.0,-2.5,2.5,,,,151.5,,,,83,75,ESPN BET,ESPN BET,auburn,iowa,False,R64
+2023,2023-03-16,18306,Oral Roberts,Duke,,210.0,-275.0,5.5,-5.5,,,,146.5,,,,51,74,ESPN BET,ESPN BET,oralroberts,duke,False,R64
+2023,2023-03-16,18307,Boise St.,Northwestern,,105.0,-130.0,1.5,-1.5,,,,128.5,,,,67,75,ESPN BET,ESPN BET,boisestate,northwestern,False,R64
+2023,2023-03-16,18308,Colgate,Texas,,700.0,-1000.0,12.5,-12.5,,,,149.5,,,,61,81,ESPN BET,ESPN BET,colgate,texas,False,R64
+2023,2023-03-17,18309,Northern Kentucky,Houston,,1400.0,-3500.0,19.5,-19.5,,,,122.5,,,,52,63,ESPN BET,ESPN BET,northernkentucky,houston,False,R64
+2023,2023-03-17,18310,Louisiana Lafayette,Tennessee,,475.0,-800.0,11.5,-11.5,,,,135.5,,,,55,58,ESPN BET,ESPN BET,louisianalafayette,tennessee,False,R64
+2023,2023-03-17,18311,UNC Asheville,UCLA,,1000.0,-2500.0,17.5,-17.5,,,,136.5,,,,53,86,ESPN BET,ESPN BET,uncasheville,ucla,False,R64
+2023,2023-03-17,18312,Penn St.,Texas A&M,,115.0,-140.0,2.5,-2.5,,,,135.5,,,,76,59,ESPN BET,ESPN BET,pennstate,texasaandm,False,R64
+2023,2023-03-17,18313,USC,Michigan St.,,115.0,-145.0,2.5,-2.5,,,,136.5,,,,62,72,ESPN BET,ESPN BET,usc,michiganstate,False,R64
+2023,2023-03-17,18314,Kennesaw St.,Xavier,,500.0,-900.0,12.5,-12.5,,,,152.5,,,,67,72,ESPN BET,ESPN BET,kennesawstate,xavier,False,R64
+2023,2023-03-17,18315,UC Santa Barbara,Baylor,,375.0,-550.0,10.5,-10.5,,,,141.5,,,,56,74,ESPN BET,ESPN BET,ucsantabarbara,baylor,False,R64
+2023,2023-03-17,18316,VCU,Saint Mary's,,140.0,-180.0,3.5,-3.5,,,,123.5,,,,51,63,ESPN BET,ESPN BET,vcu,saintmarys,False,R64
+2023,2023-03-17,18317,Vermont,Marquette,,400.0,-650.0,10.5,-10.5,,,,141.5,,,,61,78,ESPN BET,ESPN BET,vermont,marquette,False,R64
+2023,2023-03-17,18318,Pittsburgh,Iowa St.,,160.0,-210.0,4.5,-4.5,,,,131.5,,,,59,41,ESPN BET,ESPN BET,pittsburgh,iowastate,False,R64
+2023,2023-03-17,18319,North Carolina St.,Creighton,,170.0,-220.0,5.5,-5.5,,,,148.5,,,,63,72,ESPN BET,ESPN BET,northcarolinastate,creighton,False,R64
+2023,2023-03-17,18320,Iona,Connecticut,,360.0,-550.0,9.5,-9.5,,,,140.5,,,,63,87,ESPN BET,ESPN BET,iona,connecticut,False,R64
+2023,2023-03-17,18321,Fairleigh Dickinson,Purdue,,1200.0,-3500.0,23.5,-23.5,,,,146.5,,,,63,58,ESPN BET,ESPN BET,fairleighdickinson,purdue,False,R64
+2023,2023-03-17,18322,Providence,Kentucky,,150.0,-190.0,4.5,-4.5,,,,143.5,,,,53,61,ESPN BET,ESPN BET,providence,kentucky,False,R64
+2023,2023-03-17,18323,Grand Canyon,Gonzaga,,850.0,-1600.0,15.5,-15.5,,,,153.5,,,,70,82,ESPN BET,ESPN BET,grandcanyon,gonzaga,False,R64
+2023,2023-03-17,18324,Drake,Miami FL,,115.0,-145.0,2.5,-2.5,,,,145.5,,,,56,63,ESPN BET,ESPN BET,drake,miamifl,False,R64
+2023,2023-03-18,18325,Florida Atlantic,Memphis,,106.0,-127.0,1.5,-1.5,,,,151.5,,,,66,65,ESPN BET,consensus,floridaatlantic,memphis,False,R64
+2023,2023-03-18,18326,Montana St.,Kansas St.,,250.0,-350.0,7.5,-7.5,,,,138.5,,,,65,77,ESPN BET,ESPN BET,montanastate,kansasstate,False,R64
+2023,2023-03-18,18327,Arizona St.,TCU,,170.0,-220.0,5.5,-5.5,,,,143.5,,,,70,72,ESPN BET,ESPN BET,arizonastate,tcu,False,R64
+2023,2023-03-18,18328,Kent St.,Indiana,,135.0,-175.0,3.5,-3.5,,,,138.5,,,,60,71,ESPN BET,ESPN BET,kentstate,indiana,False,R64
+2023,2023-03-18,18329,Furman,San Diego St.,,160.0,-210.0,4.5,-4.5,,,,135.5,,,,52,75,ESPN BET,ESPN BET,furman,sandiegostate,False,R32
+2023,2023-03-18,18330,Duke,Tennessee,,-180.0,145.0,-3.5,3.5,,,,127.5,,,,52,65,ESPN BET,ESPN BET,duke,tennessee,False,R32
+2023,2023-03-18,18331,Arkansas,Kansas,,130.0,-165.0,3.5,-3.5,,,,142.5,,,,72,71,ESPN BET,ESPN BET,arkansas,kansas,False,R32
+2023,2023-03-18,18332,Princeton,Missouri,,225.0,-310.0,6.5,-6.5,,,,145.5,,,,78,63,ESPN BET,ESPN BET,princeton,missouri,False,R32
+2023,2023-03-18,18333,Auburn,Houston,,200.0,-260.0,5.5,-5.5,,,,132.5,,,,64,81,ESPN BET,ESPN BET,auburn,houston,False,R32
+2023,2023-03-19,18334,Penn St.,Texas,,180.0,-240.0,5.5,-5.5,,,,137.5,,,,66,71,ESPN BET,ESPN BET,pennstate,texas,False,R32
+2023,2023-03-19,18335,Northwestern,UCLA,,290.0,-420.0,7.5,-7.5,,,,126.5,,,,63,68,ESPN BET,ESPN BET,northwestern,ucla,False,R32
+2023,2023-03-19,18336,Maryland,Alabama,,275.0,-400.0,8.5,-8.5,,,,143.5,,,,51,73,ESPN BET,ESPN BET,maryland,alabama,False,R32
+2023,2023-03-19,18343,Pittsburgh,Xavier,,180.0,-240.0,5.5,-5.5,,,,147.5,,,,73,84,ESPN BET,ESPN BET,pittsburgh,xavier,False,R32
+2023,2023-03-19,18344,Kentucky,Kansas St.,,-165.0,130.0,-3.5,3.5,,,,142.5,,,,69,75,ESPN BET,ESPN BET,kentucky,kansasstate,False,R32
+2023,2023-03-19,18345,Michigan St.,Marquette,,120.0,-150.0,2.5,-2.5,,,,139.5,,,,69,60,ESPN BET,ESPN BET,michiganstate,marquette,False,R32
+2023,2023-03-19,18346,Saint Mary's,Connecticut,,150.0,-190.0,4.5,-4.5,,,,125.5,,,,55,70,ESPN BET,ESPN BET,saintmarys,connecticut,False,R32
+2023,2023-03-19,18347,Creighton,Baylor,,-135.0,110.0,-1.5,1.5,,,,143.5,,,,85,76,ESPN BET,ESPN BET,creighton,baylor,False,R32
+2023,2023-03-20,18348,Fairleigh Dickinson,Florida Atlantic,,800.0,-1800.0,16.5,-16.5,,,,145.5,,,,70,78,ESPN BET,ESPN BET,fairleighdickinson,floridaatlantic,False,R32
+2023,2023-03-20,18349,Miami FL,Indiana,,107.0,-127.0,1.5,-1.5,,,,145.5,,,,85,69,ESPN BET,consensus,miamifl,indiana,False,R32
+2023,2023-03-20,18350,TCU,Gonzaga,,155.0,-200.0,4.5,-4.5,,,,153.5,,,,81,84,ESPN BET,ESPN BET,tcu,gonzaga,False,R32
+2023,2023-03-23,18372,Michigan St.,Kansas St.,,-104.0,-115.0,1.5,-1.5,,,,137.5,,,,93,98,ESPN BET,consensus,michiganstate,kansasstate,False,S16
+2023,2023-03-23,18373,Arkansas,Connecticut,,135.0,-170.0,3.5,-3.5,,,,140.5,,,,65,88,ESPN BET,ESPN BET,arkansas,connecticut,False,S16
+2023,2023-03-24,18374,Florida Atlantic,Tennessee,,160.0,-200.0,4.5,-4.5,,,,128.5,,,,62,55,ESPN BET,ESPN BET,floridaatlantic,tennessee,False,S16
+2023,2023-03-24,18375,Gonzaga,UCLA,,-115.0,-105.0,-1.5,1.5,,,,146.5,,,,79,76,ESPN BET,ESPN BET,gonzaga,ucla,False,S16
+2023,2023-03-24,18376,San Diego St.,Alabama,,260.0,-330.0,6.5,-6.5,,,,137.5,,,,71,64,ESPN BET,ESPN BET,sandiegostate,alabama,False,S16
+2023,2023-03-24,18377,Miami FL,Houston,,320.0,-475.0,8.5,-8.5,,,,140.5,,,,89,75,ESPN BET,ESPN BET,miamifl,houston,False,S16
+2023,2023-03-25,18378,Princeton,Creighton,,380.0,-600.0,10.5,-10.5,,,,141.5,,,,75,86,ESPN BET,ESPN BET,princeton,creighton,False,S16
+2023,2023-03-25,18379,Xavier,Texas,,170.0,-210.0,4.5,-4.5,,,,148.5,,,,71,83,ESPN BET,ESPN BET,xavier,texas,False,S16
+2023,2023-03-25,18380,Florida Atlantic,Kansas St.,,105.0,-125.0,0.5,-0.5,,,,143.5,,,,79,76,ESPN BET,ESPN BET,floridaatlantic,kansasstate,False,E8
+2023,2023-03-26,18381,Connecticut,Gonzaga,,-160.0,130.0,-2.5,2.5,,,,153.5,,,,82,54,ESPN BET,ESPN BET,connecticut,gonzaga,False,E8
+2023,2023-03-26,18382,Creighton,San Diego St.,,-145.0,115.0,-2.5,2.5,,,,134.5,,,,56,57,ESPN BET,ESPN BET,creighton,sandiegostate,False,E8
+2023,2023-03-26,18383,Miami FL,Texas,,160.0,-190.0,3.5,-3.5,,,,147.5,,,,88,81,ESPN BET,ESPN BET,miamifl,texas,False,E8
+2023,2023-04-01,18387,Florida Atlantic,San Diego St.,,120.0,-150.0,2.5,-2.5,,,,130.5,,,,71,72,ESPN BET,ESPN BET,floridaatlantic,sandiegostate,False,F4
+2023,2023-04-02,18388,Miami FL,Connecticut,,225.0,-275.0,5.5,-5.5,,,,148.5,,,,59,72,ESPN BET,ESPN BET,miamifl,connecticut,False,F4
+2023,2023-04-04,18389,San Diego St.,Connecticut,,250.0,-350.0,7.5,-7.5,,,,130.5,,,,59,76,ESPN BET,ESPN BET,sandiegostate,connecticut,False,Championship
+2024,2024-03-19,12010,Wagner,Howard,,135.0,-155.0,3.5,-3.5,,,,128.5,,,,71,68,ESPN BET,ESPN BET,wagner,howard,False,First Four
+2024,2024-03-20,12009,Colorado St.,Virginia,,-145.0,120.0,-2.5,2.5,,,,120.5,,,,67,42,ESPN BET,ESPN BET,coloradostate,virginia,False,First Four
+2024,2024-03-21,12022,Colorado,Boise St.,,-175.0,150.0,-3.5,3.5,,,,142.5,,,,60,53,ESPN BET,ESPN BET,colorado,boisestate,False,First Four
+2024,2024-03-21,12049,Michigan St.,Mississippi St.,,-125.0,105.0,-1.5,1.5,,,,130.5,,,,69,51,ESPN BET,ESPN BET,michiganstate,mississippistate,False,R64
+2024,2024-03-21,12043,Duquesne,BYU,,330.0,-450.0,9.5,-9.5,,,,141.5,,,,71,67,ESPN BET,ESPN BET,duquesne,byu,False,R64
+2024,2024-03-21,12038,Akron,Creighton,,500.0,-800.0,11.5,-11.5,,,,143.5,,,,60,77,ESPN BET,ESPN BET,akron,creighton,False,R64
+2024,2024-03-21,12035,Long Beach St.,Arizona,,1250.0,-3000.0,20.5,-20.5,,,,163.5,,,,65,85,ESPN BET,ESPN BET,longbeachstate,arizona,False,R64
+2024,2024-03-21,12034,Wagner,North Carolina,,2000.0,-10000.0,25.5,-25.5,,,,134.5,,,,62,90,ESPN BET,ESPN BET,wagner,northcarolina,False,R64
+2024,2024-03-21,12039,Morehead St.,Illinois,,500.0,-900.0,10.5,-10.5,,,,146.5,,,,69,85,ESPN BET,ESPN BET,moreheadstate,illinois,False,R64
+2024,2024-03-21,12044,Oregon,South Carolina,,-140.0,120.0,-2.5,2.5,,,,134.5,,,,87,73,ESPN BET,ESPN BET,oregon,southcarolina,False,R64
+2024,2024-03-21,12046,Nevada,Dayton,,-125.0,105.0,-1.5,1.5,,,,136.5,,,,60,63,ESPN BET,ESPN BET,nevada,dayton,False,R64
+2024,2024-03-21,12047,Colorado St.,Texas,,130.0,-155.0,2.5,-2.5,,,,143.5,,,,44,56,ESPN BET,ESPN BET,coloradostate,texas,False,R64
+2024,2024-03-21,12040,Oakland,Kentucky,,580.0,-850.0,13.5,-13.5,,,,160.5,,,,80,76,ESPN BET,ESPN BET,oakland,kentucky,False,R64
+2024,2024-03-21,12036,South Dakota St.,Iowa St.,,850.0,-1500.0,15.5,-15.5,,,,135.5,,,,65,82,ESPN BET,ESPN BET,southdakotastate,iowastate,False,R64
+2024,2024-03-21,12042,McNeese St.,Gonzaga,,240.0,-290.0,6.5,-6.5,,,,149.5,,,,65,86,ESPN BET,ESPN BET,mcneesestate,gonzaga,False,R64
+2024,2024-03-22,12037,Saint Peter's,Tennessee,,1800.0,-10000.0,21.5,-21.5,,,,130.5,,,,49,83,ESPN BET,ESPN BET,saintpeters,tennessee,False,R64
+2024,2024-03-22,12045,North Carolina St.,Texas Tech,,170.0,-200.0,4.5,-4.5,,,,147.5,,,,80,67,ESPN BET,ESPN BET,northcarolinastate,texastech,False,R64
+2024,2024-03-22,12041,Samford,Kansas,,250.0,-300.0,7.5,-7.5,,,,152.5,,,,89,93,ESPN BET,ESPN BET,samford,kansas,False,R64
+2024,2024-03-22,12063,Northwestern,Florida Atlantic,,160.0,-190.0,4.5,-4.5,,,,143.5,,,,77,65,ESPN BET,ESPN BET,northwestern,floridaatlantic,False,R64
+2024,2024-03-22,12054,Colgate,Baylor,,650.0,-1200.0,14.5,-14.5,,,,137.5,,,,67,92,ESPN BET,ESPN BET,colgate,baylor,False,R64
+2024,2024-03-22,12058,UAB,San Diego St.,,230.0,-280.0,6.5,-6.5,,,,139.5,,,,65,69,ESPN BET,ESPN BET,uab,sandiegostate,False,R64
+2024,2024-03-22,12053,Western Kentucky,Marquette,,700.0,-1200.0,14.5,-14.5,,,,157.5,,,,69,87,ESPN BET,ESPN BET,westernkentucky,marquette,False,R64
+2024,2024-03-22,12061,New Mexico,Clemson,,-135.0,115.0,-2.5,2.5,,,,152.5,,,,56,77,ESPN BET,ESPN BET,newmexico,clemson,False,R64
+2024,2024-03-22,12050,Stetson,Connecticut,,2500.0,-10000.0,27.5,-27.5,,,,145.5,,,,52,91,ESPN BET,ESPN BET,stetson,connecticut,False,R64
+2024,2024-03-22,12055,Yale,Auburn,,650.0,-1000.0,13.5,-13.5,,,,140.5,,,,78,76,ESPN BET,ESPN BET,yale,auburn,False,R64
+2024,2024-03-22,12062,Colorado,Florida,,-115.0,-105.0,-1.5,1.5,,,,157.5,,,,102,100,ESPN BET,ESPN BET,colorado,florida,False,R64
+2024,2024-03-22,12056,Vermont,Duke,,500.0,-700.0,12.5,-12.5,,,,133.5,,,,47,64,ESPN BET,ESPN BET,vermont,duke,False,R64
+2024,2024-03-22,12051,Grambling St.,Purdue,,1500.0,-6000.0,26.5,-26.5,,,,138.5,,,,50,78,ESPN BET,ESPN BET,gramblingstate,purdue,False,R64
+2024,2024-03-23,12057,College of Charleston,Alabama,,290.0,-370.0,8.5,-8.5,,,,172.5,,,,96,109,ESPN BET,ESPN BET,collegeofcharleston,alabama,False,R64
+2024,2024-03-23,12059,James Madison,Wisconsin,,170.0,-200.0,4.5,-4.5,,,,143.5,,,,72,61,ESPN BET,ESPN BET,jamesmadison,wisconsin,False,R64
+2024,2024-03-23,12065,TCU,Utah St.,,-180.0,150.0,-3.5,3.5,,,,149.5,,,,72,88,ESPN BET,ESPN BET,tcu,utahstate,False,R64
+2024,2024-03-23,12060,Grand Canyon,Saint Mary's,,180.0,-220.0,5.5,-5.5,,,,131.5,,,,75,66,ESPN BET,ESPN BET,grandcanyon,saintmarys,False,R64
+2024,2024-03-23,12067,Dayton,Arizona,,320.0,-425.0,8.5,-8.5,,,,148.5,,,,68,78,ESPN BET,ESPN BET,dayton,arizona,False,R32
+2024,2024-03-23,12072,Gonzaga,Kansas,,-190.0,160.0,-4.5,4.5,,,,154.5,,,,89,68,ESPN BET,ESPN BET,gonzaga,kansas,False,R32
+2024,2024-03-23,12066,Michigan St.,North Carolina,,165.0,-200.0,3.5,-3.5,,,,143.5,,,,69,85,ESPN BET,ESPN BET,michiganstate,northcarolina,False,R32
+2024,2024-03-23,12068,Washington St.,Iowa St.,,240.0,-290.0,6.5,-6.5,,,,126.5,,,,56,67,ESPN BET,ESPN BET,washingtonstate,iowastate,False,R32
+2024,2024-03-23,12073,Oakland,North Carolina St.,,215.0,-265.0,6.5,-6.5,,,,146.5,,,,73,79,ESPN BET,ESPN BET,oakland,northcarolinastate,False,R32
+2024,2024-03-24,12070,Duquesne,Illinois,,390.0,-525.0,10.5,-10.5,,,,146.5,,,,63,89,ESPN BET,ESPN BET,duquesne,illinois,False,R32
+2024,2024-03-24,12071,Oregon,Creighton,,150.0,-180.0,3.5,-3.5,,,,148.5,,,,73,86,ESPN BET,ESPN BET,oregon,creighton,False,R32
+2024,2024-03-24,12084,Colorado,Marquette,,170.0,-205.0,4.5,-4.5,,,,150.5,,,,77,81,ESPN BET,ESPN BET,colorado,marquette,False,R32
+2024,2024-03-24,12081,Utah St.,Purdue,,475.0,-700.0,11.5,-11.5,,,,150.5,,,,67,106,ESPN BET,ESPN BET,utahstate,purdue,False,R32
+2024,2024-03-24,12086,James Madison,Duke,,220.0,-270.0,6.5,-6.5,,,,147.5,,,,55,93,ESPN BET,ESPN BET,jamesmadison,duke,False,R32
+2024,2024-03-24,12085,Clemson,Baylor,,160.0,-195.0,4.5,-4.5,,,,145.5,,,,72,64,ESPN BET,ESPN BET,clemson,baylor,False,R32
+2024,2024-03-24,12087,Grand Canyon,Alabama,,180.0,-220.0,5.5,-5.5,,,,172.5,,,,61,72,ESPN BET,ESPN BET,grandcanyon,alabama,False,R32
+2024,2024-03-24,12082,Northwestern,Connecticut,,675.0,-1100.0,13.5,-13.5,,,,137.5,,,,58,75,ESPN BET,ESPN BET,northwestern,connecticut,False,R32
+2024,2024-03-25,12083,Texas A&M,Houston,,330.0,-425.0,8.5,-8.5,,,,135.5,,,,95,100,ESPN BET,ESPN BET,texasaandm,houston,False,R32
+2024,2024-03-25,12088,Yale,San Diego St.,,200.0,-240.0,5.5,-5.5,,,,132.5,,,,57,85,ESPN BET,ESPN BET,yale,sandiegostate,False,R32
+2024,2024-03-28,12113,Clemson,Arizona,,240.0,-295.0,7.5,-7.5,,,,152.5,,,,77,72,ESPN BET,ESPN BET,clemson,arizona,False,S16
+2024,2024-03-28,12111,San Diego St.,Connecticut,,540.0,-800.0,11.5,-11.5,,,,136.5,,,,52,82,ESPN BET,ESPN BET,sandiegostate,connecticut,False,S16
+2024,2024-03-29,12112,Alabama,North Carolina,,165.0,-200.0,4.5,-4.5,,,,174.5,,,,89,87,ESPN BET,ESPN BET,alabama,northcarolina,False,S16
+2024,2024-03-29,12114,Illinois,Iowa St.,,-105.0,-115.0,0.5,-0.5,,,,147.5,,,,72,69,ESPN BET,ESPN BET,illinois,iowastate,False,S16
+2024,2024-03-29,12117,North Carolina St.,Marquette,,245.0,-310.0,7.5,-7.5,,,,151.5,,,,67,58,ESPN BET,ESPN BET,northcarolinastate,marquette,False,S16
+2024,2024-03-29,12115,Gonzaga,Purdue,,160.0,-190.0,4.5,-4.5,,,,155.5,,,,68,80,ESPN BET,ESPN BET,gonzaga,purdue,False,S16
+2024,2024-03-30,12116,Duke,Houston,,160.0,-195.0,3.5,-3.5,,,,133.5,,,,54,51,ESPN BET,ESPN BET,duke,houston,False,S16
+2024,2024-03-30,12118,Creighton,Tennessee,,140.0,-170.0,3.5,-3.5,,,,146.5,,,,75,82,ESPN BET,ESPN BET,creighton,tennessee,False,S16
+2024,2024-03-30,12119,Illinois,Connecticut,,300.0,-380.0,8.5,-8.5,,,,154.5,,,,52,77,ESPN BET,ESPN BET,illinois,connecticut,False,E8
+2024,2024-03-31,12120,Clemson,Alabama,,135.0,-160.0,2.5,-2.5,,,,163.5,,,,82,89,ESPN BET,ESPN BET,clemson,alabama,False,E8
+2024,2024-03-31,12121,Tennessee,Purdue,,150.0,-175.0,3.5,-3.5,,,,148.5,,,,66,72,ESPN BET,ESPN BET,tennessee,purdue,False,E8
+2024,2024-03-31,12122,North Carolina St.,Duke,,245.0,-305.0,7.5,-7.5,,,,142.5,,,,76,64,ESPN BET,ESPN BET,northcarolinastate,duke,False,E8
+2024,2024-04-06,12126,North Carolina St.,Purdue,,295.0,-375.0,9.5,-9.5,,,,146.5,,,,50,63,ESPN BET,ESPN BET,northcarolinastate,purdue,False,F4
+2024,2024-04-07,12127,Alabama,Connecticut,,400.0,-550.0,10.5,-10.5,,,,159.5,,,,72,86,ESPN BET,ESPN BET,alabama,connecticut,False,F4
+2024,2024-04-09,12128,Purdue,Connecticut,,230.0,-285.0,6.5,-6.5,,,,142.5,,,,60,75,ESPN BET,ESPN BET,purdue,connecticut,False,Championship
+2025,2025-03-18,209492,Saint Francis,Alabama St.,,150.0,-175.0,3.5,-3.5,,,-3.5,134.5,141.5,,,68,70,ESPN BET,ESPN BET,saintfrancis,alabamastate,False,First Four
+2025,2025-03-19,209491,North Carolina,San Diego St.,,-225.0,190.0,-4.5,4.5,,,3.5,141.5,145.5,,,95,68,ESPN BET,ESPN BET,northcarolina,sandiegostate,False,First Four
+2025,2025-03-19,209493,Mount St. Mary's,American,,120.0,-140.0,2.5,-2.5,,,-1.5,127.5,133.5,,,83,72,ESPN BET,ESPN BET,mountstatemarys,american,False,First Four
+2025,2025-03-20,209573,Xavier,Texas,,-140.0,120.0,-2.5,2.5,,,3.5,151.5,149.5,,,86,80,ESPN BET,ESPN BET,xavier,texas,False,First Four
+2025,2025-03-20,209508,Creighton,Louisville,,140.0,-165.0,3.5,-3.5,,,-2.5,145.5,145.5,,,89,75,ESPN BET,ESPN BET,creighton,louisville,False,R64
+2025,2025-03-20,209500,High Point,Purdue,,280.0,-360.0,7.5,-7.5,,,-7.5,153.5,153.5,,,63,75,ESPN BET,ESPN BET,highpoint,purdue,False,R64
+2025,2025-03-20,209504,Montana,Wisconsin,,750.0,-1400.0,16.5,-16.5,,,-16.5,152.5,152.5,,,66,85,ESPN BET,ESPN BET,montana,wisconsin,False,R64
+2025,2025-03-20,209503,SIU Edwardsville,Houston,,4000.0,-100000.0,28.5,-28.5,,,-28.5,127.5,126.5,,,40,78,ESPN BET,ESPN BET,siuedwardsville,houston,False,R64
+2025,2025-03-20,209588,Alabama St.,Auburn,,3000.0,-25000.0,32.5,-32.5,,,-32.5,148.5,150.5,,,63,83,ESPN BET,ESPN BET,alabamastate,auburn,False,R64
+2025,2025-03-20,209501,McNeese St.,Clemson,,230.0,-280.0,7.5,-7.5,,,-7.5,136.5,134.5,,,69,67,ESPN BET,ESPN BET,mcneesestate,clemson,False,R64
+2025,2025-03-20,209505,VCU,BYU,,110.0,-130.0,1.5,-1.5,,,-2.5,148.5,146.5,,,71,80,ESPN BET,ESPN BET,vcu,byu,False,R64
+2025,2025-03-20,209502,Georgia,Gonzaga,,280.0,-360.0,7.5,-7.5,,,-5.5,153.5,150.5,,,68,89,ESPN BET,ESPN BET,georgia,gonzaga,False,R64
+2025,2025-03-20,209498,Wofford,Tennessee,,1100.0,-2500.0,18.5,-18.5,,,-18.5,135.5,132.5,,,62,77,ESPN BET,ESPN BET,wofford,tennessee,False,R64
+2025,2025-03-20,209495,Arkansas,Kansas,,175.0,-210.0,5.5,-5.5,,,-4.5,146.5,145.5,,,79,72,ESPN BET,ESPN BET,arkansas,kansas,False,R64
+2025,2025-03-20,209506,Yale,Texas A&M,,250.0,-300.0,7.5,-7.5,,,-6.5,141.5,140.5,,,71,80,ESPN BET,ESPN BET,yale,texasaandm,False,R64
+2025,2025-03-20,209497,Drake,Missouri,,200.0,-240.0,5.5,-5.5,,,-6.5,133.5,133.5,,,67,57,ESPN BET,ESPN BET,drake,missouri,False,R64
+2025,2025-03-21,209499,Utah St.,UCLA,,200.0,-240.0,5.5,-5.5,,,-5.5,143.5,144.5,,,47,72,ESPN BET,ESPN BET,utahstate,ucla,False,R64
+2025,2025-03-21,209494,Nebraska Omaha,St. John's,,1200.0,-3000.0,19.5,-19.5,,,-18.5,150.5,147.5,,,53,83,ESPN BET,ESPN BET,nebraskaomaha,statejohns,False,R64
+2025,2025-03-21,209507,UC San Diego,Michigan,,120.0,-140.0,1.5,-1.5,,,-2.5,144.5,142.5,,,65,68,ESPN BET,ESPN BET,ucsandiego,michigan,False,R64
+2025,2025-03-21,209496,UNC Wilmington,Texas Tech,,800.0,-1600.0,15.5,-15.5,,,-15.5,143.5,143.5,,,72,82,ESPN BET,ESPN BET,uncwilmington,texastech,False,R64
+2025,2025-03-21,209518,Baylor,Mississippi St.,,100.0,-120.0,1.5,-1.5,,,-1.5,148.5,144.5,,,75,72,ESPN BET,ESPN BET,baylor,mississippistate,False,R64
+2025,2025-03-21,209514,Robert Morris,Alabama,,1200.0,-4000.0,21.5,-21.5,,,-22.5,168.5,165.5,,,81,90,ESPN BET,ESPN BET,robertmorris,alabama,False,R64
+2025,2025-03-21,209521,Lipscomb,Iowa St.,,900.0,-1800.0,14.5,-14.5,,,-14.5,143.5,143.5,,,55,82,ESPN BET,ESPN BET,lipscomb,iowastate,False,R64
+2025,2025-03-21,209510,Colorado St.,Memphis,,-110.0,-110.0,-1.5,1.5,,,1.5,148.5,147.5,,,78,70,ESPN BET,ESPN BET,coloradostate,memphis,False,R64
+2025,2025-03-21,209617,Mount St. Mary's,Duke,,3000.0,-50000.0,32.5,-32.5,,,-32.5,141.5,140.5,,,49,93,ESPN BET,ESPN BET,mountstatemarys,duke,False,R64
+2025,2025-03-21,209515,Vanderbilt,Saint Mary's,,170.0,-200.0,4.5,-4.5,,,-3.5,135.5,136.5,,,56,59,ESPN BET,ESPN BET,vanderbilt,saintmarys,False,R64
+2025,2025-03-21,209589,North Carolina,Mississippi,,-125.0,105.0,-1.5,1.5,,,1.5,155.5,156.5,,,64,71,ESPN BET,ESPN BET,northcarolina,mississippi,False,R64
+2025,2025-03-21,209509,Grand Canyon,Maryland,,380.0,-550.0,8.5,-8.5,,,-10.5,150.5,150.5,,,49,81,ESPN BET,ESPN BET,grandcanyon,maryland,False,R64
+2025,2025-03-21,209512,Norfolk St.,Florida,,2000.0,-7500.0,28.5,-28.5,,,-28.5,154.5,153.5,,,69,95,ESPN BET,ESPN BET,norfolkstate,florida,False,R64
+2025,2025-03-21,209513,Troy,Kentucky,,475.0,-750.0,10.5,-10.5,,,-10.5,151.5,152.5,,,57,76,ESPN BET,ESPN BET,troy,kentucky,False,R64
+2025,2025-03-21,209520,New Mexico,Marquette,,170.0,-200.0,4.5,-4.5,,,-3.5,153.5,153.5,,,75,66,ESPN BET,ESPN BET,newmexico,marquette,False,R64
+2025,2025-03-21,209516,Akron,Arizona,,600.0,-1000.0,13.5,-13.5,,,-13.5,164.5,166.5,,,65,93,ESPN BET,ESPN BET,akron,arizona,False,R64
+2025,2025-03-22,209511,Oklahoma,Connecticut,,215.0,-260.0,6.5,-6.5,,,-5.5,147.5,147.5,,,59,67,ESPN BET,ESPN BET,oklahoma,connecticut,False,R64
+2025,2025-03-22,209618,Xavier,Illinois,,160.0,-190.0,4.5,-4.5,,,-3.5,162.5,160.5,,,73,86,ESPN BET,ESPN BET,xavier,illinois,False,R64
+2025,2025-03-22,209519,Bryant,Michigan St.,,1100.0,-2500.0,18.5,-18.5,,,-18.5,152.5,152.5,,,62,87,ESPN BET,ESPN BET,bryant,michiganstate,False,R64
+2025,2025-03-22,209517,Liberty,Oregon,,270.0,-340.0,7.5,-7.5,,,-6.5,137.5,139.5,,,52,81,ESPN BET,ESPN BET,liberty,oregon,False,R64
+2025,2025-03-22,209626,McNeese St.,Purdue,,215.0,-260.0,6.5,-6.5,,,-5.5,141.5,142.5,,,62,76,ESPN BET,ESPN BET,mcneesestate,purdue,False,R32
+2025,2025-03-22,209627,Arkansas,St. John's,,250.0,-315.0,7.5,-7.5,,,-6.5,146.5,144.5,,,75,66,ESPN BET,ESPN BET,arkansas,statejohns,False,R32
+2025,2025-03-22,209628,Michigan,Texas A&M,,130.0,-155.0,2.5,-2.5,,,-2.5,143.5,141.5,,,91,79,ESPN BET,ESPN BET,michigan,texasaandm,False,R32
+2025,2025-03-22,209629,Drake,Texas Tech,,275.0,-350.0,7.5,-7.5,,,-6.5,125.5,126.5,,,64,77,ESPN BET,ESPN BET,drake,texastech,False,R32
+2025,2025-03-22,209630,Creighton,Auburn,,340.0,-450.0,8.5,-8.5,,,-9.5,148.5,150.5,,,70,82,ESPN BET,ESPN BET,creighton,auburn,False,R32
+2025,2025-03-23,209631,BYU,Wisconsin,,105.0,-125.0,1.5,-1.5,,,-1.5,156.5,155.5,,,91,89,ESPN BET,ESPN BET,byu,wisconsin,False,R32
+2025,2025-03-23,209632,Gonzaga,Houston,,195.0,-230.0,5.5,-5.5,,,-5.5,141.5,139.5,,,76,81,ESPN BET,ESPN BET,gonzaga,houston,False,R32
+2025,2025-03-23,209633,UCLA,Tennessee,,195.0,-230.0,5.5,-5.5,,,-5.5,131.5,132.5,,,58,67,ESPN BET,ESPN BET,ucla,tennessee,False,R32
+2025,2025-03-23,209652,Connecticut,Florida,,360.0,-500.0,9.5,-9.5,,,-8.5,150.5,151.5,,,75,77,ESPN BET,ESPN BET,connecticut,florida,False,R32
+2025,2025-03-23,209653,Baylor,Duke,,800.0,-1600.0,12.5,-12.5,,,-12.5,145.5,143.5,,,66,89,ESPN BET,ESPN BET,baylor,duke,False,R32
+2025,2025-03-23,209655,Illinois,Kentucky,,-140.0,120.0,-2.5,2.5,,,-1.5,167.5,169.5,,,75,84,ESPN BET,ESPN BET,illinois,kentucky,False,R32
+2025,2025-03-23,209654,Saint Mary's,Alabama,,200.0,-240.0,5.5,-5.5,,,-5.5,149.5,149.5,,,66,80,ESPN BET,ESPN BET,saintmarys,alabama,False,R32
+2025,2025-03-23,209657,Colorado St.,Maryland,,290.0,-380.0,8.5,-8.5,,,-7.5,142.5,143.5,,,71,72,ESPN BET,ESPN BET,coloradostate,maryland,False,R32
+2025,2025-03-24,209656,Mississippi,Iowa St.,,195.0,-230.0,5.5,-5.5,,,-4.5,144.5,145.5,,,91,78,ESPN BET,ESPN BET,mississippi,iowastate,False,R32
+2025,2025-03-24,209658,New Mexico,Michigan St.,,240.0,-290.0,6.5,-6.5,,,-7.5,148.5,149.5,,,63,71,ESPN BET,ESPN BET,newmexico,michiganstate,False,R32
+2025,2025-03-24,209666,Oregon,Arizona,,170.0,-200.0,4.5,-4.5,,,-3.5,150.5,152.5,,,83,87,ESPN BET,ESPN BET,oregon,arizona,False,R32
+2025,2025-03-27,209696,BYU,Alabama,,,,4.5,-4.5,,,-5.5,175.5,175.5,,,88,113,ESPN BET,,byu,alabama,False,S16
+2025,2025-03-27,209697,Maryland,Florida,,,,7.5,-7.5,,,-6.5,156.5,155.5,,,71,87,ESPN BET,,maryland,florida,False,S16
+2025,2025-03-28,209698,Arizona,Duke,,,,9.5,-9.5,,,-8.5,153.5,153.5,,,93,100,ESPN BET,,arizona,duke,False,S16
+2025,2025-03-28,209668,Arkansas,Texas Tech,,,,5.5,-5.5,,,-5.5,147.5,147.5,,,83,85,ESPN BET,,arkansas,texastech,False,S16
+2025,2025-03-28,209702,Mississippi,Michigan St.,,,,3.5,-3.5,,,-3.5,144.5,143.5,,,70,73,ESPN BET,,mississippi,michiganstate,False,S16
+2025,2025-03-28,209703,Kentucky,Tennessee,,,,4.5,-4.5,,,-4.5,144.5,144.5,,,65,78,ESPN BET,,kentucky,tennessee,False,S16
+2025,2025-03-29,209671,Michigan,Auburn,,,,8.5,-8.5,,,-8.5,155.5,153.5,,,65,78,ESPN BET,,michigan,auburn,False,S16
+2025,2025-03-29,209670,Purdue,Houston,,,,8.5,-8.5,,,-7.5,133.5,132.5,,,60,62,ESPN BET,,purdue,houston,False,S16
+2025,2025-03-29,209723,Texas Tech,Florida,,,,6.5,-6.5,,,-6.5,158.5,157.5,,,79,84,ESPN BET,,texastech,florida,False,E8
+2025,2025-03-30,209724,Alabama,Duke,,,,6.5,-6.5,,,-6.5,174.5,173.5,,,65,85,ESPN BET,,alabama,duke,False,E8
+2025,2025-03-30,209727,Tennessee,Houston,,,,2.5,-2.5,,,-3.5,126.5,124.5,,,50,69,ESPN BET,,tennessee,houston,False,E8
+2025,2025-03-30,209728,Michigan St.,Auburn,,,,5.5,-5.5,,,-5.5,146.5,148.5,,,64,70,ESPN BET,,michiganstate,auburn,False,E8
+2025,2025-04-05,209731,Florida,Auburn,,,,-2.5,2.5,,,2.5,158.5,159.5,,,79,73,ESPN BET,,florida,auburn,False,F4
+2025,2025-04-06,209732,Houston,Duke,,,,4.5,-4.5,,,-4.5,136.5,135.5,,,70,67,ESPN BET,,houston,duke,False,F4
+2025,2025-04-08,209751,Florida,Houston,,,,-1.5,1.5,,,1.5,140.5,140.5,,,65,63,ESPN BET,,florida,houston,False,Championship
+2026,2026-03-17,372511,UMBC,Howard,,-120.0,100.0,1.5,-1.5,,,,143.5,,,,83,86,Draft Kings,Draft Kings,umbc,howard,False,First Four
+2026,2026-03-18,372510,Texas,North Carolina St.,,-115.0,-105.0,1.5,-1.5,,,1.5,157.5,162.5,,,68,66,Draft Kings,Draft Kings,texas,northcarolinastate,False,First Four
+2026,2026-03-18,372513,Prairie View A&M,Lehigh,,-120.0,100.0,2.5,-2.5,,,,140.5,,,,67,55,Draft Kings,Draft Kings,prairieviewaandm,lehigh,True,First Four
+2026,2026-03-19,372512,Miami OH,SMU,,-395.0,310.0,7.5,-7.5,,,7.5,161.5,165.5,,,89,79,Draft Kings,Draft Kings,miamioh,smu,True,First Four
+2026,2026-03-19,372529,TCU,Ohio St.,,136.0,-162.0,2.5,-2.5,,,-3.5,145.5,147.5,,,66,64,Draft Kings,Draft Kings,tcu,ohiostate,False,R64
+2026,2026-03-19,372520,Troy,Nebraska,,750.0,-1200.0,13.5,-13.5,,,-13.5,139.5,135.5,,,47,76,Draft Kings,Draft Kings,troy,nebraska,False,R64
+2026,2026-03-19,372526,South Florida,Louisville,,215.0,-265.0,3.5,-3.5,,,-6.5,160.5,163.5,,,79,83,Draft Kings,Draft Kings,southflorida,louisville,False,R64
+2026,2026-03-19,372523,High Point,Wisconsin,,550.0,-800.0,10.5,-10.5,,,-11.5,162.5,165.5,,,83,82,Draft Kings,Draft Kings,highpoint,wisconsin,False,R64
+2026,2026-03-19,372515,Siena,Duke,,3500.0,-20000.0,28.5,-28.5,,,,135.5,,,,65,71,Draft Kings,Draft Kings,siena,duke,False,R64
+2026,2026-03-19,372522,McNeese St.,Vanderbilt,,455.0,-625.0,12.5,-12.5,,,-11.5,148.5,149.5,,,68,78,Draft Kings,Draft Kings,mcneesestate,vanderbilt,False,R64
+2026,2026-03-19,372519,North Dakota St.,Michigan St.,,850.0,-1450.0,16.5,-16.5,,,-16.5,144.5,143.5,,,67,92,Draft Kings,Draft Kings,northdakotastate,michiganstate,False,R64
+2026,2026-03-19,372521,Hawaii,Arkansas,,850.0,-1450.0,14.5,-14.5,,,-15.5,158.5,161.5,,,78,97,Draft Kings,Draft Kings,hawaii,arkansas,False,R64
+2026,2026-03-19,372524,VCU,North Carolina,,120.0,-142.0,2.5,-2.5,,,-2.5,150.5,154.5,,,82,78,Draft Kings,Draft Kings,vcu,northcarolina,False,R64
+2026,2026-03-19,372514,Howard,Michigan,,5000.0,-100000.0,30.5,-30.5,,,-31.5,151.5,151.5,,,80,101,Draft Kings,Draft Kings,howard,michigan,False,R64
+2026,2026-03-19,372527,Texas A&M,Saint Mary's,,120.0,-142.0,2.5,-2.5,,,-2.5,149.5,148.5,,,63,50,Draft Kings,Draft Kings,texasaandm,saintmarys,False,R64
+2026,2026-03-19,372525,Texas,BYU,,136.0,-162.0,2.5,-2.5,,,-2.5,156.5,144.5,,,79,71,Draft Kings,Draft Kings,texas,byu,False,R64
+2026,2026-03-20,372517,Penn,Illinois,,3000.0,-10000.0,25.5,-25.5,,,-22.5,150.5,149.5,,,70,105,Draft Kings,Draft Kings,penn,illinois,False,R64
+2026,2026-03-20,372528,Saint Louis,Georgia,,120.0,-142.0,1.5,-1.5,,,-2.5,167.5,170.5,,,102,77,Draft Kings,Draft Kings,saintlouis,georgia,False,R64
+2026,2026-03-20,372516,Idaho,Houston,,3000.0,-10000.0,24.5,-24.5,,,-21.5,138.5,134.5,,,47,78,Draft Kings,Draft Kings,idaho,houston,False,R64
+2026,2026-03-20,372518,Kennesaw St.,Gonzaga,,1800.0,-5000.0,20.5,-20.5,,,-19.5,152.5,158.5,,,64,73,Draft Kings,Draft Kings,kennesawstate,gonzaga,False,R64
+2026,2026-03-20,372541,Santa Clara,Kentucky,,124.0,-148.0,3.5,-3.5,,,-2.5,157.5,161.5,,,84,89,Draft Kings,Draft Kings,santaclara,kentucky,False,R64
+2026,2026-03-20,372538,Akron,Texas Tech,,285.0,-360.0,6.5,-6.5,,,-8.5,154.5,155.5,,,71,91,Draft Kings,Draft Kings,akron,texastech,False,R64
+2026,2026-03-20,372530,LIU Brooklyn,Arizona,,5000.0,-100000.0,30.5,-30.5,,,-29.5,147.5,151.5,,,58,92,Draft Kings,Draft Kings,liubrooklyn,arizona,False,R64
+2026,2026-03-20,372535,Wright St.,Virginia,,1400.0,-3200.0,18.5,-18.5,,,,146.5,,,,73,82,Draft Kings,Draft Kings,wrightstate,virginia,False,R64
+2026,2026-03-20,372532,Tennessee St.,Iowa St.,,2000.0,-6500.0,25.5,-25.5,,,,147.5,,,,74,108,Draft Kings,Draft Kings,tennesseestate,iowastate,False,R64
+2026,2026-03-20,372536,Hofstra,Alabama,,525.0,-750.0,11.5,-11.5,,,-12.5,158.5,161.5,,,70,90,Draft Kings,Draft Kings,hofstra,alabama,False,R64
+2026,2026-03-20,372544,Utah St.,Villanova,,-135.0,114.0,-1.5,1.5,,,2.5,146.5,147.5,,,86,76,Draft Kings,Draft Kings,utahstate,villanova,False,R64
+2026,2026-03-20,372540,Miami OH,Tennessee,,370.0,-485.0,12.5,-12.5,,,-10.5,148.5,148.5,,,56,78,Draft Kings,Draft Kings,miamioh,tennessee,False,R64
+2026,2026-03-20,372545,Iowa,Clemson,,-142.0,120.0,-1.5,1.5,,,,131.5,,,,67,61,Draft Kings,Draft Kings,iowa,clemson,False,R64
+2026,2026-03-20,372539,Northern Iowa,St. John's,,330.0,-425.0,10.5,-10.5,,,-9.5,133.5,131.5,,,53,79,Draft Kings,Draft Kings,northerniowa,statejohns,False,R64
+2026,2026-03-20,372543,UCF,UCLA,,200.0,-245.0,5.5,-5.5,,,,151.5,,,,71,75,Draft Kings,Draft Kings,ucf,ucla,False,R64
+2026,2026-03-20,372533,Queens,Purdue,,2200.0,-8000.0,25.5,-25.5,,,-22.5,159.5,164.5,,,71,104,Draft Kings,Draft Kings,queens,purdue,False,R64
+2026,2026-03-21,372531,Prairie View A&M,Florida,,5000.0,-100000.0,35.5,-35.5,,,-33.5,155.5,156.5,,,55,114,Draft Kings,Draft Kings,prairieviewaandm,florida,False,R64
+2026,2026-03-21,372537,Cal Baptist,Kansas,,650.0,-1000.0,14.5,-14.5,,,-13.5,141.5,135.5,,,60,68,Draft Kings,Draft Kings,calbaptistate,kansas,False,R64
+2026,2026-03-21,372542,Missouri,Miami FL,,114.0,-135.0,1.5,-1.5,,,-1.5,145.5,150.5,,,66,80,Draft Kings,Draft Kings,missouri,miamifl,False,R64
+2026,2026-03-21,372534,Furman,Connecticut,,2200.0,-8000.0,21.5,-21.5,,,,135.5,,,,71,82,Draft Kings,Draft Kings,furman,connecticut,False,R64
+2026,2026-03-21,372562,Saint Louis,Michigan,,600.0,-900.0,12.5,-12.5,,,,161.5,,,,72,95,Draft Kings,Draft Kings,saintlouis,michigan,False,R32
+2026,2026-03-21,372563,Louisville,Michigan St.,,154.0,-185.0,5.5,-5.5,,,-4.5,151.5,151.5,,,69,77,Draft Kings,Draft Kings,louisville,michiganstate,False,R32
+2026,2026-03-21,372564,TCU,Duke,,500.0,-700.0,12.5,-12.5,,,-11.5,140.5,139.5,,,58,81,Draft Kings,Draft Kings,tcu,duke,False,R32
+2026,2026-03-21,372565,Texas A&M,Houston,,380.0,-500.0,10.5,-10.5,,,-9.5,142.5,141.5,,,57,88,Draft Kings,Draft Kings,texasaandm,houston,False,R32
+2026,2026-03-21,372566,Texas,Gonzaga,,190.0,-230.0,6.5,-6.5,,,-5.5,146.5,147.5,,,74,68,Draft Kings,Draft Kings,texas,gonzaga,False,R32
+2026,2026-03-22,372567,VCU,Illinois,,440.0,-600.0,11.5,-11.5,,,-11.5,150.5,151.5,,,55,76,Draft Kings,Draft Kings,vcu,illinois,False,R32
+2026,2026-03-22,372568,Vanderbilt,Nebraska,,-142.0,120.0,-2.5,2.5,,,2.5,146.5,146.5,,,72,74,Draft Kings,Draft Kings,vanderbilt,nebraska,False,R32
+2026,2026-03-22,372569,High Point,Arkansas,,500.0,-700.0,12.5,-12.5,,,-11.5,170.5,168.5,,,88,94,Draft Kings,Draft Kings,highpoint,arkansas,False,R32
+2026,2026-03-22,372578,Miami FL,Purdue,,270.0,-340.0,7.5,-7.5,,,-7.5,146.5,147.5,,,69,79,Draft Kings,Draft Kings,miamifl,purdue,False,R32
+2026,2026-03-22,372579,Kentucky,Iowa St.,,180.0,-218.0,5.5,-5.5,,,-4.5,146.5,146.5,,,63,82,Draft Kings,Draft Kings,kentucky,iowastate,False,R32
+2026,2026-03-22,372580,St. John's,Kansas,,-166.0,140.0,-3.5,3.5,,,3.5,145.5,144.5,,,67,65,Draft Kings,Draft Kings,statejohns,kansas,False,R32
+2026,2026-03-22,372581,Tennessee,Virginia,,-112.0,-108.0,-1.5,1.5,,,1.5,137.5,137.5,,,79,72,Draft Kings,Draft Kings,tennessee,virginia,False,R32
+2026,2026-03-22,372582,Iowa,Florida,,455.0,-625.0,10.5,-10.5,,,-10.5,145.5,145.5,,,73,72,Draft Kings,Draft Kings,iowa,florida,False,R32
+2026,2026-03-23,372583,Utah St.,Arizona,,550.0,-800.0,11.5,-11.5,,,-11.5,153.5,155.5,,,66,78,Draft Kings,Draft Kings,utahstate,arizona,False,R32
+2026,2026-03-23,372584,UCLA,Connecticut,,154.0,-185.0,4.5,-4.5,,,-4.5,136.5,137.5,,,57,73,Draft Kings,Draft Kings,ucla,connecticut,False,R32
+2026,2026-03-23,372585,Texas Tech,Alabama,,,,-1.5,1.5,,,1.5,164.5,165.5,,,65,90,Draft Kings,,texastech,alabama,False,R32
+2026,2026-03-26,372587,Texas,Purdue,,275.0,-345.0,8.5,-8.5,,,-7.5,145.5,149.5,,,77,79,Draft Kings,Draft Kings,texas,purdue,False,S16
+2026,2026-03-26,372594,Iowa,Nebraska,,124.0,-148.0,1.5,-1.5,,,-2.5,131.5,133.5,,,77,71,Draft Kings,Draft Kings,iowa,nebraska,False,S16
+2026,2026-03-27,372586,Illinois,Houston,,130.0,-155.0,2.5,-2.5,,,-2.5,140.5,139.5,,,65,55,Draft Kings,Draft Kings,illinois,houston,False,S16
+2026,2026-03-27,372595,Arkansas,Arizona,,300.0,-380.0,7.5,-7.5,,,-8.5,165.5,167.5,,,88,109,Draft Kings,Draft Kings,arkansas,arizona,False,S16
+2026,2026-03-27,372589,St. John's,Duke,,210.0,-258.0,6.5,-6.5,,,-6.5,141.5,141.5,,,75,80,Draft Kings,Draft Kings,statejohns,duke,False,S16
+2026,2026-03-27,372588,Alabama,Michigan,,440.0,-600.0,9.5,-9.5,,,-10.5,172.5,175.5,,,77,90,Draft Kings,Draft Kings,alabama,michigan,False,S16
+2026,2026-03-28,372596,Michigan St.,Connecticut,,110.0,-130.0,1.5,-1.5,,,-2.5,136.5,136.5,,,63,67,Draft Kings,Draft Kings,michiganstate,connecticut,False,S16
+2026,2026-03-28,372597,Tennessee,Iowa St.,,160.0,-192.0,3.5,-3.5,,,-3.5,139.5,138.5,,,76,62,Draft Kings,Draft Kings,tennessee,iowastate,False,S16
+2026,2026-03-28,372604,Iowa,Illinois,,235.0,-290.0,6.5,-6.5,,,-7.5,138.5,138.5,,,59,71,Draft Kings,Draft Kings,iowa,illinois,False,E8
+2026,2026-03-29,372605,Purdue,Arizona,,220.0,-270.0,5.5,-5.5,,,-6.5,152.5,152.5,,,64,79,Draft Kings,Draft Kings,purdue,arizona,False,E8
+2026,2026-03-29,372606,Tennessee,Michigan,,270.0,-340.0,8.5,-8.5,,,-7.5,146.5,146.5,,,62,95,Draft Kings,Draft Kings,tennessee,michigan,False,E8
+2026,2026-03-29,372607,Connecticut,Duke,,180.0,-218.0,4.5,-4.5,,,-5.5,135.5,134.5,,,73,72,Draft Kings,Draft Kings,connecticut,duke,False,E8
+2026,2026-04-04,372609,Illinois,Connecticut,,-148.0,124.0,-1.5,1.5,,,2.5,139.5,140.5,,,62,71,Draft Kings,Draft Kings,illinois,connecticut,False,F4
+2026,2026-04-05,372608,Michigan,Arizona,,100.0,-115.0,1.5,-1.5,,,-1.5,157.5,156.5,,,91,73,Draft Kings,Draft Kings,michigan,arizona,False,F4
+2026,2026-04-07,372614,Connecticut,Michigan,,260.0,-325.0,6.5,-6.5,,,-6.5,146.5,144.5,,,63,69,Draft Kings,Draft Kings,connecticut,michigan,False,Championship

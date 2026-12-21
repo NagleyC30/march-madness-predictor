@@ -302,7 +302,7 @@ def main():
     df = mm.load_data()
     all_rows, tour_years = mm.build_all_matchups(df)
     lookup = bo.load_odds_lookup()
-    odds_years = sorted(set(fo.AVAILABLE_YEARS) & set(tour_years))
+    odds_years = sorted(set(bo.odds_years()) & set(tour_years))
     print(f"Margin/ATS backtest over {odds_years}\n")
 
     print("Point-in-time (honest):")
