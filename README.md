@@ -16,7 +16,8 @@ of evidence back every number:
 And once a week you get to play against it: **Me vs BOB**.
 
 See **[BOB_PLAN.md](BOB_PLAN.md)** for the direction, the design decisions and
-the setup checklist.
+the setup checklist, and **[BOB_B.md](BOB_B.md)** for BOB-B (BOB + player
+availability inferred from box scores; scaffolded, not live yet).
 
 ## ✨ The site (5 pages)
 

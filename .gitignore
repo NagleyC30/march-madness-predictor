@@ -49,3 +49,10 @@ Thumbs.db
 
 # Claude Code per-machine settings
 .claude/settings.local.json
+
+# BOB-B box scores: past seasons are large (~1.5 MB per day fetched) and
+# reproducible (python -m bob_b.box_scores 2015 2026). The current season is
+# committed so the shadow job can run on GitHub's runners.
+data/bob_b/box/*
+!data/bob_b/box/box_2027.csv
+data/bob_b/availability_pit.csv
