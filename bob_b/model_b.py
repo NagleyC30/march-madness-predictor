@@ -40,6 +40,7 @@ OUT_DIR = os.path.join("data", "bob_b")
 MODEL_B_FILE = os.path.join(OUT_DIR, "game_model_b.joblib")
 AVAIL_FILE = os.path.join(OUT_DIR, "availability_pit.csv")
 SUMMARY_FILE = os.path.join(OUT_DIR, "backtest_summary.csv")
+GAMES_FILE = os.path.join(OUT_DIR, "backtest_games.csv")
 AVAIL_COLS = [f"{f}_DIFF" for f in av.FEATURES]
 MIN_TRAIN_SEASONS = 3
 BIG_GAP = 0.10            # |MISS_PROD_DIFF| at or above this = "availability game"
@@ -179,6 +180,10 @@ def backtest():
     pred = walk_forward(ds, features)
     summary = summarize(pred)
     summary.to_csv(SUMMARY_FILE, index=False)
+    # Per-game probabilities for the three-way comparison (bob_i/compare.py).
+    games = pred[["YEAR", "DATE", "HOME", "AWAY", "P_BOB_B", "MISS_PROD_DIFF"]].copy()
+    games[["P_BOB_B", "MISS_PROD_DIFF"]] = games[["P_BOB_B", "MISS_PROD_DIFF"]].round(4)
+    games.to_csv(GAMES_FILE, index=False)
     ship, msg = verdict(summary)
     print(summary[summary["season"] == "ALL"].to_string(index=False))
     print(msg)

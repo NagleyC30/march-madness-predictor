@@ -66,6 +66,22 @@ jobs:
           if [ "$DRY" = "true" ]; then args="$args --dry-run"; fi
           if [ "$STALE" = "true" ]; then args="$args --allow-stale"; fi
           python bob_daily.py $args
+      # Shadow systems: freeze their calls on the games BOB just froze. Each one
+      # only runs once its trained model is committed, and never touches BOB's file.
+      - name: Run BOB-I (shadow)
+        if: ${{ github.event.inputs.dry_run != 'true' && hashFiles('data/bob_i/game_model_i.joblib') != '' }}
+        env:
+          DATE: ${{ github.event.inputs.date }}
+        run: |
+          if [ -n "$DATE" ]; then python -m bob_i.shadow --date "$DATE"; else python -m bob_i.shadow; fi
+      - name: Run BOB-B (shadow)
+        if: ${{ github.event.inputs.dry_run != 'true' && hashFiles('data/bob_b/game_model_b.joblib') != '' }}
+        continue-on-error: true
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+          DATE: ${{ github.event.inputs.date }}
+        run: |
+          if [ -n "$DATE" ]; then python -m bob_b.shadow --date "$DATE"; else python -m bob_b.shadow; fi
       # Runs even when "Run BOB" failed on stale ratings: settled results still count.
       - name: Commit data
         if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' }}

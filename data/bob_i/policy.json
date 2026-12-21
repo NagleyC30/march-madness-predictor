@@ -1,0 +1,36 @@
+{
+  "lock_bits": 0.469,
+  "lock_p": 0.9,
+  "rules": {
+    "BOB": {
+      "rule": "gap",
+      "threshold": 0.15,
+      "unit": "pp"
+    },
+    "BOB-B": {
+      "rule": "gap",
+      "threshold": 0.05,
+      "unit": "pp"
+    },
+    "BOB-I": {
+      "rule": "kl",
+      "threshold": 0.02,
+      "unit": "bits"
+    }
+  },
+  "tuned_on": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "tuned_for": [
+    "BOB"
+  ],
+  "note": "Frozen thresholds for live bets. Re-run python -m bob_i.compare between seasons only."
+}
