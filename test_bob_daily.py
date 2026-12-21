@@ -112,6 +112,28 @@ def test_settle_fills_finals_and_voids():
     assert s.at["cbbd:4", "status"] == "void"
 
 
+def test_opening_and_closing_lines():
+    """Freeze keeps the 8 a.m. line + the opening spread; settle adds the close."""
+    now = datetime(2026, 12, 5, 13, 0, tzinfo=UTC)
+    morning = [{"gameId": 1, "lines": [{"provider": "DraftKings", "spread": -2.5,
+                                        "spreadOpen": -1.0, "homeMoneyline": -140,
+                                        "awayMoneyline": 120}]}]
+    store, _ = bd.freeze(bd.load_predictions(2027, path="/x.csv"), games_df(),
+                         cbbd.normalize_lines(morning), RATINGS, MODEL, FEATURES,
+                         now, "2026-12-05")
+    r = store.set_index("game_id").loc["cbbd:1"]
+    assert r.spread_home == -2.5 and r.spread_open == -1.0 and pd.isna(r.spread_close)
+    closing = [{"gameId": 1, "lines": [{"provider": "DraftKings", "spread": -4.0,
+                                        "spreadOpen": -1.0, "homeMoneyline": -190,
+                                        "awayMoneyline": 160}]}]
+    done = [raw_game(1, "2026-12-05T17:00:00Z", "Kansas", "Duke", "final", 70, 75)]
+    s, _, _ = bd.settle(store, games_df(done), cbbd.normalize_lines(closing),
+                        date(2026, 12, 6), datetime(2026, 12, 6, 13, tzinfo=UTC))
+    r = s.set_index("game_id").loc["cbbd:1"]
+    assert r.spread_home == -2.5                      # the frozen line never moves
+    assert r.spread_close == -4.0 and r.ml_home_close == -190 and r.ml_away_close == 160
+
+
 def test_settle_voids_stale_pending():
     now = datetime(2026, 12, 5, 13, 0, tzinfo=UTC)
     store, _ = _freeze(bd.load_predictions(2027, path="/x.csv"), now)

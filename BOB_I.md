@@ -67,6 +67,17 @@ and the call (EDGE / LOCK / PASS). No API calls. First freeze wins; the KL
 threshold comes from `data/bob_i/policy.json` (0.12 bits) and is re-tuned only
 between seasons.
 
+### Line value (CLV)
+
+BOB's daily file also stores the opening spread and the closing line (see
+`research/UPSET_SIGNALS.md`, section 3). `bob_i/line_value.py` turns spreads
+into P(home) with a logistic curve fitted on 2025-26 results
+(`data/bob_i/spread_curve.json`, rebuild with `python -m bob_i.line_value`) and
+grades each system on whether the line moves toward its side: average CLV in
+probability points, share of moves its way, and ATS at the reference spread.
+The page's **Line value** tab shows it against the opening line (backtest and
+live) or the 8 a.m. freeze line (live).
+
 ## Rebuild
 
 ```

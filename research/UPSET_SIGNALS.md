@@ -86,5 +86,24 @@ yet above break-even (51.5-52.9% on 130-2,372 games, roughly +/-1.5-4 pts of
 noise). Part of the move is likely the market converging on the same public
 ratings BOB uses, which an early bettor can still capture.
 
-Next: record the line at BOB's 8 a.m. freeze and at close every day, and track
-CLV live; the season adds ~4,000 games with opening lines.
+## 3. Tracked live (Dec 21, 2026)
+
+`bob_daily.py` now records three lines per game: the book's opening spread
+(`spread_open`), the line at the 8 a.m. freeze (`spread_home`, `ml_home`,
+`ml_away`, as before), and the closing line when the game settles
+(`spread_close`, `ml_home_close`, `ml_away_close`). The 840 settled 2026-27
+games were backfilled from CBBD (market data only, so no hindsight in BOB's
+numbers). The page's **Line value** tab (`bob_i/line_value.py`) tracks CLV
+against either reference line.
+
+The first live split matters:
+
+| BOB, live 2026-27 | Games | corr | Moved BOB's way | Avg CLV | ATS |
+|---|---|---|---|---|---|
+| vs the opening line, gap >= 5 pp | 326 | +0.187 | 65.0% | +1.36 pp | 51.8% |
+| vs the 8 a.m. line, gap >= 5 pp | 324 | +0.068 | 56.6% | +0.41 pp | 50.9% |
+
+Most of the move BOB anticipates has already happened by 8 a.m.: the line
+moved after the freeze in only 44% of these games (67% from the open). The
+edge, if there is one, belongs to whoever bets the opening number, usually the
+night before. Betting at BOB's freeze time captures about a third of it.

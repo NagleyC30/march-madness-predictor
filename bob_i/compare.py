@@ -128,6 +128,12 @@ def build_live(season, season_dir=SEASON_DIR, ratings_file=os.path.join(DATA_DIR
         "HOME": b["home"], "AWAY": b["away"], "NEUTRAL": b["neutral"],
         "GAME_TYPE": b["game_type"], "P_BOB": b["p_home"],
         "ML_HOME": b["ml_home"], "ML_AWAY": b["ml_away"],
+        # line movement (bob_i/line_value.py): opening spread, the 8 a.m. line
+        # BOB froze with, the closing spread, and the final margin
+        "SPREAD_OPEN": b.get("spread_open", np.nan), "SPREAD_FREEZE": b["spread_home"],
+        "SPREAD_CLOSE": b.get("spread_close", np.nan),
+        "MARGIN": pd.to_numeric(b["home_points"], errors="coerce")
+                  - pd.to_numeric(b["away_points"], errors="coerce"),
     })
     df["P_MKT"] = info.devig_home(df["ML_HOME"], df["ML_AWAY"])
     if os.path.exists(ratings_file):

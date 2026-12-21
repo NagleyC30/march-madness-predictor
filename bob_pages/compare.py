@@ -21,6 +21,7 @@ import streamlit as st
 import bob_daily as bd
 from bob_i import compare as cmp
 from bob_i import info
+from bob_i import line_value as lv
 from bob_i import policy as pol
 
 # Categorical slots 1-3 of the validated default palette, fixed per system so a
@@ -69,6 +70,11 @@ def _thresholds(mtime):
 def _ranking(mtime):
     p = os.path.join(cmp.OUT_DIR, "feature_ranking.csv")
     return pd.read_csv(p) if os.path.exists(p) else None
+
+
+@st.cache_data
+def _backtest_lines(mtime, lines_mtime):
+    return lv.attach_backtest_lines(cmp.load_backtest())
 
 
 def _mtime(p):
@@ -308,6 +314,88 @@ def _today(live, systems_live):
                "LOCK = at most 0.469 bits of uncertainty. Frozen before tip-off.")
 
 
+def _arena_lines(df, systems, live, bt_lines):
+    curve = lv.load_curve()
+    if curve is None:
+        st.info("No spread curve yet: run `python -m bob_i.line_value`.")
+        return
+    st.markdown(
+        "The closing line beats every BOB, but nobody has to bet the close. This asks "
+        "whether each system **sees where the line is going**: when it disagrees with an "
+        "earlier line, does the line move its way by tip-off? Moving your way = "
+        "**closing-line value (CLV)**, the standard test of whether a bettor is sharp.\n\n"
+        "Spreads become win probabilities with a curve fitted on 2025–26 results "
+        f"(1 point ≈ {100 * curve['b'] / 4:.1f} probability points near a pick'em).")
+    if live:
+        ref_label = st.radio("Compare against", ["Opening line", "8 a.m. line (when BOB freezes)"],
+                             horizontal=True)
+        ref = "open" if ref_label.startswith("Opening") else "freeze"
+        data = df
+    else:
+        ref = "open"
+        data = bt_lines
+        if data is not None:
+            data = data[data["YEAR"].isin(df["YEAR"].unique())]
+        st.caption("Backtest: CBBD has opening lines from the 2024–25 season on.")
+    if data is None or data.empty:
+        st.info("No games with opening and closing lines in this view.")
+        return
+    t = lv.line_value(data, systems, curve, ref)
+    if t.empty:
+        st.info("No settled games with both lines yet.")
+        return
+    st.dataframe(pd.DataFrame({
+        "System": t["system"],
+        "Disagreement ≥": t["threshold"].map(lambda x: f"{100 * x:.0f} pp"),
+        "Games": t["games"].map("{:,}".format),
+        "Line moved": t["moved"].map(lambda x: "—" if pd.isna(x) else f"{x:.0%}"),
+        "Moved system's way": t["right_way"].map(_pct),
+        "Avg CLV (prob pts)": t["clv_pts"].map(lambda x: "—" if pd.isna(x) else f"{x:+.2f}"),
+        "ATS at that line": [f"{a:.1%} ({w}-{l})" if w + l else "—"
+                             for a, w, l in zip(t["ats"], t["ats_w"], t["ats_l"])],
+        "Units at −110": t["ats_units"].map("{:+.1f}".format),
+    }), hide_index=True, width="stretch")
+    corr = t.drop_duplicates("system")
+    st.caption("Correlation between disagreement and the move: "
+               + ", ".join(f"{s} {c:+.3f}" for s, c in zip(corr["system"], corr["corr"]))
+               + f". Moved-the-system's-way counts only games where the line moved. "
+               f"ATS break-even at −110 is {lv.ATS_BREAK_EVEN:.1%}.")
+    g = lv.clv_by_gap(data, systems, curve, ref)
+    if not g.empty:
+        zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(
+            color="#8c8c8c", strokeDash=[4, 3]).encode(y="y:Q")
+        base = alt.Chart(g).encode(
+            x=alt.X("BIN:N", sort=lv.GAP_LABELS, title="Disagreement with the line (win-probability points)",
+                    axis=alt.Axis(labelAngle=0)),
+            y=alt.Y("clv_pts:Q", title="Avg CLV (probability points)"),
+            color=alt.Color("system:N", scale=_color(systems), title=None,
+                            legend=alt.Legend(orient="top")),
+            tooltip=["system", alt.Tooltip("BIN:N", title="disagreement"),
+                     alt.Tooltip("games:Q", format=","),
+                     alt.Tooltip("clv_pts:Q", format="+.2f", title="avg CLV"),
+                     alt.Tooltip("right_way:Q", format=".1%", title="moved its way")])
+        st.altair_chart(zero + base.mark_line(strokeWidth=2) + base.mark_point(filled=True, size=60),
+                        width="stretch")
+    if live:
+        w = lv.watch_list(df, systems, curve)
+        if not w.empty:
+            w = w[w["DATE"] >= date.today().isoformat()]
+        if not w.empty:
+            st.markdown("**Line watch**: upcoming games where a system disagrees with the "
+                        "8 a.m. line by 5+ win-probability points. Check back after they tip.")
+            cols = {"Game": w["AWAY"] + np.where(w["NEUTRAL"], " vs ", " at ") + w["HOME"],
+                    "Date": w["DATE"],
+                    "Open": w["SPREAD_OPEN"].map(lambda x: "—" if pd.isna(x) else f"{x:+g}"),
+                    "8 a.m.": w["SPREAD_FREEZE"].map(lambda x: f"{x:+g}"),
+                    "Line P(home)": w["P_LINE"].map(_pct)}
+            for s_ in systems:
+                cols[f"{s_} P(home)"] = w[cmp.PCOL[s_]].map(_pct)
+            st.dataframe(pd.DataFrame(cols), hide_index=True, width="stretch")
+            st.caption("Spreads are from the home side (negative = home favored).")
+    st.caption("A system can be right about the move and still lose against the spread: "
+               "CLV is evidence of an edge, not profit. Educational only.")
+
+
 def _how_it_works(thr, ranking):
     st.markdown(f"""
 **Same games, same rules.** Every arena scores only games all competing systems
@@ -417,7 +505,7 @@ def render():
     _standings(df, systems, thresholds)
 
     tabs = st.tabs(["Every game", "Locks", "Bets", "Head to head",
-                    "Is the confidence honest?", "How it works"])
+                    "Line value", "Is the confidence honest?", "How it works"])
     with tabs[0]:
         _arena_games(df, systems)
     with tabs[1]:
@@ -427,6 +515,10 @@ def render():
     with tabs[3]:
         _arena_h2h(df, systems)
     with tabs[4]:
-        _arena_honesty(df, systems)
+        _arena_lines(df, systems, mode.startswith("Live"),
+                     None if mode.startswith("Live")
+                     else _backtest_lines(_mtime(cmp.BACKTEST_OUT), _mtime(lv.LINES_OC)))
     with tabs[5]:
+        _arena_honesty(df, systems)
+    with tabs[6]:
         _how_it_works(thr, _ranking(_mtime(os.path.join(cmp.OUT_DIR, "feature_ranking.csv"))))

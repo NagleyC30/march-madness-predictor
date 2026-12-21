@@ -70,7 +70,13 @@ PRED_COLUMNS = [
     "spread_home", "total", "ml_home", "ml_away", "market_pick",
     "frozen_utc", "ratings_as_of",
     "status", "home_points", "away_points", "winner", "settled_utc",
+    # line movement: spread_home/ml_* above are the line at freeze time (~8 a.m.
+    # ET); these are the book's opening spread and the closing line (recorded
+    # when the game settles). Market data only, never a model input.
+    "spread_open", "spread_close", "ml_home_close", "ml_away_close",
 ]
+CLOSE_COLUMNS = {"spread_close": "spread_home", "ml_home_close": "ml_home",
+                 "ml_away_close": "ml_away"}
 
 
 TEXT_COLUMNS = ["game_id", "date", "tip_et", "start_utc", "home", "away", "game_type",
@@ -212,7 +218,7 @@ def freeze(store, games, lines, ratings, model, features, now, ratings_as_of):
     g = g[g["p_home"].notna()]
     if lines is not None and not lines.empty:
         g = g.merge(lines.drop(columns=["provider"]), on="game_id", how="left")
-    for c in ("spread_home", "total", "ml_home", "ml_away"):
+    for c in ("spread_home", "spread_open", "total", "ml_home", "ml_away"):
         if c not in g.columns:
             g[c] = np.nan
     ranks = rank_map(ratings)
@@ -238,6 +244,8 @@ def freeze(store, games, lines, ratings, model, features, now, ratings_as_of):
             "frozen_utc": stamp, "ratings_as_of": ratings_as_of,
             "status": "pending", "home_points": None, "away_points": None,
             "winner": None, "settled_utc": None,
+            "spread_open": r["spread_open"], "spread_close": None,
+            "ml_home_close": None, "ml_away_close": None,
         })
     new = pd.DataFrame(rows, columns=PRED_COLUMNS)
     out = new if store.empty else pd.concat([store, new], ignore_index=True)
@@ -274,6 +282,16 @@ def settle(store, games, lines, today, now):
                 date.fromisoformat(s.at[i, "date"]) < today - timedelta(days=VOID_AFTER_DAYS):
             s.at[i, "status"], s.at[i, "settled_utc"] = "void", stamp
             n_void += 1
+    if ln is not None:
+        # closing line: the book's last number for a finished game. Any final
+        # row still missing it (within the fetched window) gets it.
+        for i in s.index[(s["status"] == "final") & s["spread_close"].isna()]:
+            gid = s.at[i, "game_id"]
+            if gid in ln.index:
+                for c, src in CLOSE_COLUMNS.items():
+                    s.at[i, c] = ln.at[gid, src]
+                if pd.isna(s.at[i, "spread_open"]) and "spread_open" in ln.columns:
+                    s.at[i, "spread_open"] = ln.at[gid, "spread_open"]
     return s, n_set, n_void
 
 

@@ -238,3 +238,21 @@ def test_build_backtest_ignores_duplicate_keys(tmp_path):
     out = cmp.build_backtest(str(d))
     assert len(out) == 3
     assert out["P_BOB_B"].tolist() == [0.71, 0.41, 0.61]
+
+
+def test_line_value_clv_and_ats():
+    from bob_i import line_value as lv
+    curve = {"a": 0.0, "b": 0.16}
+    assert abs(lv.spread_prob([0.0], curve)[0] - 0.5) < 1e-9
+    assert lv.spread_prob([-5.0], curve)[0] > 0.5          # home favored
+    df = pd.DataFrame({
+        "YEAR": 2027, "DATE": "2026-12-01", "HOME": ["A", "B", "C"], "AWAY": ["X", "Y", "Z"],
+        "P_BOB": [0.80, 0.30, 0.52], "HOME_WIN": [1.0, 0.0, 1.0],
+        "SPREAD_OPEN": [-2.0, 1.0, 0.0], "SPREAD_FREEZE": [-3.0, 1.0, 0.0],
+        "SPREAD_CLOSE": [-6.0, 4.0, 0.0], "MARGIN": [10, -5, 3]})
+    t = lv.line_value(df, ["BOB"], curve, "open", thresholds=(0.05,)).iloc[0]
+    assert t["games"] == 2 and t["right_way"] == 1.0 and t["clv_pts"] > 0
+    # A: home -2 open, won by 10 -> covers. B: system likes away (+1 home), home lost by 5 -> away covers
+    assert (t["ats_w"], t["ats_l"]) == (2, 0)
+    w = lv.watch_list(df.assign(HOME_WIN=np.nan), ["BOB"], curve)
+    assert set(w["HOME"]) == {"A", "B"}

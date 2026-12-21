@@ -49,7 +49,8 @@ PROVIDER_PREF = ["consensus", "Draft Kings", "DraftKings", "ESPN Bet", "Bovada",
 GAME_COLUMNS = ["game_id", "season", "season_type", "date", "tip_et", "start_utc",
                 "neutral", "conf_game", "tournament", "status",
                 "home_cbbd", "away_cbbd", "home_points", "away_points"]
-LINE_COLUMNS = ["game_id", "spread_home", "total", "ml_home", "ml_away", "provider"]
+LINE_COLUMNS = ["game_id", "spread_home", "spread_open", "total", "ml_home", "ml_away",
+                "provider"]
 
 
 # ──────────────────────────────────────────────────────────────
@@ -206,6 +207,7 @@ def normalize_lines(raw):
         rows.append({
             "game_id": f"cbbd:{gid}",
             "spread_home": num(_g(ln, "spread")),
+            "spread_open": num(_g(ln, "spreadOpen", "spread_open")),
             "total": num(_g(ln, "overUnder", "over_under")),
             "ml_home": num(_g(ln, "homeMoneyline", "home_moneyline")),
             "ml_away": num(_g(ln, "awayMoneyline", "away_moneyline")),
