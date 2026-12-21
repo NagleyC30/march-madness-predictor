@@ -107,3 +107,26 @@ Most of the move BOB anticipates has already happened by 8 a.m.: the line
 moved after the freeze in only 44% of these games (67% from the open). The
 edge, if there is one, belongs to whoever bets the opening number, usually the
 night before. Betting at BOB's freeze time captures about a third of it.
+
+## 4. Freezing the night before (backtest, Dec 21, 2026)
+
+`research/night_freeze.py` re-scores 2025 and 2026 with ratings one day staler
+(snapshot D-2, as BOB would see them the night before; this is conservative,
+because it also misses the previous afternoon's games). Each season uses the
+same walk-forward model for both arms.
+
+| | Accuracy | Brier | CLV vs open, gap >= 5 pp | ATS at open, >= 5 pp | CLV, >= 10 pp | ATS, >= 10 pp |
+|---|---|---|---|---|---|---|
+| 8 a.m. ratings (can't bet the open) | 72.30% | 0.1792 | +0.60 pp | 50.3% (2,768) | +1.13 pp | 52.4% (987) |
+| Night-before ratings (can bet the open) | 72.31% | 0.1792 | +0.64 pp | 50.4% (2,756) | +1.18 pp | 52.1% (984) |
+
+One day of staler ratings costs nothing: the two sets of probabilities differ by
+0.42 pp on average, and accuracy, Brier and line value are the same. So a night-
+before freeze gets the opening number for free. But in the backtest the
+opening-line edge is still not a betting edge: ATS at the open is at or below
+the 52.4% break-even in both seasons. The live 2026-27 season so far is
+stronger (65% of moves BOB's way vs 52-60% in the backtest), on 326 games.
+
+Caveat: CBBD's `spreadOpen` has no timestamp. Some lines open days early, others
+the morning of the game, so "the night before" and "the open" are not exactly
+the same moment.

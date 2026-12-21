@@ -290,7 +290,7 @@ def _nearest_snapshot(date_obj, year, header, cache, max_back=7):
     return None
 
 
-def build_point_in_time_games(years, out_path=None):
+def build_point_in_time_games(years, out_path=None, lag_days=1):
     """Attach each game the ratings that existed before it, writing
     data/games_pit.csv (feature diffs + HOME_COURT + HOME_WIN). Needs
     data/games.csv and data/ratings.csv (run the main fetch first)."""
@@ -314,7 +314,9 @@ def build_point_in_time_games(years, out_path=None):
             # Barttorvik's YYYYMMDD snapshot already includes that day's games, so
             # we anchor on the DAY BEFORE — ratings reflecting results only up to
             # (not including) the game we're about to predict.
-            snap = _nearest_snapshot(date_obj - timedelta(days=1), year, header, cache)
+            # lag_days=2 = ratings as they stood the NIGHT BEFORE (the previous
+            # day's games not yet in): research/night_freeze.py
+            snap = _nearest_snapshot(date_obj - timedelta(days=lag_days), year, header, cache)
             if snap is None or g.HOME not in snap.index or g.AWAY not in snap.index:
                 unmatched += 1
                 continue
