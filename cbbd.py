@@ -81,6 +81,14 @@ class CBBDError(RuntimeError):
     pass
 
 
+def _retry_after(err, default, cap=60):
+    """Seconds the server asked us to wait (its Retry-After header), capped."""
+    try:
+        return min(max(int(err.headers.get("Retry-After")), 1), cap)
+    except (TypeError, ValueError, AttributeError):
+        return default
+
+
 def api_get(path, params, key, retries=3):
     """GET a CBBD endpoint and return parsed JSON. Clear errors on 401/429."""
     url = f"{BASE_URL}{path}?{urlencode({k: v for k, v in params.items() if v is not None})}"
@@ -95,8 +103,12 @@ def api_get(path, params, key, retries=3):
         except HTTPError as e:              # noqa: PERF203
             if e.code == 401:
                 raise CBBDError("CBBD returned 401: the API key is missing or invalid.")
-            if e.code == 429:
-                raise CBBDError("CBBD returned 429: the monthly request quota is used up.")
+            if e.code == 429:           # too many calls at once, or the month's quota
+                if attempt == retries - 1:
+                    raise CBBDError("CBBD returned 429: too many requests just now, or "
+                                    "the monthly quota is used up.")
+                time.sleep(_retry_after(e, 10 * (attempt + 1)))
+                continue
             last = e
         except URLError as e:
             last = e

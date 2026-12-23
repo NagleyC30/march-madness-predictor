@@ -120,6 +120,33 @@ def next_game_state(table):
     return table[table["date"].isna()].set_index(["season", "team"])
 
 
+def rotation(box):
+    """Every rotation player this season and what he's worth, by the same rules
+    as the features above: one row per (team, athlete_id) with name, games, mpg,
+    min_share, prod_share, games_missed (in a row, 0 = played last time) and
+    counted (is his absence in the team's MISS_* features right now?)."""
+    cols = ["team", "athlete_id", "name", "games", "mpg", "min_share", "prod_share",
+            "games_missed", "counted"]
+    rows = []
+    for team, tg in box.groupby("team", sort=False):
+        order = tg[["game_id", "date"]].drop_duplicates("game_id") \
+            .sort_values(["date", "game_id"])["game_id"].tolist()
+        idx = {g: k for k, g in enumerate(order)}
+        played = tg[tg["minutes"] > 0]
+        team_gs = played["game_score"].clip(lower=0).sum() / max(len(order), 1)
+        for aid, p in played.groupby("athlete_id", sort=False):
+            gp, mpg = len(p), p["minutes"].mean()
+            if gp < MIN_GP or mpg < MIN_MPG:
+                continue
+            missed = len(order) - 1 - max(idx[g] for g in p["game_id"])
+            gs = max(p["game_score"].sum(), 0.0) / gp
+            rows.append([team, aid, p["name"].iloc[-1], gp, round(mpg, 1),
+                         round(mpg / TEAM_MINUTES, 4),
+                         round(gs / team_gs, 4) if team_gs > 0 else 0.0,
+                         missed, 1 <= missed <= MAX_STREAK])
+    return pd.DataFrame(rows, columns=cols)
+
+
 def apply_overrides(state, overrides, box):
     """Live only: adjust next-game availability with hand-entered news.
 

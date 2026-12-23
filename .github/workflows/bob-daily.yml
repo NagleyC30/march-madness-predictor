@@ -24,6 +24,7 @@ on:
     branches: [main]
     paths: [data/ratings_as_of.json]
   schedule:
+    - cron: "10 6 * 11,12,1,2,3,4 *"      # overnight: post last night's results
     - cron: "23 9 * 11,12,1,2,3,4 *"
     - cron: "7 13 * 11,12,1,2,3,4 *"
   workflow_dispatch:
@@ -103,6 +104,14 @@ jobs:
         if: ${{ github.event.inputs.dry_run != 'true' }}
         continue-on-error: true
         run: python slate_bobs.py
+      # Logos, TV, poll ranks, team stats and the pregame archive. Never touches a
+      # pick, and each part is independent, so a failure here can't cost anything.
+      - name: Refresh the site's extras
+        if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' && github.event.inputs.date == '' }}
+        continue-on-error: true
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+        run: python site_data.py
       # Runs even when "Run BOB" failed on stale ratings: settled results still count.
       - name: Commit data
         if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' }}

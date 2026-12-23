@@ -21,15 +21,16 @@ availability inferred from box scores) and
 **[BOB_I.md](BOB_I.md)** for BOB-I (the information-theory system: mutual
 information, maximum entropy, entropy and KL selection).
 
-## ✨ The site (6 pages)
+## ✨ The site (7 pages)
 
 | Page | What it does |
 |---|---|
-| **This Season** | BOB, BOB-B and BOB-I side by side on the live season: records, today's picks, week-by-week accuracy, recent results, a team lookup (this season and the previous 3 / 5 / 10 seasons), a by-conference table and calibration. One control picks which games count: the ones all three picked, or every BOB game. |
-| **Predict** | Any two teams, any season, home or neutral (tournament games are neutral). |
-| **Me vs The BOBs** | Each Sunday, 10 games for the week. Pick blind before tip-off, then the three systems' picks are revealed. Scored automatically, against each one. |
+| **This Season** | BOB, BOB-B and BOB-I side by side on the live season: records, today's picks, who's missing, upset alerts, week-by-week accuracy, recent results, a team lookup (this season and the previous 3 / 5 / 10 seasons), a by-conference table and calibration. One control picks which games count: the ones all three picked, or every BOB game. |
+| **Predict** | Any two teams, any season, home or neutral (tournament games are neutral), plus what-if: another court, or players out. |
+| **Me vs The BOBs** | Each Sunday, 10 games for the week. Pick blind before tip-off, then the three systems' picks are revealed. Scored automatically, against each one, with streaks and badges. |
+| **Teams** | Who's hot, rating trends and a sortable table of every team's stats (CBBD data). |
 | **Track Record** | The backtest, the model study (6 algorithms, 5 training windows: why one model), and how it works. |
-| **Betting Lab** | Can the picks beat real closing lines? (Tournament study; secondary.) |
+| **Betting Lab** | Can the picks beat real closing lines? (Tournament study; secondary.) Also this season's records against the spread. |
 | **BOB vs B vs I** | BOB, BOB-B and BOB-I on identical games: every game (accuracy, Brier, bits), locks, bets, head to head and calibration by entropy. Backtest 2018–2026 and the live season. |
 
 ## ⚙️ How the live data flows
@@ -49,6 +50,8 @@ GitHub Action (bob-daily.yml: started by that push, or a backup timer; see START
   └─ bob_i/shadow.py (once its model exists) → data/season/predictions_i_2027.csv
   └─ bob_b/shadow.py (once its model exists) → data/season/predictions_b_2027.csv
   └─ slate_bobs.py → BOB-B's and BOB-I's slate picks → data/slates/bobs/
+  └─ site_data.py → logos, TV, polls, team stats, contest cards → data/live/, data/slates/cards/
+                  → pregame-feature archive for next summer → data/pregame/
   └─ commits data/ → Streamlit Cloud redeploys
 ```
 
@@ -59,10 +62,11 @@ are the only thing written at runtime (Postgres, below).
 
 | File | Purpose |
 |------|---------|
-| `app.py` | Streamlit router (6 pages). |
+| `app.py` | Streamlit router (7 pages). |
 | `bob_pages/` | One module per page (+ the study tabs and shared loaders). |
 | `bob_daily.py` | The daily job: ratings → settle → freeze → weekly slate. |
 | `cbbd.py` | CollegeBasketballData.com client + CBBD→Barttorvik team-name matcher. |
+| `site_data.py` / `site_stats.py` | The site's extras: daily data files, and upset alerts, status line, badges. Never touch a pick. |
 | `season_stats.py` | Scores the three systems' live predictions vs baselines (pure pandas). |
 | `team_stats.py` | Each system's record by team and by conference, live season + point-in-time backtest (pure pandas). |
 | `game_model.py` | **The** BOB model: gradient boosting on rating differences + home court. |

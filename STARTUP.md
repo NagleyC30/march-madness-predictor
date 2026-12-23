@@ -9,7 +9,7 @@ ones until 10:30 a.m. ET (unless a game tips within two hours).
 | Starter | When | Setup |
 |---|---|---|
 | Your PC's ratings push | Seconds after the 7 a.m. refresh | None once this is on `main` |
-| Outside timer | 8:15 and 10:35 a.m. ET, PC on or off | Below, about 10 minutes |
+| Outside timer | 8:15 and 10:35 a.m. ET, PC on or off (plus 1:30 a.m. for results) | Below, about 10 minutes |
 | GitHub's timer | Whenever it gets to it | None |
 
 If a game still tips without a pick, the run fails at the end (after saving
@@ -29,6 +29,8 @@ Paste it only into cron-job.org, never into this repository or a chat.
 - URL: `https://api.github.com/repos/NagleyC30/march-madness-predictor/actions/workflows/bob-daily.yml/dispatches`
 - Schedule: every day at 8:15 and 10:35, time zone America/New_York (two jobs
   if one can't hold both times)
+- Optional third time, 1:30 a.m.: posts last night's results overnight. It makes no
+  picks for the new day, because it waits for the morning's ratings.
 - Method: `POST`, body: `{"ref":"main"}`
 - Headers:
   - `Authorization`: `Bearer <your token>`

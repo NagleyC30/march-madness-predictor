@@ -1,0 +1,442 @@
+{
+ "cbbd:373377": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 66.8,
+   "conf_record": "",
+   "poll_rank": 8,
+   "record": "11\u20132",
+   "three_pct": 40.2,
+   "three_share": 40.9,
+   "top_scorer": "Thomas Haugh (14.8)"
+  },
+  "home": {
+   "at_rim_pct": 67.4,
+   "conf_record": "",
+   "poll_rank": 2,
+   "record": "13\u20130",
+   "three_pct": 36.2,
+   "three_share": 30.5,
+   "top_scorer": "Matas Vokietaitis (19.0)"
+  },
+  "meetings": [
+   {
+    "date": "2026-02-25",
+    "score": "84\u201371",
+    "winner": "Florida"
+   },
+   {
+    "date": "2025-01-18",
+    "score": "84\u201360",
+    "winner": "Florida"
+   },
+   {
+    "date": "1997-12-09",
+    "score": "85\u201382",
+    "winner": "Texas"
+   }
+  ],
+  "series": {
+   "away": 5,
+   "home": 4
+  },
+  "tv": "",
+  "venue": "Moody Center, Austin, TX"
+ },
+ "cbbd:376224": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 70.1,
+   "conf_record": "",
+   "poll_rank": null,
+   "record": "11\u20132",
+   "three_pct": 35.1,
+   "three_share": 38.8,
+   "top_scorer": "Ryan Moesch (13.3)"
+  },
+  "home": {
+   "at_rim_pct": 65.1,
+   "conf_record": "",
+   "poll_rank": null,
+   "record": "10\u20134",
+   "three_pct": 32.5,
+   "three_share": 38.3,
+   "top_scorer": "Sebastian Rancik (21.6)"
+  },
+  "meetings": [
+   {
+    "date": "2026-01-13",
+    "score": "94\u201386",
+    "winner": "Syracuse"
+   },
+   {
+    "date": "2025-03-11",
+    "score": "66\u201362",
+    "winner": "Syracuse"
+   },
+   {
+    "date": "2025-01-04",
+    "score": "90\u201374",
+    "winner": "Florida St."
+   }
+  ],
+  "series": {
+   "away": 12,
+   "home": 8
+  },
+  "tv": "ACC Network",
+  "venue": "Tucker Center, Tallahassee, FL"
+ },
+ "cbbd:376243": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 63.1,
+   "conf_record": "2\u20130",
+   "poll_rank": 15,
+   "record": "13\u20131",
+   "three_pct": 37.5,
+   "three_share": 37.5,
+   "top_scorer": "Alijah Arenas (20.3)"
+  },
+  "home": {
+   "at_rim_pct": 69.9,
+   "conf_record": "1\u20131",
+   "poll_rank": null,
+   "record": "8\u20136",
+   "three_pct": 37.0,
+   "three_share": 50.9,
+   "top_scorer": "Daniel Jacobsen (13.9)"
+  },
+  "meetings": [
+   {
+    "date": "2026-01-17",
+    "score": "69\u201364",
+    "winner": "Purdue"
+   },
+   {
+    "date": "2025-03-13",
+    "score": "76\u201371",
+    "winner": "Purdue"
+   },
+   {
+    "date": "2025-02-07",
+    "score": "90\u201372",
+    "winner": "Purdue"
+   }
+  ],
+  "series": {
+   "away": 2,
+   "home": 5
+  },
+  "tv": "BTN",
+  "venue": "Mackey Arena, West Lafayette, IN"
+ },
+ "cbbd:376252": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 59.9,
+   "conf_record": "1\u20130",
+   "poll_rank": null,
+   "record": "12\u20131",
+   "three_pct": 33.3,
+   "three_share": 37.6,
+   "top_scorer": "Terry Copeland Jr. (11.1)"
+  },
+  "home": {
+   "at_rim_pct": 59.8,
+   "conf_record": "0\u20131",
+   "poll_rank": null,
+   "record": "9\u20134",
+   "three_pct": 32.6,
+   "three_share": 53.1,
+   "top_scorer": "Magoon Gwath (10.6)"
+  },
+  "meetings": [
+   {
+    "date": "2026-02-18",
+    "score": "69\u201357",
+    "winner": "DePaul"
+   },
+   {
+    "date": "2026-01-24",
+    "score": "67\u201360",
+    "winner": "DePaul"
+   },
+   {
+    "date": "2025-02-02",
+    "score": "74\u201357",
+    "winner": "DePaul"
+   }
+  ],
+  "series": {
+   "away": 25,
+   "home": 13
+  },
+  "tv": "truTV",
+  "venue": "Wintrust Arena, Chicago, IL"
+ },
+ "cbbd:376257": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 66.5,
+   "conf_record": "",
+   "poll_rank": null,
+   "record": "9\u20134",
+   "three_pct": 32.4,
+   "three_share": 45.5,
+   "top_scorer": "Seth Trimble (15.7)"
+  },
+  "home": {
+   "at_rim_pct": 57.9,
+   "conf_record": "",
+   "poll_rank": null,
+   "record": "11\u20133",
+   "three_pct": 38.4,
+   "three_share": 42.2,
+   "top_scorer": "Ben Hammond (17.2)"
+  },
+  "meetings": [
+   {
+    "date": "2026-01-24",
+    "score": "85\u201371",
+    "winner": "Louisville"
+   },
+   {
+    "date": "2025-02-25",
+    "score": "71\u201366",
+    "winner": "Louisville"
+   },
+   {
+    "date": "2024-03-05",
+    "score": "80\u201364",
+    "winner": "Virginia Tech"
+   }
+  ],
+  "series": {
+   "away": 38,
+   "home": 12
+  },
+  "tv": "CW",
+  "venue": "Cassell Coliseum, Blacksburg, VA"
+ },
+ "cbbd:376304": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 63.8,
+   "conf_record": "",
+   "poll_rank": 22,
+   "record": "12\u20132",
+   "three_pct": 35.2,
+   "three_share": 42.3,
+   "top_scorer": "Miles Sadler (18.6)"
+  },
+  "home": {
+   "at_rim_pct": 64.5,
+   "conf_record": "",
+   "poll_rank": 12,
+   "record": "11\u20132",
+   "three_pct": 38.0,
+   "three_share": 36.0,
+   "top_scorer": "Tre White (17.6)"
+  },
+  "meetings": [
+   {
+    "date": "2026-11-18",
+    "score": "86\u201382",
+    "winner": "Kansas"
+   },
+   {
+    "date": "2026-01-10",
+    "score": "86\u201375",
+    "winner": "West Virginia"
+   },
+   {
+    "date": "2024-12-31",
+    "score": "62\u201361",
+    "winner": "West Virginia"
+   }
+  ],
+  "series": {
+   "away": 9,
+   "home": 22
+  },
+  "tv": "CBS",
+  "venue": "Allen Fieldhouse, Lawrence, KS"
+ },
+ "cbbd:376311": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 67.8,
+   "conf_record": "",
+   "poll_rank": 11,
+   "record": "11\u20132",
+   "three_pct": 37.7,
+   "three_share": 35.2,
+   "top_scorer": "Motiejus Krivas (21.3)"
+  },
+  "home": {
+   "at_rim_pct": 64.8,
+   "conf_record": "",
+   "poll_rank": null,
+   "record": "10\u20133",
+   "three_pct": 32.3,
+   "three_share": 35.8,
+   "top_scorer": "Tre Singleton (16.2)"
+  },
+  "meetings": [
+   {
+    "date": "2026-03-13",
+    "score": "82\u201380",
+    "winner": "Arizona"
+   },
+   {
+    "date": "2026-03-02",
+    "score": "73\u201357",
+    "winner": "Arizona"
+   },
+   {
+    "date": "2025-03-01",
+    "score": "84\u201367",
+    "winner": "Iowa St."
+   }
+  ],
+  "series": {
+   "away": 7,
+   "home": 4
+  },
+  "tv": "ESPN",
+  "venue": "Hilton Coliseum, Ames, IA"
+ },
+ "cbbd:376319": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 63.2,
+   "conf_record": "2\u20130",
+   "poll_rank": 5,
+   "record": "12\u20131",
+   "three_pct": 40.0,
+   "three_share": 38.7,
+   "top_scorer": "Jeremy Fears Jr. (16.4)"
+  },
+  "home": {
+   "at_rim_pct": 71.1,
+   "conf_record": "1\u20131",
+   "poll_rank": 20,
+   "record": "12\u20131",
+   "three_pct": 39.8,
+   "three_share": 48.2,
+   "top_scorer": "Braden Frager (19.9)"
+  },
+  "meetings": [
+   {
+    "date": "2026-01-02",
+    "score": "58\u201356",
+    "winner": "Nebraska"
+   },
+   {
+    "date": "2024-12-07",
+    "score": "89\u201352",
+    "winner": "Michigan St."
+   },
+   {
+    "date": "2023-12-10",
+    "score": "77\u201370",
+    "winner": "Nebraska"
+   }
+  ],
+  "series": {
+   "away": 24,
+   "home": 9
+  },
+  "tv": "CBS",
+  "venue": "Pinnacle Bank Arena, Lincoln, NE"
+ },
+ "cbbd:376376": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 60.5,
+   "conf_record": "1\u20131",
+   "poll_rank": null,
+   "record": "9\u20134",
+   "three_pct": 33.0,
+   "three_share": 43.1,
+   "top_scorer": "Tyler Perkins (15.2)"
+  },
+  "home": {
+   "at_rim_pct": 68.3,
+   "conf_record": "0\u20131",
+   "poll_rank": null,
+   "record": "9\u20134",
+   "three_pct": 35.5,
+   "three_share": 40.7,
+   "top_scorer": "Jaland Lowe (17.2)"
+  },
+  "meetings": [
+   {
+    "date": "2026-03-12",
+    "score": "78\u201364",
+    "winner": "Georgetown"
+   },
+   {
+    "date": "2026-02-07",
+    "score": "80\u201373",
+    "winner": "Villanova"
+   },
+   {
+    "date": "2026-01-21",
+    "score": "66\u201351",
+    "winner": "Villanova"
+   }
+  ],
+  "series": {
+   "away": 49,
+   "home": 44
+  },
+  "tv": "NBCSN",
+  "venue": "Capital One Arena, Washington, DC"
+ },
+ "cbbd:376378": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 61.8,
+   "conf_record": "",
+   "poll_rank": 21,
+   "record": "8\u20134",
+   "three_pct": 33.0,
+   "three_share": 46.3,
+   "top_scorer": "Braylon Mullins (17.2)"
+  },
+  "home": {
+   "at_rim_pct": 58.6,
+   "conf_record": "1\u20131",
+   "poll_rank": null,
+   "record": "10\u20134",
+   "three_pct": 35.3,
+   "three_share": 46.1,
+   "top_scorer": "Wes Enis (17.6)"
+  },
+  "meetings": [
+   {
+    "date": "2026-02-18",
+    "score": "91\u201384",
+    "winner": "Creighton"
+   },
+   {
+    "date": "2026-01-31",
+    "score": "85\u201358",
+    "winner": "Connecticut"
+   },
+   {
+    "date": "2025-03-14",
+    "score": "71\u201362",
+    "winner": "Creighton"
+   }
+  ],
+  "series": {
+   "away": 4,
+   "home": 10
+  },
+  "tv": "NBC",
+  "venue": "CHI Health Center Omaha, Omaha, NE"
+ }
+}

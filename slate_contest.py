@@ -15,6 +15,7 @@
 #   * After tip-off you record the winner on the card (or on Me vs Machine).
 
 import glob
+import json
 import os
 from datetime import date, datetime, time, timezone
 from zoneinfo import ZoneInfo
@@ -64,6 +65,15 @@ def load_stats(slate_id, slate_dir=None):
     if not os.path.exists(path):
         return pd.DataFrame()
     return pd.read_csv(path, keep_default_na=False)
+
+
+def load_cards(slate_id, slate_dir=None):
+    """Extra facts per contest game (site_data.py): {game_id: card}."""
+    path = os.path.join(slate_dir or SLATE_DIR, "cards", f"{slate_id}.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path) as f:
+        return json.load(f)
 
 
 def load_bobs(slates, slate_dir=None, season_dir=None):

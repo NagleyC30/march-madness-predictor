@@ -20,8 +20,11 @@ import bob_daily as bd
 import branding as brand
 import cbbd
 import season_stats as ss
+import site_stats as x
 import slate_contest as sc
 import team_stats as ts
+import update_current_season as ucs
+from bob_pages import extras
 from bob_pages.shared import fmt_pct, load_ratings
 
 SYSTEMS = list(ss.SYSTEMS)
@@ -105,8 +108,12 @@ def _today(df, today, hidden):
         st.caption("No games frozen for today (yet). The job runs around 8 a.m. ET.")
         return
     secret = t["game_id"].isin(hidden).to_numpy()
+    logos, tv = extras.logos(), extras.tv()
     view = {"Tip (ET)": t["tip_et"].fillna("TBA").replace("", "TBA"),
-            "Game": [_matchup(r) for r in t.itertuples()]}
+            "Away": t["away"].map(logos), "Home": t["home"].map(logos),
+            "Game": [f"{extras.ranked(r.away)} {'vs' if r.neutral else '@'} "
+                     f"{extras.ranked(r.home)}" for r in t.itertuples()],
+            "Watch": t["game_id"].map(tv).fillna("")}
     for s, (p_col, pick) in ss.SYSTEMS.items():
         view[s] = [PICK_FIRST if h else _pick(team, p)
                    for h, team, p in zip(secret, t[pick], t[p_col])]
@@ -116,7 +123,9 @@ def _today(df, today, hidden):
     view["BOB-I call"] = ["" if h else _call(r) for h, r in zip(secret, t.itertuples())]
     view["Line (home)"] = pd.to_numeric(t["spread_home"], errors="coerce")
     st.dataframe(pd.DataFrame(view), hide_index=True, width="stretch",
-                 column_config={"Line (home)": st.column_config.NumberColumn(format="%+.1f")})
+                 column_config={"Line (home)": st.column_config.NumberColumn(format="%+.1f"),
+                                "Away": st.column_config.ImageColumn("", width=44),
+                                "Home": st.column_config.ImageColumn("", width=44)})
     notes = ["⚡ = the three don't all pick the same team.",
              "*Lock* = BOB-I is at least 90% sure; *Bet* = its disagreement with the "
              "market clears its betting threshold."]
@@ -126,6 +135,70 @@ def _today(df, today, hidden):
     if as_of:
         notes.append(f"Ratings as of {', '.join(as_of)}.")
     st.caption(" ".join(notes))
+
+
+def _upset_alerts(df, today, hidden):
+    st.subheader("🚨 Upset alert")
+    alerts = x.upset_alerts(df[~df["game_id"].isin(hidden)])
+    now = alerts[(alerts["date"] == today.isoformat()) & alerts["won"].isna()]
+    if now.empty:
+        st.caption("No underdog stands out right now.")
+    else:
+        st.dataframe(pd.DataFrame({
+            "": now["underdog"].map(extras.logos()),
+            "Underdog": now["underdog"], "Against": now["favorite"],
+            "Betting line": now["market_prob"] * 100,
+            "Our systems": now["system_prob"] * 100,
+            "Picked to win by": [", ".join(p) or "Nobody, just closer than expected"
+                                 for p in now["pickers"]],
+        }), hide_index=True, width="stretch", column_config={
+            "": st.column_config.ImageColumn(width=44),
+            "Betting line": PCT, "Our systems": PCT})
+    r = x.alert_record(alerts)
+    text = (f"An alert is an underdog our systems give at least "
+            f"{x.ALERT_GAP * 100:.0f} percentage points more of a chance than the betting line does.")
+    if r["n"]:
+        text += (f" So far {r['won']} of {r['n']} alerts won. The betting line expected "
+                 f"about {r['market']:.0f} and our systems about {r['systems']:.0f}, so "
+                 + ("the line has been closer." if abs(r["won"] - r["market"])
+                    <= abs(r["won"] - r["systems"]) else "our systems have been closer."))
+    st.caption(text)
+
+
+@st.cache_data
+def _missing_names(path, stamp):
+    return pd.read_csv(path).reindex(columns=["game_id", "home_missing", "away_missing"])
+
+
+def _whos_out(df, today, hidden, season):
+    """The players behind BOB-B's picks, by name."""
+    path = ss.shadow_file("BOB-B", season)
+    if not os.path.exists(path):
+        return
+    t = df[(df["date"] == today.isoformat()) & ~df["game_id"].isin(hidden)
+           & df["p_home_b"].notna()]
+    names = _missing_names(path, os.path.getmtime(path))
+    players = extras.table("players")
+    if t.empty or players.empty:
+        return
+    out = x.missing_players(t.merge(names, on="game_id"), players)
+    out = out[out["share"].fillna(0) >= 0.05]
+    if out.empty:
+        return
+    st.subheader("🩹 Who's missing today")
+    st.dataframe(pd.DataFrame({
+        "": out["team"].map(extras.logos()), "Player": out["player"], "Team": out["team"],
+        "Against": out["opponent"], "Missed": out["missed"],
+        "Minutes": out["mpg"], "Production": out["share"] * 100,
+        "BOB": out["p_bob"] * 100, "BOB-B": out["p_bob_b"] * 100,
+    }), hide_index=True, width="stretch", height=min(38 + 35 * len(out), 390), column_config={
+        "": st.column_config.ImageColumn(width=44),
+        "Minutes": st.column_config.NumberColumn(format="%.1f"),
+        "Production": PCT, "BOB": PCT, "BOB-B": PCT})
+    st.caption("*Missed* = games in a row. *Production* = his share of what the team does in "
+               "the box score. *BOB* and *BOB-B* = each system's chance for his team; only "
+               "BOB-B knows he's out. These are regulars who sat out their team's latest game. BOB-B works from box scores, not injury reports: a player returning "
+               "today still shows here, and one hurt since the last game doesn't.")
 
 
 def _weekly(df):
@@ -197,7 +270,9 @@ def _team_lookup(live, history, ratings, season):
         return
     rec = ts.team_record(live, history, team, season)
     conf = ratings.loc[(ratings["YEAR"] == season) & (ratings["TEAM"] == team), "CONF"]
-    st.markdown(f"#### {team}" + (f" · {ts.conf_name(conf.iloc[0])}" if len(conf) else ""))
+    st.markdown(f"#### {extras.logo_img(team, 32)}{extras.ranked(team)}"
+                + (f" · {ts.conf_name(conf.iloc[0])}" if len(conf) else ""),
+                unsafe_allow_html=True)
 
     def cell(r, s):
         n, right = r[f"{s}_n"], r[f"{s}_right"]
@@ -303,6 +378,10 @@ def render():
             "`bob-daily` workflow installed (see `BOB_PLAN.md`).")
         return
 
+    level, text = x.status_line(df, today, ucs.read_stamp(), extras.last_run())
+    icon = {"ok": "✅", "wait": "🕗", "warn": "⚠️"}[level]
+    (st.warning if level == "warn" else st.caption)(f"{icon} {text}")
+
     finals = ss.finals(df)
     shared = ss.common_games(finals)
     scope = st.segmented_control(
@@ -323,6 +402,9 @@ def render():
 
     hidden = sc.hidden_game_ids()
     _today(df, today, hidden)
+    if not df[df["date"] == today.isoformat()].empty:
+        _whos_out(df, today, hidden, season)
+        _upset_alerts(df, today, hidden)
     if not graded.empty:
         _weekly(graded)
     if not finals.empty:

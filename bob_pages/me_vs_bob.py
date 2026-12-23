@@ -9,6 +9,7 @@
 # contest.py (Postgres in the cloud, a CSV locally).
 
 import hmac
+import html
 import os
 import time
 from datetime import date, datetime
@@ -20,7 +21,9 @@ import bob_daily as bd
 import branding as brand
 import cbbd
 import contest as ct
+import site_stats as x
 import slate_contest as sc
+from bob_pages import extras
 
 STATE_BADGE = {
     "open": "🟢 Open",
@@ -119,9 +122,10 @@ def _when(g):
 
 
 def _matchup(g):
-    if g.neutral:
-        return f"**{g.away}** vs **{g.home}** (neutral)"
-    return f"**{g.away}** @ **{g.home}**"
+    # today's poll rank only belongs on a game that hasn't been played
+    name = (lambda t: t) if g.locked else extras.ranked
+    away, home = (f"{extras.logo_img(t)}**{name(t)}**" for t in (g.away, g.home))
+    return f"{away} vs {home} (neutral)" if g.neutral else f"{away} @ {home}"
 
 
 def _fmt_rank(value, rank, fmt="{:.1f}"):
@@ -129,6 +133,35 @@ def _fmt_rank(value, rank, fmt="{:.1f}"):
     if rank in ("", None) or value in ("", None):
         return "— (no games yet)"
     return f"{fmt.format(float(value))} (#{int(rank)})"
+
+
+def _extra_block(g, card):
+    """This season's form, shooting and the history between the two teams."""
+    a, h = card["away"], card["home"]
+
+    def row(label, key, fmt="{}"):
+        va, vh = a.get(key), h.get(key)
+        if va in (None, "") and vh in (None, ""):
+            return ""
+        return f"| {label} | " + " | ".join(
+            "—" if v in (None, "") else fmt.format(v) for v in (va, vh)) + " |\n"
+    st.markdown(f"| | {g.away} | {g.home} |\n|---|---|---|\n"
+                + row("Record", "record") + row("In conference", "conf_record")
+                + row("Leading scorer", "top_scorer") + row("Shooting at the rim", "at_rim_pct", "{}%")
+                + row("Three-point shooting", "three_pct", "{}%")
+                + row("Shots taken from three", "three_share", "{}%"))
+    s, meets = card.get("series"), card.get("meetings") or []
+    if s and s["home"] + s["away"]:
+        lead = (f"{g.home} leads {s['home']}–{s['away']}" if s["home"] > s["away"] else
+                f"{g.away} leads {s['away']}–{s['home']}" if s["away"] > s["home"] else
+                f"tied {s['home']}–{s['away']}")
+        recent = "; ".join(f"{m['winner']} won {m['score']} ({m['date'][:4]})" for m in meets)
+        st.caption(f"**All-time series:** {lead}." + (f" Last meetings: {recent}." if recent else ""))
+    elif s:
+        st.caption("**All-time series:** first meeting on record.")
+    d = date.fromisoformat(card["as_of"])
+    st.caption(" ".join(filter(None, [card["venue"] and f"{card['venue']}.",
+                                      f"Updated {d:%b} {d.day}."])))
 
 
 def _stats_block(g, stats):
@@ -180,15 +213,21 @@ def _revealed(g):
     return "  \n".join(lines)
 
 
-def _game_card(g, stats):
+def _game_card(g, stats, card=None):
+    watch = extras.tv().get(g.game_id) or (card or {}).get("tv")
     with st.container(border=True):
         top, badge = st.columns([4, 2])
         lock_note = ("picks close at tip-off" if g.tip_et
                      else "picks close at 12:00 a.m. ET that day")
-        top.markdown(f"{_matchup(g)}  \n<small>{_when(g)} · {lock_note}</small>",
+        top.markdown(f"{_matchup(g)}  \n<small>{_when(g)}"
+                     + (f" · 📺 {html.escape(watch)}" if watch else "")
+                     + f" · {lock_note}</small>",
                      unsafe_allow_html=True)
         badge.markdown(f"**{STATE_BADGE[g.state]}**")
         _stats_block(g, stats)
+        if card:
+            with st.expander("Form, shooting and history"):
+                _extra_block(g, card)
 
         if g.state == "open" and not _is_owner():
             st.caption("👀 View-only. Only the owner can pick. The BOBs' picks stay "
@@ -271,6 +310,23 @@ def _scoreboard(board):
                f"({sb['void']}) count for nobody.")
 
 
+def _badges(board, market):
+    st.subheader("🎖️ Streaks and badges")
+    now, best = x.streaks(board)
+    c1, c2, _ = st.columns([1, 1, 2])
+    c1.metric("Current streak", f"{now} right")
+    c2.metric("Best streak", f"{best} right")
+    got = x.badges(board, market)
+    for col, b in zip(st.columns(len(got)), got):
+        with col.container(border=True):
+            n = b["times"]
+            st.markdown(f"<div style='padding-bottom:.8rem;{'' if n else 'opacity:.45;'}'>"
+                        f"<span style='font-size:1.8rem'>{b['icon']}</span><br>"
+                        f"<b>{b['name']}</b>{f' ×{n}' if n > 1 else ''}<br>"
+                        f"<small>{b['how']}{'' if n else ' (not yet)'}</small></div>",
+                        unsafe_allow_html=True)
+
+
 def render():
     st.title("🧑 Me vs The BOBs 🏀")
     st.markdown(
@@ -293,8 +349,10 @@ def render():
                 "`python bob_daily.py --slate`).")
         return
 
-    results = sc.results_from_predictions(
-        bd.load_predictions(int(slates["season"].max())))
+    preds = bd.load_predictions(int(slates["season"].max()))
+    results = sc.results_from_predictions(preds)
+    favorite = preds[preds["market_pick"].notna()]
+    market = dict(zip(favorite["game_id"], favorite["market_pick"]))
     bobs = sc.load_bobs(slates)
     board = sc.game_board(slates, sc.slate_picks(), drafts_df=sc.drafts(),
                           results=results, bobs=bobs)
@@ -319,6 +377,7 @@ def render():
     week = board[board.slate_id == sel].sort_values(["lock_at", "game_id"])
     snap = sc.load_stats(sel)
     stats = {(r["game_id"], r["side"]): r for r in snap.to_dict("records")}
+    cards = sc.load_cards(sel)
     n_open = int((week.state == "open").sum())
     if n_open:
         nxt = week[week.state == "open"].iloc[0]
@@ -340,10 +399,11 @@ def render():
                    "BOB used for its picks. Anything newer (an injury, last night's "
                    "game) is yours to bring.")
     for g in week.itertuples(index=False):
-        _game_card(g, stats)
+        _game_card(g, stats, cards.get(g.game_id))
 
     st.divider()
     _scoreboard(board)
+    _badges(board, market)
 
     past = board[board.state.isin(["final", "missed", "void"])]
     if not past.empty:

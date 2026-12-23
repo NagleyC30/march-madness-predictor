@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 import betting_strategies as bs
+from bob_pages import extras
 from bob_pages.shared import load_margin_model, load_results, load_strategy_lab
 
 
@@ -17,9 +18,48 @@ def _green_red(v):
     return "color: #2F9E44" if v > 0 else "color: #D6336C"
 
 
+def _against_spread():
+    """This season's record against the spread: teams that beat the line, or don't."""
+    from bob_pages.teams import ats_columns
+    t = extras.table("explorer")
+    t = ats_columns(t) if not t.empty else t
+    if t.empty or not t["ats_games"].sum():
+        st.info("No games with a betting line yet this season.")
+        return
+    floor = st.slider("At least this many games with a line", 1, int(t["ats_games"].max()),
+                      min(8, int(t["ats_games"].max())), key="ats_floor")
+    t = t[t["ats_games"] >= floor]
+    for box, title, d in zip(
+            st.columns(2), ("Beating the spread", "Falling short"),
+            (t.sort_values(["cover", "cover_margin"], ascending=False).head(15),
+             t.sort_values(["cover", "cover_margin"]).head(15))):
+        with box:
+            st.markdown(f"**{title}**")
+            st.dataframe(pd.DataFrame({
+                "": d["team"].map(extras.logos()), "Team": d["team"], "Record": d["ats"],
+                "Covered": d["cover"], "Margin": d["cover_margin"]}),
+                hide_index=True, width="stretch", column_config={
+                    "": st.column_config.ImageColumn(width=44),
+                    "Covered": st.column_config.NumberColumn(format="%.0f%%"),
+                    "Margin": st.column_config.NumberColumn(format="%+.1f")})
+    n = len(t)
+    st.caption(f"*Margin* = average points better or worse than the line. {n} teams qualify. With this many teams and so few games each, some will "
+               "have a great or awful record by luck alone, so this describes the season "
+               "so far. It isn't a reason to expect the next cover. The full list is on "
+               "**Teams**.")
+
+
 def render():
-    results = load_results()
     st.title("🎰 Betting Lab")
+    lab, spread = st.tabs(["Can BOB beat the line?", "Records against the spread"])
+    with spread:
+        _against_spread()
+    with lab:
+        _lab()
+
+
+def _lab():
+    results = load_results()
     st.markdown(
         "BOB is a good *predictor*, but a prediction only makes money if it beats "
         "the **price** the sportsbook sets. This lab settles BOB's tournament "

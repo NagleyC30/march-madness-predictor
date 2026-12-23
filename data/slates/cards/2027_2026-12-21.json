@@ -1,0 +1,134 @@
+{
+ "cbbd:376168": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 68.3,
+   "conf_record": "0\u20131",
+   "poll_rank": null,
+   "record": "9\u20134",
+   "three_pct": 35.5,
+   "three_share": 40.7,
+   "top_scorer": "Jaland Lowe (17.2)"
+  },
+  "home": {
+   "at_rim_pct": 61.8,
+   "conf_record": "",
+   "poll_rank": 21,
+   "record": "8\u20134",
+   "three_pct": 33.0,
+   "three_share": 46.3,
+   "top_scorer": "Braylon Mullins (17.2)"
+  },
+  "meetings": [
+   {
+    "date": "2026-03-13",
+    "score": "67\u201351",
+    "winner": "Connecticut"
+   },
+   {
+    "date": "2026-02-14",
+    "score": "79\u201375",
+    "winner": "Connecticut"
+   },
+   {
+    "date": "2026-01-17",
+    "score": "64\u201362",
+    "winner": "Connecticut"
+   }
+  ],
+  "series": {
+   "away": 36,
+   "home": 43
+  },
+  "tv": "NBCSN",
+  "venue": "XL Center, Hartford, CT"
+ },
+ "cbbd:376169": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 63.3,
+   "conf_record": "1\u20130",
+   "poll_rank": 14,
+   "record": "11\u20132",
+   "three_pct": 32.7,
+   "three_share": 40.9,
+   "top_scorer": "Keyshawn Hall (19.6)"
+  },
+  "home": {
+   "at_rim_pct": 59.9,
+   "conf_record": "1\u20130",
+   "poll_rank": null,
+   "record": "12\u20131",
+   "three_pct": 33.3,
+   "three_share": 37.6,
+   "top_scorer": "Terry Copeland Jr. (11.1)"
+  },
+  "meetings": [
+   {
+    "date": "2026-03-13",
+    "score": "78\u201368",
+    "winner": "St. John's"
+   },
+   {
+    "date": "2026-03-06",
+    "score": "72\u201365",
+    "winner": "St. John's"
+   },
+   {
+    "date": "2026-01-20",
+    "score": "65\u201360",
+    "winner": "St. John's"
+   }
+  ],
+  "series": {
+   "away": 60,
+   "home": 46
+  },
+  "tv": "FS1",
+  "venue": "Prudential Center, Newark, NJ"
+ },
+ "cbbd:376170": {
+  "as_of": "2026-12-23",
+  "away": {
+   "at_rim_pct": 61.8,
+   "conf_record": "1\u20130",
+   "poll_rank": null,
+   "record": "9\u20134",
+   "three_pct": 34.7,
+   "three_share": 44.3,
+   "top_scorer": "Royce Parham (13.0)"
+  },
+  "home": {
+   "at_rim_pct": 61.1,
+   "conf_record": "0\u20131",
+   "poll_rank": null,
+   "record": "8\u20135",
+   "three_pct": 34.2,
+   "three_share": 53.0,
+   "top_scorer": "Jalen Jackson (17.0)"
+  },
+  "meetings": [
+   {
+    "date": "2026-02-07",
+    "score": "70\u201355",
+    "winner": "Marquette"
+   },
+   {
+    "date": "2026-01-23",
+    "score": "87\u201376",
+    "winner": "Butler"
+   },
+   {
+    "date": "2025-01-28",
+    "score": "78\u201369",
+    "winner": "Marquette"
+   }
+  ],
+  "series": {
+   "away": 22,
+   "home": 15
+  },
+  "tv": "FS1",
+  "venue": "Hinkle Fieldhouse, Indianapolis, IN"
+ }
+}
