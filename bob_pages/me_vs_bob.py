@@ -23,7 +23,7 @@ import cbbd
 import contest as ct
 import site_stats as x
 import slate_contest as sc
-from bob_pages import extras
+from bob_pages import bracket_battle, extras
 
 STATE_BADGE = {
     "open": "🟢 Open",
@@ -334,13 +334,23 @@ def render():
         "coin flips and quality matchups (both teams good, no team twice). BOB, "
         "BOB-B and BOB-I freeze their picks. You pick the same games blind. Each game locks at "
         "**tip-off**; a game you don't pick is dropped from every record. Results "
-        "are scored automatically.")
+        "are scored automatically. In March there's a **bracket battle** too; you "
+        "can practice on last year's field now.")
 
     _owner_signin()
 
     ok, hint = ct.check_storage()
     if not ok:
         st.error("**Can't reach the picks database, so the slate is paused.**  \n" + hint)
+        return
+
+    open_now = bracket_battle.current_year() is not None
+    part = st.segmented_control("Contest", ["Weekly 10", "March bracket"],
+                                default="March bracket" if open_now else "Weekly 10",
+                                key="contest_part", required=True,
+                                label_visibility="collapsed")
+    if part == "March bracket":
+        bracket_battle.render(_is_owner())
         return
 
     slates = sc.load_slates()

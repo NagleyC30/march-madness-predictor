@@ -17,6 +17,7 @@ import re
 import pandas as pd
 import streamlit as st
 
+import bracket_contest as bc
 import mm_model as mm
 
 DATA_DIR = "data"
@@ -117,8 +118,14 @@ def play_in_table(play_in, pi_winners):
     return t
 
 
+def _still_blind(year):
+    """The year's bracket battle is open, so BOB's bracket stays hidden here too."""
+    field = bc.load_field(year)
+    return not field.empty and not bc.closed(field)
+
+
 def render():
-    brackets = available_brackets()
+    brackets = [b for b in available_brackets() if not _still_blind(b["year"])]
     if not brackets:
         st.info("No bracket yet. After Selection Sunday, add the field and run "
                 "`python predict_all_windows.py` for a preview; after the Opening "

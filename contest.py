@@ -29,6 +29,7 @@
 #   * data/contest_picks.csv otherwise (local dev / tests). On an ephemeral cloud
 #     filesystem the CSV resets on restart, so set the URL for real use.
 
+import json
 import os
 from datetime import datetime, timezone
 
@@ -150,6 +151,32 @@ _SCHEMA = [
         user_pick  TEXT NOT NULL,
         saved_utc  TIMESTAMPTZ NOT NULL DEFAULT now()
     )""",
+    # March brackets (bracket_contest.py), one per player and year. Editable until
+    # you lock it or the first round-of-64 game tips; the database refuses after.
+    """CREATE TABLE IF NOT EXISTS bracket_entries (
+        year          INTEGER NOT NULL,
+        player        TEXT NOT NULL,
+        picks         TEXT NOT NULL,
+        deadline_utc  TIMESTAMPTZ NOT NULL,
+        locked        BOOLEAN NOT NULL DEFAULT false,
+        saved_utc     TIMESTAMPTZ NOT NULL DEFAULT now(),
+        PRIMARY KEY (year, player)
+    )""",
+    """CREATE OR REPLACE FUNCTION bracket_entries_guard() RETURNS trigger AS $$
+    BEGIN
+        IF TG_OP <> 'INSERT' AND (OLD.locked OR now() >= OLD.deadline_utc) THEN
+            RAISE EXCEPTION 'this bracket is locked';
+        END IF;
+        IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;
+        IF now() >= NEW.deadline_utc THEN
+            RAISE EXCEPTION 'brackets are closed';
+        END IF;
+        NEW.saved_utc := now();
+        RETURN NEW;
+    END $$ LANGUAGE plpgsql""",
+    "DROP TRIGGER IF EXISTS bracket_entries_guard ON bracket_entries",
+    """CREATE TRIGGER bracket_entries_guard BEFORE INSERT OR UPDATE OR DELETE
+       ON bracket_entries FOR EACH ROW EXECUTE FUNCTION bracket_entries_guard()""",
 ]
 
 
@@ -472,3 +499,65 @@ def delete_draft(game_id):
     df = load_drafts()
     if (df["game_id"] == game_id).any():
         df[df["game_id"] != game_id].to_csv(_drafts_file(), index=False)
+
+
+# ── March brackets ──────────────────────────────────────────────
+
+BRACKET_COLUMNS = ["year", "player", "picks", "deadline_utc", "locked", "saved_utc"]
+OWNER = "owner"            # the only player until the family league
+
+
+def _brackets_file():
+    return os.path.join(DATA_DIR, "bracket_entries.csv")
+
+
+def _brackets_csv():
+    path = _brackets_file()
+    return pd.read_csv(path) if os.path.exists(path) else pd.DataFrame(columns=BRACKET_COLUMNS)
+
+
+def load_bracket(year, player=OWNER):
+    """{'picks': {game: slot}, 'locked': bool, 'saved_utc': str}, or None."""
+    if _use_db():
+        with _get_engine().begin() as con:
+            row = con.execute(sa.text(
+                "SELECT picks, locked, saved_utc FROM bracket_entries "
+                "WHERE year = :y AND player = :p"), {"y": int(year), "p": player}).first()
+        if row is None:
+            return None
+        picks, locked, saved = row[0], row[1], row[2].isoformat(timespec="seconds")
+    else:
+        df = _brackets_csv()
+        df = df[(df["year"] == year) & (df["player"] == player)]
+        if df.empty:
+            return None
+        picks, locked, saved = df.iloc[0][["picks", "locked", "saved_utc"]]
+    return {"picks": {int(g): int(s) for g, s in json.loads(picks).items()},
+            "locked": bool(locked), "saved_utc": str(saved)}
+
+
+def save_bracket(year, picks, deadline, lock=False, player=OWNER):
+    """Save (or lock) a bracket. Raises ValueError once it is locked or the first
+    game has tipped, whichever comes first."""
+    have = load_bracket(year, player)
+    if have and have["locked"]:
+        raise ValueError("This bracket is locked.")
+    if datetime.now(timezone.utc) >= deadline:
+        raise ValueError("Brackets closed at the first tip-off.")
+    text = json.dumps({str(g): int(s) for g, s in sorted(picks.items())})
+    if _use_db():
+        with _get_engine().begin() as con:
+            con.execute(sa.text(
+                """INSERT INTO bracket_entries (year, player, picks, deadline_utc, locked)
+                   VALUES (:y, :p, :k, :d, :l)
+                   ON CONFLICT (year, player) DO UPDATE SET picks = EXCLUDED.picks,
+                   deadline_utc = EXCLUDED.deadline_utc, locked = EXCLUDED.locked"""),
+                {"y": int(year), "p": player, "k": text, "d": deadline, "l": bool(lock)})
+        return
+    df = _brackets_csv()
+    df = df[~((df["year"] == year) & (df["player"] == player))]
+    row = pd.DataFrame([[int(year), player, text, deadline.isoformat(), bool(lock), _now()]],
+                       columns=BRACKET_COLUMNS)
+    os.makedirs(DATA_DIR, exist_ok=True)
+    (row if df.empty else pd.concat([df, row], ignore_index=True)).to_csv(
+        _brackets_file(), index=False)
