@@ -30,8 +30,13 @@ try {
     Write-Output "Origin: $(git remote get-url origin)"
     git checkout main | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "git checkout main failed (commit or stash your changes first)" }
-    git pull --ff-only | Out-Host
-    if ($LASTEXITCODE -ne 0) { throw "git pull failed" }
+    # Not --ff-only: if an earlier run committed but couldn't push, that commit is
+    # replayed on top. --autostash sets other uncommitted changes aside meanwhile.
+    git pull --rebase --autostash origin main | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        git rebase --abort 2>$null | Out-Null      # never leave a half-done rebase behind
+        throw "git pull failed"
+    }
 
     $python = Join-Path $repo "venv\Scripts\python.exe"
     if (-not (Test-Path $python)) { $python = "python" }   # no venv: use PATH python
@@ -56,13 +61,21 @@ try {
     } else {
         git commit -m "Ratings refresh (PC): $(Get-Date -Format yyyy-MM-dd)" -- data/ratings.csv data/ratings_as_of.json | Out-Host
         if ($LASTEXITCODE -ne 0) { throw "git commit failed" }
-        git push | Out-Host
-        if ($LASTEXITCODE -ne 0) {
-            # The daily Action may have pushed in between: rebase onto it once.
-            git pull --rebase | Out-Host
-            git push | Out-Host
-            if ($LASTEXITCODE -ne 0) { throw "git push failed" }
+        # The daily Action may push at the same moment, so GitHub refuses ours:
+        # put our commit on top of its commit and try again.
+        $pushed = $false
+        foreach ($n in 1..4) {
+            git push origin main | Out-Host
+            if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
+            Write-Output "Push refused (try $n of 4); catching up with GitHub..."
+            Start-Sleep -Seconds (5 * $n)
+            git pull --rebase --autostash origin main | Out-Host
+            if ($LASTEXITCODE -ne 0) {
+                git rebase --abort 2>$null | Out-Null
+                throw "git pull --rebase failed"
+            }
         }
+        if (-not $pushed) { throw "git push failed" }
         Write-Output "Ratings pushed. The BOB daily job will use them."
     }
     # Confirm origin/main really has today's stamp (whether we pushed now or earlier).
