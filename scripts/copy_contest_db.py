@@ -7,8 +7,9 @@
 # Or put the URLs in the env vars FROM_DB / TO_DB, so they stay out of your
 # shell history.
 #
-# Copies both tables: contest_picks (locked picks) and slate_drafts (saved but
-# unlocked slate picks). The target gets the same schema and guard trigger the
+# Copies contest_picks (locked picks), slate_drafts (saved but unlocked slate
+# picks) and league_members (the family league). March brackets are only counted:
+# the database refuses a bracket after its deadline, so move before or after March. The target gets the same schema and guard trigger the
 # app creates (contest._SCHEMA). It refuses to write into a target that already
 # has picks, so it can't duplicate or overwrite anything. Read-only on the source.
 
@@ -25,8 +26,9 @@ import contest  # noqa: E402
 PICK_COLS = ["id", "created_utc", "season", "team_a", "team_b", "location",
              "user_pick", "user_conf", "model_pick", "model_prob_pick",
              "ml_a", "ml_b", "status", "actual_winner", "settled_utc",
-             "slate_game_id"]
-DRAFT_COLS = ["game_id", "user_pick", "saved_utc"]
+             "slate_game_id", "player"]
+DRAFT_COLS = ["game_id", "user_pick", "saved_utc", "player"]
+MEMBER_COLS = ["id", "email", "name", "active", "added_utc"]
 
 
 def engine(url):
@@ -55,7 +57,7 @@ def main():
     with src.connect() as con:
         if not has_table(con, "contest_picks"):
             sys.exit("Source has no contest_picks table: nothing to copy.")
-        # Never alter the source; an older one may just lack slate_game_id.
+        # Never alter the source; an older one may lack slate_game_id or player.
         cols = [r[0] for r in con.execute(sa.text(
             "SELECT column_name FROM information_schema.columns "
             "WHERE table_schema='public' AND table_name='contest_picks'"))]
@@ -64,8 +66,20 @@ def main():
             f"SELECT {', '.join(pick_cols)} FROM contest_picks ORDER BY id")).mappings().all()
         drafts = []
         if has_table(con, "slate_drafts"):
+            have = {r[0] for r in con.execute(sa.text(
+                "SELECT column_name FROM information_schema.columns "
+                "WHERE table_schema='public' AND table_name='slate_drafts'"))}
+            draft_cols = [c for c in DRAFT_COLS if c in have]
             drafts = con.execute(sa.text(
-                f"SELECT {', '.join(DRAFT_COLS)} FROM slate_drafts")).mappings().all()
+                f"SELECT {', '.join(draft_cols)} FROM slate_drafts")).mappings().all()
+        members = []
+        if has_table(con, "league_members"):
+            members = con.execute(sa.text(
+                f"SELECT {', '.join(MEMBER_COLS)} FROM league_members ORDER BY id")).mappings().all()
+        if has_table(con, "bracket_entries"):
+            n = con.execute(sa.text("SELECT count(*) FROM bracket_entries")).scalar_one()
+            if n:
+                print(f"Note: {n} March brackets are NOT copied (see the top of this file).")
     print(f"Source: {len(picks)} picks "
           f"({sum(p['status'] == 'settled' for p in picks)} settled), {len(drafts)} drafts.")
 
@@ -89,8 +103,15 @@ def main():
         con.execute(sa.text("DELETE FROM slate_drafts"))
         if drafts:
             con.execute(sa.text(
-                f"INSERT INTO slate_drafts ({', '.join(DRAFT_COLS)}) "
-                f"VALUES ({', '.join(':' + c for c in DRAFT_COLS)})"), [dict(d) for d in drafts])
+                f"INSERT INTO slate_drafts ({', '.join(draft_cols)}) "
+                f"VALUES ({', '.join(':' + c for c in draft_cols)})"), [dict(d) for d in drafts])
+        if members:
+            con.execute(sa.text(
+                f"INSERT INTO league_members ({', '.join(MEMBER_COLS)}) OVERRIDING SYSTEM VALUE "
+                f"VALUES ({', '.join(':' + c for c in MEMBER_COLS)})"), [dict(m) for m in members])
+            con.execute(sa.text(
+                "SELECT setval(pg_get_serial_sequence('league_members', 'id'), "
+                "(SELECT max(id) FROM league_members))"))
 
     # Verify: same rows on both sides.
     q = f"SELECT {', '.join(pick_cols)} FROM contest_picks ORDER BY id"
@@ -99,7 +120,8 @@ def main():
         n_d = d.execute(sa.text("SELECT count(*) FROM slate_drafts")).scalar_one()
     if not same or n_d != len(drafts):
         sys.exit("VERIFY FAILED: target rows don't match the source.")
-    print(f"Copied and verified {len(picks)} picks and {len(drafts)} drafts.")
+    print(f"Copied and verified {len(picks)} picks, {len(drafts)} drafts "
+          f"and {len(members)} league members.")
 
 
 if __name__ == "__main__":

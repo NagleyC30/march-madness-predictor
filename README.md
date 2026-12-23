@@ -27,7 +27,7 @@ information, maximum entropy, entropy and KL selection).
 |---|---|
 | **This Season** | BOB, BOB-B and BOB-I side by side on the live season: records, today's picks, who's missing, upset alerts, week-by-week accuracy, recent results, a team lookup (this season and the previous 3 / 5 / 10 seasons), a by-conference table and calibration. One control picks which games count: the ones all three picked, or every BOB game. |
 | **Predict** | Any two teams, any season, home or neutral (tournament games are neutral), plus what-if: another court, or players out. |
-| **Me vs The BOBs** | Each Sunday, 10 games for the week. Pick blind before tip-off, then the three systems' picks are revealed. Scored automatically, against each one, with streaks and badges. In March, a full 63-game bracket against theirs (until Selection Sunday, practice on last year's field). |
+| **Me vs The BOBs** | Each Sunday, 10 games for the week. Pick blind before tip-off, then the three systems' picks are revealed. Scored automatically, against each one, with streaks and badges. In March, a full 63-game bracket against theirs (until Selection Sunday, practice on last year's field). Invited family members sign in with Google and play too ([LEAGUE.md](LEAGUE.md)). |
 | **Teams** | Who's hot, rating trends and a sortable table of every team's stats (CBBD data). |
 | **Track Record** | The backtest, the model study (6 algorithms, 5 training windows: why one model), and how it works. |
 | **Betting Lab** | Can the picks beat real closing lines? (Tournament study; secondary.) Also this season's records against the spread. |
@@ -74,6 +74,7 @@ are the only thing written at runtime (Postgres, below).
 | `bob_i/` | BOB-I (information theory) + the three-way comparison behind the BOB vs B vs I page. See BOB_I.md. |
 | `bob_b/` | BOB-B (player availability). See BOB_B.md. |
 | `slate.py` / `slate_bobs.py` / `slate_contest.py` / `contest.py` | Slate selection, BOB-B's and BOB-I's slate picks, contest rules, pick storage. |
+| `league.py` | The invite-only family league: who a visitor is, and the standings. |
 | `bracket_contest.py` | The March bracket battle: field, the BOBs' brackets (frozen once), results and scoring in `data/brackets/`. |
 | `fetch_data.py`, `backtest_pit.py` | Historical games + the point-in-time backtest. `backtest_pit.py` also writes `data/game_backtest_pit_games.csv` (every scored game), which feeds the past-season team and conference records. Run it on your PC (`python fetch_data.py --pit 2015 2026`, then `python backtest_pit.py`) and commit that file. |
 | `mm_model.py`, `model_bakeoff.py`, `backtest_odds.py`, `betting_strategies.py`, … | The finished tournament/betting studies behind the Track Record and Betting Lab pages. |

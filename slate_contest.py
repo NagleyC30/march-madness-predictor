@@ -160,10 +160,10 @@ def current_slate_id(slates, today=None):
 # PICKS  (stored through contest.py: Postgres, or the CSV in local dev)
 # ──────────────────────────────────────────────────────────────
 
-def slate_picks():
-    """Your contest rows that belong to slate games: game_id, pick_id,
+def slate_picks(player=ct.OWNER):
+    """One player's contest rows that belong to slate games: game_id, pick_id,
     user_pick, picked_utc, status, actual_winner."""
-    p = ct.load_picks()
+    p = ct.load_picks(player)
     p = p[p["slate_game_id"].astype(str) != ""]
     return pd.DataFrame({
         "game_id": p["slate_game_id"].values,
@@ -182,21 +182,21 @@ def _check_open(g, user_pick, at):
         raise ValueError("This game is locked — picks close at tip-off.")
 
 
-def save_draft(slate_row, user_pick, at=None):
+def save_draft(slate_row, user_pick, at=None, player=ct.OWNER):
     """Save a pick WITHOUT locking it: it can be changed, it never counts, and
     it doesn't reveal the model's pick. Lock it before tip-off to make it count."""
     _check_open(slate_row, user_pick, at)
-    ct.save_draft(slate_row["game_id"], user_pick)
+    ct.save_draft(slate_row["game_id"], user_pick, player)
 
 
-def drafts():
-    """Saved drafts: game_id, draft_pick, draft_saved_utc."""
-    d = ct.load_drafts()
+def drafts(player=ct.OWNER):
+    """One player's saved drafts: game_id, draft_pick, draft_saved_utc."""
+    d = ct.load_drafts(player)
     return d.rename(columns={"user_pick": "draft_pick", "saved_utc": "draft_saved_utc"})
 
 
-def lock_pick(slate_row, user_pick, at=None):
-    """Record your pick for one slate game, with the model's frozen pick from
+def lock_pick(slate_row, user_pick, at=None, player=ct.OWNER):
+    """Record a player's pick for one slate game, with the model's frozen pick from
     the slate. Refuses a team not in the game or a locked game; a second pick
     for the same game raises contest.AlreadyPicked. Returns the contest row id."""
     g = slate_row
@@ -205,18 +205,18 @@ def lock_pick(slate_row, user_pick, at=None):
     pick_id = ct.add_pick(int(g["season"]), g["away"], g["home"],
                           "N" if bool(g["neutral"]) else "B", user_pick,
                           g["model_pick"], float(g["model_prob_pick"]),
-                          slate_game_id=g["game_id"])
-    ct.delete_draft(g["game_id"])          # the locked pick supersedes the draft
+                          slate_game_id=g["game_id"], player=player)
+    ct.delete_draft(g["game_id"], player)          # the locked pick supersedes the draft
     return pick_id
 
 
-def lock_saved_drafts(board, at=None):
+def lock_saved_drafts(board, at=None, player=ct.OWNER):
     """Lock every open game that has a saved draft, as drafted. Returns
     (locked_count, errors)."""
     n, errors = 0, []
     for g in board[(board["state"] == "open") & board["draft_pick"].notna()].to_dict("records"):
         try:
-            lock_pick(g, g["draft_pick"], at)
+            lock_pick(g, g["draft_pick"], at, player)
             n += 1
         except ValueError as e:              # incl. contest.AlreadyPicked
             errors.append(f"{g['away']} vs {g['home']}: {e}")

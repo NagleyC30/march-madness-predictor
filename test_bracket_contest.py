@@ -197,7 +197,8 @@ def test_storage_locks(store):
 
 def _page():
     from bob_pages import bracket_battle
-    bracket_battle.render(True)
+    from league import Player
+    bracket_battle.render(Player("owner", "Owner", True), {"owner": "Owner"})
 
 
 def _buttons(app):

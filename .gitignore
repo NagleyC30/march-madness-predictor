@@ -40,6 +40,8 @@ data/betting_strategies_edgesweep.csv
 # pick/settle. Not committed (the app creates it on first use).
 data/contest_picks.csv
 data/bracket_entries.csv
+data/slate_drafts.csv
+data/league_members.csv
 .streamlit/secrets.toml
 
 # OS / editor

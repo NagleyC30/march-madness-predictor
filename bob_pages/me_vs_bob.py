@@ -11,6 +11,7 @@
 import hmac
 import html
 import os
+import re
 import time
 from datetime import date, datetime
 
@@ -21,9 +22,10 @@ import bob_daily as bd
 import branding as brand
 import cbbd
 import contest as ct
+import league as lg
 import site_stats as x
 import slate_contest as sc
-from bob_pages import bracket_battle, extras
+from bob_pages import bracket_battle, extras, league_page
 
 STATE_BADGE = {
     "open": "🟢 Open",
@@ -34,10 +36,10 @@ STATE_BADGE = {
 }
 
 
-# ── Owner gate ──────────────────────────────────────────────────
-# Anyone with the link can browse this page, but only the owner can save drafts
-# or lock picks (the picks store has no per-person identity). Set an owner
-# password as the Streamlit secret `owner_password` (or env OWNER_PASSWORD).
+# ── Who is here ──────────────────────────────────────────────────
+# Anyone with the link can browse this page, but only the owner and invited
+# family members (league.py, Google sign-in) can save drafts or lock picks. The
+# owner can also sign in with a password: set it as the Streamlit secret `owner_password` (or env OWNER_PASSWORD).
 # Fails closed: with Postgres storage and no password set, nobody can pick.
 # Local CSV dev with no password set stays open so tests and dev keep working.
 
@@ -74,11 +76,61 @@ def _is_owner():
     return bool(st.session_state.get("bob_owner"))
 
 
+def _secret(section, key=None):
+    try:
+        s = st.secrets.get(section)
+        return s if key is None else (s or {}).get(key)
+    except Exception:            # no secrets file
+        return None
+
+
+def _google_ready():
+    return bool(_secret("auth"))
+
+
+def _google_account():
+    """(email, verified) of the signed-in Google account, or (None, False)."""
+    if not _google_ready() or not st.user.get("is_logged_in"):
+        return None, False
+    return st.user.get("email"), st.user.get("email_verified")
+
+
+def _viewer(members):
+    """The Player looking at the page, or None for a visitor. Worked out again on
+    every run, so taking someone off the list works at once."""
+    if _is_owner():
+        return lg.Player(ct.OWNER, "Owner", True)
+    return lg.identify(*_google_account(), _secret("league", "owner_email"), members)
+
+
+def _signin(viewer):
+    email, _ = _google_account()
+    if email:
+        c1, c2 = st.columns([4, 1])
+        if viewer:
+            c1.caption(f"🔓 Signed in as **{x_md(viewer.name)}**. You can lock picks.")
+        else:
+            c1.warning(f"You're signed in as {x_md(email)}, which isn't on the guest list. Ask the "
+                       "owner to invite that address, or sign out and use another one.")
+        c2.button("Sign out", key="google_out", on_click=st.logout)
+        return
+    if _google_ready() and not viewer:
+        c1, c2 = st.columns([3, 1], vertical_alignment="center")
+        c1.caption("👀 View-only. Invited to the family league? Sign in to make your own picks.")
+        c2.button("Sign in with Google", key="google_in", type="primary", on_click=st.login)
+    _owner_signin()
+
+
+def x_md(text):
+    """Plain text, safe inside st.markdown even with HTML allowed."""
+    return re.sub(r"([\\`*_\[\]$:~#|])", r"\\\1", html.escape(str(text)))
+
+
 def _owner_signin():
     """Sidebar-free sign-in box; sets session_state['bob_owner']."""
     pw = _owner_password()
     if pw is None:
-        if ct.storage_backend() != "csv":
+        if ct.storage_backend() != "csv" and not _google_ready():
             st.caption("👀 View-only. Picking is turned off because no owner "
                        "password is configured.")
         return
@@ -89,7 +141,7 @@ def _owner_signin():
             st.session_state["bob_owner"] = False
             st.rerun()
         return
-    with st.expander("🔑 Owner sign-in (picking is view-only for everyone else)"):
+    with st.expander("🔑 Owner password"):
         with st.form("owner_form", clear_on_submit=True):
             entered = st.text_input("Owner password", type="password")
             if st.form_submit_button("Sign in"):
@@ -213,7 +265,19 @@ def _revealed(g):
     return "  \n".join(lines)
 
 
-def _game_card(g, stats, card=None):
+def _family(g, family):
+    """Everyone else's locked picks: a count until this game is revealed to you."""
+    others = family.get(g.game_id, [])
+    if not others:
+        return
+    if not g.reveal:
+        st.caption(f"👪 {len(others)} of the family locked this one.")
+        return
+    mark = (lambda t: "") if not g.winner else (lambda t: " ✅" if t == g.winner else " ❌")
+    st.markdown("👪 " + " · ".join(f"{x_md(n)}: **{t}**{mark(t)}" for n, t in others))
+
+
+def _game_card(g, stats, viewer, card=None, family=None):
     watch = extras.tv().get(g.game_id) or (card or {}).get("tv")
     with st.container(border=True):
         top, badge = st.columns([4, 2])
@@ -229,9 +293,9 @@ def _game_card(g, stats, card=None):
             with st.expander("Form, shooting and history"):
                 _extra_block(g, card)
 
-        if g.state == "open" and not _is_owner():
-            st.caption("👀 View-only. Only the owner can pick. The BOBs' picks stay "
-                       "hidden until the owner locks in.")
+        _family(g, family or {})
+        if g.state == "open" and not viewer:
+            st.caption("👀 View-only. The BOBs' picks stay hidden until tip-off.")
             return
         if g.state == "open":
             teams = [g.away, g.home]
@@ -243,14 +307,14 @@ def _game_card(g, stats, card=None):
             if c1.button("💾 Save draft", key=f"draft_{g.game_id}",
                          disabled=choice is None or choice == draft):
                 try:
-                    sc.save_draft(g._asdict(), choice)
+                    sc.save_draft(g._asdict(), choice, player=viewer.id)
                     st.rerun()
                 except ValueError as e:
                     st.error(str(e))
             if c2.button("🔒 Lock my pick", key=f"lock_{g.game_id}",
                          disabled=choice is None, type="primary"):
                 try:
-                    sc.lock_pick(g._asdict(), choice)
+                    sc.lock_pick(g._asdict(), choice, player=viewer.id)
                     st.rerun()
                 except ValueError as e:          # incl. contest.AlreadyPicked
                     st.error(str(e))
@@ -261,13 +325,13 @@ def _game_card(g, stats, card=None):
             return
 
         if g.state in ("picked", "final"):
-            you = f"🧑 You: **{g.user_pick}**"
+            you = f"🧑 {'You' if viewer else 'Owner'}: **{g.user_pick}**"
             if g.state == "final":
                 you += " ✅" if g.user_correct else " ❌"
             st.markdown(f"{you}  \n{_revealed(g)}", unsafe_allow_html=True)
         else:
             st.markdown(_revealed(g), unsafe_allow_html=True)
-            if g.state == "missed" and g.draft_pick:
+            if viewer and g.state == "missed" and g.draft_pick:
                 st.caption(f"You saved a draft ({g.draft_pick}) but didn't lock it, "
                            "so this game doesn't count.")
 
@@ -327,6 +391,22 @@ def _badges(board, market):
                         unsafe_allow_html=True)
 
 
+def owner_name():
+    return str(_secret("league", "owner_name") or "Owner")
+
+
+def _family_picks(viewer, members, slates):
+    """game_id -> [(name, pick)] of everyone else's locked picks."""
+    if not viewer or members.empty:
+        return {}
+    who = lg.names(members, owner_name())
+    out = {}
+    for p in lg.valid_picks(slates, ct.load_picks(None)).itertuples(index=False):
+        if p.player != viewer.id and p.player in who:
+            out.setdefault(p.game_id, []).append((who[p.player], p.user_pick))
+    return {g: sorted(v) for g, v in out.items()}
+
+
 def render():
     st.title("🧑 Me vs The BOBs 🏀")
     st.markdown(
@@ -337,20 +417,28 @@ def render():
         "are scored automatically. In March there's a **bracket battle** too; you "
         "can practice on last year's field now.")
 
-    _owner_signin()
-
     ok, hint = ct.check_storage()
     if not ok:
         st.error("**Can't reach the picks database, so the slate is paused.**  \n" + hint)
         return
 
+    members = ct.load_members()
+    viewer = _viewer(members)
+    _signin(viewer)
+
+    parts = ["Weekly 10", "March bracket"]
+    if viewer and (viewer.owner or _google_ready()):
+        parts.append("Family league")
     open_now = bracket_battle.current_year() is not None
-    part = st.segmented_control("Contest", ["Weekly 10", "March bracket"],
+    part = st.segmented_control("Contest", parts,
                                 default="March bracket" if open_now else "Weekly 10",
                                 key="contest_part", required=True,
                                 label_visibility="collapsed")
     if part == "March bracket":
-        bracket_battle.render(_is_owner())
+        bracket_battle.render(viewer, lg.names(members, owner_name()) if viewer else {})
+        return
+    if part == "Family league":
+        league_page.render(viewer, members, owner_name(), _google_ready())
         return
 
     slates = sc.load_slates()
@@ -364,12 +452,22 @@ def render():
     favorite = preds[preds["market_pick"].notna()]
     market = dict(zip(favorite["game_id"], favorite["market_pick"]))
     bobs = sc.load_bobs(slates)
-    board = sc.game_board(slates, sc.slate_picks(), drafts_df=sc.drafts(),
-                          results=results, bobs=bobs)
+
+    def load_board():
+        if viewer:
+            return sc.game_board(slates, sc.slate_picks(viewer.id), drafts_df=sc.drafts(viewer.id),
+                                 results=results, bobs=bobs)
+        # A visitor sees the owner's record, but nothing about a game before it tips:
+        # a family member who isn't signed in would learn the BOBs' picks.
+        mine = sc.slate_picks()
+        tipped = slates.loc[[sc.is_locked(d, t) for d, t in zip(slates["date"], slates["tip_et"])],
+                            "game_id"]
+        return sc.game_board(slates, mine[mine["game_id"].isin(tipped)], results=results, bobs=bobs)
+
+    board = load_board()
     try:
         if sc.sync_results(board):          # keep the picks store in step
-            board = sc.game_board(slates, sc.slate_picks(), drafts_df=sc.drafts(),
-                                  results=results, bobs=bobs)
+            board = load_board()
     except Exception:  # noqa: BLE001 — the board is right either way
         pass
     weeks = (board.drop_duplicates("slate_id")[["slate_id", "week_start"]]
@@ -394,9 +492,9 @@ def render():
         st.markdown(f"**{n_open} game{'s' if n_open != 1 else ''} still open.** "
                     f"Next lock: {_when(nxt)}.")
         drafted = week[(week.state == "open") & week.draft_pick.notna()]
-        if len(drafted) and _is_owner():
+        if len(drafted) and viewer:
             if st.button(f"🔒 Lock all saved drafts ({len(drafted)})", key="lock_drafts"):
-                n, errors = sc.lock_saved_drafts(week)
+                n, errors = sc.lock_saved_drafts(week, player=viewer.id)
                 for e in errors:
                     st.error(e)
                 if n and not errors:
@@ -408,8 +506,9 @@ def render():
         st.caption(f"Team stats are frozen as of {as_of:%a %b} {as_of.day}, the numbers "
                    "BOB used for its picks. Anything newer (an injury, last night's "
                    "game) is yours to bring.")
+    family = _family_picks(viewer, members, slates)
     for g in week.itertuples(index=False):
-        _game_card(g, stats, cards.get(g.game_id))
+        _game_card(g, stats, viewer, cards.get(g.game_id), family)
 
     st.divider()
     _scoreboard(board)

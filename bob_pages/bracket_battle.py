@@ -189,23 +189,34 @@ def _tools(key, picks, field):
               on_click=_clear, args=(key,))
 
 
+def _family(year, viewer, names, shut):
+    """The other players' brackets: locked ones, or every saved one once closed."""
+    if not viewer or len(names) < 2:
+        return {}
+    return {names[p]: bc.clean(e["picks"]) for p, e in ct.load_brackets(year).items()
+            if p != viewer.id and p in names and (shut or e["locked"])}
+
+
 @st.fragment
-def _live(field, can_pick):
+def _live(field, viewer, names):
     year = int(field.attrs["year"])
     closes, shut = bc.deadline(field), bc.closed(field)
-    entry = ct.load_bracket(year)
+    # a visitor sees the owner's bracket, and only once everyone's is closed
+    entry = ct.load_bracket(year, viewer.id if viewer else ct.OWNER) if viewer or shut else None
+    you = "You" if viewer else "Owner"
     saved = bc.clean(entry["picks"]) if entry else {}
     results = bc.load_results(year)
     if shut or (entry and entry["locked"]):
-        brackets = {**({"You": saved} if saved else {}), **_bobs(year)}
+        brackets = {**({you: saved} if saved else {}), **_family(year, viewer, names, shut),
+                    **_bobs(year)}
         if not shut:
             st.success(f"🔒 Your bracket is locked. Games start {_clock(closes)}.")
         elif not saved:
-            st.caption("No bracket was saved before the first tip, so this is the BOBs only.")
+            st.caption(f"{you} didn't save a bracket before the first tip.")
         if len(brackets) > bool(saved):
             _table(brackets, results, field)
             _differences(brackets, results, field)
-        else:
+        if not _bobs(year):
             st.caption("The BOBs fill in theirs once the Opening Round is over, just before "
                        "the round of 64.")
         if brackets:
@@ -216,8 +227,8 @@ def _live(field, can_pick):
     st.markdown(f"Brackets close **{_clock(closes)}**, when the first game tips. Your last "
                 "saved bracket is the one that counts, even if you never press lock. The BOBs' "
                 "brackets appear once you lock yours.")
-    if not can_pick:
-        st.caption("👀 View-only. Sign in as the owner above to fill in a bracket.")
+    if not viewer:
+        st.caption("👀 View-only. Sign in above to fill in your own bracket.")
         return
     key = f"bracket_{year}"
     if key not in st.session_state:
@@ -231,7 +242,7 @@ def _live(field, can_pick):
                      help="Final: a locked bracket can't be changed. Pick all 63 games first.")
     if save or lock:
         try:
-            ct.save_bracket(year, picks, closes, lock=lock)
+            ct.save_bracket(year, picks, closes, lock=lock, player=viewer.id)
         except ValueError as e:
             st.error(str(e))
         except Exception:  # noqa: BLE001 — the database refused or is unreachable
@@ -254,7 +265,8 @@ def current_year():
     return year if year in bc.years() else None
 
 
-def render(can_pick):
+def render(viewer, names):
+    """``viewer`` is a league.Player or None; ``names`` maps player ids to names."""
     year = current_year()
     practice = year is None
     years = bc.years()
@@ -267,4 +279,4 @@ def render(can_pick):
     if practice:
         _practice(field)
     else:
-        _live(field, can_pick)
+        _live(field, viewer, names)
