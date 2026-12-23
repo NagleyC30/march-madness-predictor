@@ -1,0 +1,7 @@
+subset,new,against,brier_gain,lo,hi
+all,BOB-I + missing players,BOB-I recalibrated (control),0.0003909,0.0001960,0.0005968
+all,BOB-I + missing players,BOB-I,0.0003706,0.0001649,0.0005929
+all,BOB-I + missing players,BOB-B,0.0013211,0.0008343,0.0017826
+players missing,BOB-I + missing players,BOB-I recalibrated (control),0.0011850,0.0005215,0.0017984
+players missing,BOB-I + missing players,BOB-I,0.0012911,0.0006096,0.0019124
+players missing,BOB-I + missing players,BOB-B,0.0011272,0.0002251,0.0019816

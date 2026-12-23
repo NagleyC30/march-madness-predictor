@@ -78,6 +78,34 @@ probability points, share of moves its way, and ATS at the reference spread.
 The page's **Line value** tab shows it against the opening line (backtest and
 live) or the 8 a.m. freeze line (live).
 
+## Experiment: BOB-I + missing players (2026-12-23, not live)
+
+`bob_i/avail.py` gives BOB-I the four missing-player columns that define BOB-B.
+Each season's correction is fitted only on BOB-I's walk-forward forecasts from
+earlier seasons: `logit(p) = a + b·logit(P_BOB_I) + c·availability`. A control
+gets the same refit without the player columns, so a gain over it comes from the
+players, not from recalibration.
+
+36,179 games, 2020-2026:
+
+| | Accuracy | Brier | Brier when a rotation player was out (10,983 games) |
+|---|---|---|---|
+| BOB-I | 72.09% | 0.18083 | 0.18596 |
+| Control (refit, no players) | 72.08% | 0.18085 | 0.18586 |
+| **BOB-I + missing players** | **72.26%** | **0.18046** | **0.18467** |
+| BOB-B | 72.22% | 0.18178 | 0.18580 |
+
+The Brier gain over BOB-I is +0.00037 (95% CI 0.00017 to 0.00059), and +0.00129
+(0.00061 to 0.00191) when someone was out. Real, but small: about one extra
+correct pick per 600 games. It was tied or better in all seven seasons.
+
+Two limits. This is a correction on top of BOB-I's forecasts, not a refit with
+the player columns in its feature pool (that needs `games_pit.csv`, rebuilt on a
+machine Barttorvik doesn't block). And BOB-I's live picks don't use it: switching
+mid-season would mix two models in one record.
+
+Rerun: `python -m bob_i.avail` (about 30 seconds, no API calls).
+
 ## Rebuild
 
 ```
