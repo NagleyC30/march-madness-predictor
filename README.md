@@ -40,7 +40,7 @@ Your PC (scheduled task, 7 a.m.)
        └─ pushes data/ratings.csv + data/ratings_as_of.json
           (Barttorvik blocks GitHub's servers, so the ratings come from here)
 
-GitHub Action (bob-daily.yml, ~8 a.m. ET, Nov–Apr)
+GitHub Action (bob-daily.yml: started by that push, or a backup timer; see STARTUP.md)
   └─ bob_daily.py
        ├─ ratings from data/ratings.csv → refuses to freeze if > 3 days old
        ├─ CBBD API /games, /lines      → schedule, finals, betting lines

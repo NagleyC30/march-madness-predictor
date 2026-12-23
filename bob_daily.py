@@ -43,7 +43,7 @@
 
 import argparse
 import os
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 
 import numpy as np
 import pandas as pd
@@ -57,6 +57,10 @@ SEASON_DIR = os.path.join(gm.DATA_DIR, "season")
 SLATE_DIR = os.path.join(gm.DATA_DIR, "slates")
 UNMATCHED_FILE = os.path.join(SEASON_DIR, "unmatched_teams.csv")
 SETTLE_LOOKBACK_DAYS = 10        # how far back to look for late finals
+# Before this time (ET), a run that only has an older day's ratings waits for the
+# PC's morning refresh instead of freezing, unless a game tips within HOLD_TIP_HOURS.
+HOLD_UNTIL_ET = time(10, 30)
+HOLD_TIP_HOURS = 2
 VOID_AFTER_DAYS = 3              # a game still unplayed this long after its date is void
 # Ratings older than this are too stale to predict from: the job still settles
 # finished games but freezes nothing (and the run fails, so it's noticed). A
@@ -146,6 +150,38 @@ def ratings_age_days(as_of, today):
         return (today - date.fromisoformat(str(as_of))).days
     except ValueError:
         return None
+
+
+def waiting_for_ratings(age, now):
+    """True while it's still worth waiting for this morning's ratings: the ones
+    on hand are from an earlier day and it isn't HOLD_UNTIL_ET yet. Runs can
+    start at any hour (GitHub's timer is often hours late), and a pick frozen
+    on old ratings can't be improved when the new ones land."""
+    return bool(age) and age > 0 and now.astimezone(cbbd.ET).time() < HOLD_UNTIL_ET
+
+
+def tips_soon(start_utc, now):
+    return datetime.fromisoformat(start_utc) - now <= timedelta(hours=HOLD_TIP_HOURS)
+
+
+def missed_games(store, games, today, now):
+    """Today's D1 games that tipped without a frozen pick."""
+    g = games[(games["date"] == today.isoformat()) & games["home"].notna()
+              & games["away"].notna() & ~games["game_id"].isin(set(store["game_id"]))]
+    return [f"{r['away']} @ {r['home']}" for r in g.to_dict("records")
+            if datetime.fromisoformat(r["start_utc"]) <= now and not cbbd.is_void(r)]
+
+
+def report_missed(missed):
+    """Tell the log, and the workflow (its last step fails the run, so GitHub
+    emails the owner)."""
+    if missed:
+        print(f"  MISSED: {len(missed)} games tipped before any run froze them: "
+              + ", ".join(missed), flush=True)
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a") as f:
+            f.write(f"missed={len(missed)}\n")
 
 
 def refresh_ratings_file(ratings, season, features):
@@ -437,7 +473,8 @@ def run(today=None, slate=None, dry_run=False, allow_stale=False):
     too stale to freeze anything (finished games are still settled)."""
     now = datetime.now(timezone.utc)
     today = today or now.astimezone(cbbd.ET).date()
-    if today != now.astimezone(cbbd.ET).date():
+    backdated = today != now.astimezone(cbbd.ET).date()
+    if backdated:
         # back-dated run: treat "now" as 6 a.m. ET that day
         now = datetime.combine(today, datetime.min.time(), tzinfo=cbbd.ET) \
             .replace(hour=6).astimezone(timezone.utc)
@@ -478,9 +515,16 @@ def run(today=None, slate=None, dry_run=False, allow_stale=False):
 
     store, n_set, n_void = settle(store, games, lines, today, now)
     n_new = 0
+    hold = not (stale or backdated or allow_stale) and waiting_for_ratings(age, now)
+    todays = games[games["date"] == today.isoformat()]
+    if hold:
+        todays = todays[[tips_soon(s, now) for s in todays["start_utc"]]]
+        print(f"  waiting for today's ratings: until {HOLD_UNTIL_ET:%H:%M} ET, only "
+              f"games within {HOLD_TIP_HOURS} hours of tip-off are frozen", flush=True)
     if not stale:
-        store, n_new = freeze(store, games[games["date"] == today.isoformat()], lines,
-                              ratings, model, features, now, as_of)
+        store, n_new = freeze(store, todays, lines, ratings, model, features, now, as_of)
+    if not backdated:
+        report_missed(missed_games(store, games, today, now))
     print(f"  settled {n_set}, voided {n_void}, froze {n_new} new predictions "
           f"({len(store)} this season)", flush=True)
     if matcher.unmatched:
@@ -502,7 +546,7 @@ def run(today=None, slate=None, dry_run=False, allow_stale=False):
               "the PC) and push, then re-run. Settled games were still saved.",
               flush=True)
         return store, False
-    if slate:
+    if slate and not hold:
         build_weekly_slate(key, today, ratings, raw, matcher, model, meta, as_of,
                            now, dry_run=dry_run)
     return store, True

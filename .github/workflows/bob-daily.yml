@@ -12,9 +12,20 @@
 # job freezes nothing and the run FAILS (settled results are still committed).
 name: BOB daily
 
+# What starts it (any mix is safe: the first freeze wins, and a run with an
+# older day's ratings waits for the new ones until 10:30 a.m. ET):
+#   1. The PC's ratings push (starts within seconds).
+#   2. An outside timer calling workflow_dispatch, for days the PC is off.
+#      Setup: STARTUP.md.
+#   3. GitHub's own timer, as a last resort. It ran 3 to 23 hours late in
+#      Nov-Dec 2026, so nothing should depend on it.
 on:
+  push:
+    branches: [main]
+    paths: [data/ratings_as_of.json]
   schedule:
-    - cron: "7 13 * 11,12,1,2,3,4 *"   # ~8 a.m. ET, November through April
+    - cron: "23 9 * 11,12,1,2,3,4 *"
+    - cron: "7 13 * 11,12,1,2,3,4 *"
   workflow_dispatch:
     inputs:
       date:
@@ -45,7 +56,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # The latest main, not the commit that queued the run: another run may
+      # have committed picks while this one waited its turn.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -53,6 +68,7 @@ jobs:
           cache-dependency-path: requirements-jobs.txt
       - run: pip install -r requirements-jobs.txt
       - name: Run BOB
+        id: bob
         env:
           CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
           DATE: ${{ github.event.inputs.date }}
@@ -101,3 +117,11 @@ jobs:
             git pull --rebase
             git push
           fi
+      # After the commit, so nothing is lost: a failed run makes GitHub email you.
+      - name: Alert if a game tipped without a pick
+        if: ${{ !cancelled() && steps.bob.outputs.missed != '' && steps.bob.outputs.missed != '0' }}
+        env:
+          MISSED: ${{ steps.bob.outputs.missed }}
+        run: |
+          echo "::error::$MISSED games tipped before any run froze them (see the Run BOB log)."
+          exit 1
