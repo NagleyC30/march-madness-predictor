@@ -13,4 +13,10 @@ for page in PAGES:
     assert not at.exception, f"{page} raised: {at.exception}"
     print(f"  OK: {page}")
 
+at = AppTest.from_file("app.py", default_timeout=180)
+at.query_params["page"] = "privacy"
+at.run()
+assert not at.exception and at.title[0].value == "Privacy policy" and not at.sidebar.radio
+print("  OK: privacy")
+
 print("ALL PAGES RENDER WITHOUT EXCEPTION")

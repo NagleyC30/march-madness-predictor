@@ -24,7 +24,11 @@ st.set_page_config(
 )
 brand.render_logo()
 
-from bob_pages import betting, compare, me_vs_bob, predict, season, teams, track_record  # noqa: E402
+from bob_pages import betting, compare, me_vs_bob, predict, privacy, season, teams, track_record  # noqa: E402
+
+if st.query_params.get("page") == "privacy":      # its own address, for Google
+    privacy.render()
+    st.stop()
 
 PAGES = {
     "This Season": (season.render, "All three, live"),
@@ -42,6 +46,7 @@ page = st.sidebar.radio("Navigate", list(PAGES),
                         captions=[c for _, c in PAGES.values()])
 st.sidebar.divider()
 brand.theme_selector()
-st.sidebar.caption("⚠️ Educational project. Nothing here is betting advice.")
+st.sidebar.caption("⚠️ Educational project. Nothing here is betting advice. "
+                   "[Privacy](/?page=privacy)")
 
 PAGES[page][0]()

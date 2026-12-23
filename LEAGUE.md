@@ -13,17 +13,26 @@ written as `https://YOUR-APP.streamlit.app`.
    create a project (top left, **Select a project → New project**). Call it `BOB`.
 2. Search for **Google Auth Platform** and press **Get started**. App name `BOB`,
    your email for support and contact, audience **External**. Finish.
-3. Open **Audience** and press **Publish app**. Without this, only people you also
+3. Open **Branding** and fill in, then save. Leave the logo empty (a logo makes
+   Google review the site):
+
+   - Application home page: `https://YOUR-APP.streamlit.app`
+   - Privacy policy link: `https://YOUR-APP.streamlit.app/?page=privacy`
+   - Authorized domain: `YOUR-APP.streamlit.app`
+
+   You can skip "verify branding". Google then shows your site's address instead of
+   the name `BOB` when people sign in.
+4. Open **Audience** and press **Publish app**. Without this, only people you also
    list at Google could sign in. The site asks only for a name and email address,
    so Google doesn't need to review it.
-4. Open **Clients → Create client**. Type **Web application**. Under **Authorized
+5. Open **Clients → Create client**. Type **Web application**. Under **Authorized
    redirect URIs**, add exactly:
 
    ```
    https://YOUR-APP.streamlit.app/oauth2callback
    ```
 
-5. Press **Create** and keep the window open: it shows the **Client ID** and
+6. Press **Create** and keep the window open: it shows the **Client ID** and
    **Client secret**.
 
 ## 2. Tell the site about Google
@@ -62,7 +71,7 @@ The league starts the day you send the first invite, and standings count from th
   letter for letter, including `/oauth2callback` and no extra slash.
 - **"isn't on the guest list"**: they signed in with a different Google address
   than the one you invited. The message shows which one they used.
-- **"Access blocked" or "app is being tested"**: step 1.3 (Publish app) was missed.
+- **"Access blocked" or "app is being tested"**: step 1.4 (Publish app) was missed.
 
 ## Who can see what
 
