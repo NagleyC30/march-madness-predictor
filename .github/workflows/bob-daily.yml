@@ -112,6 +112,15 @@ jobs:
         env:
           CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
         run: python site_data.py
+      # Mid-March to mid-April: the tournament field, the BOBs' brackets (frozen once,
+      # after the Opening Round) and results. The rest of the year it does nothing.
+      - name: March bracket battle
+        id: bracket
+        if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' && github.event.inputs.date == '' }}
+        continue-on-error: true
+        env:
+          CBBD_API_KEY: ${{ secrets.CBBD_API_KEY }}
+        run: python bracket_contest.py
       # Runs even when "Run BOB" failed on stale ratings: settled results still count.
       - name: Commit data
         if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' }}
@@ -133,4 +142,11 @@ jobs:
           MISSED: ${{ steps.bob.outputs.missed }}
         run: |
           echo "::error::$MISSED games tipped before any run froze them (see the Run BOB log)."
+          exit 1
+      - name: Alert if the March bracket needs a hand
+        if: ${{ !cancelled() && (steps.bracket.outputs.problems != '' || steps.bracket.outcome == 'failure') }}
+        env:
+          PROBLEMS: ${{ steps.bracket.outputs.problems }}
+        run: |
+          echo "::error::March bracket: ${PROBLEMS:-the step failed, see its log}"
           exit 1

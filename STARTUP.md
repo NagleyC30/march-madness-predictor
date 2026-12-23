@@ -54,3 +54,17 @@ Get-ScheduledTaskInfo -TaskName "BOB Ratings Refresh"
 ```powershell
 powercfg /waketimers
 ```
+
+## Selection Sunday: one thing to type (2027: March 14)
+
+The daily job builds the bracket by itself, except for which regions meet in the
+Final Four, which CBBD doesn't publish in advance. On Selection Sunday, open
+`data/brackets/semis.csv` on GitHub (pencil icon) and add two rows, for example:
+
+```
+2027,East,South
+2027,Midwest,West
+```
+
+Each row is one semifinal. The bracket opens on **Me vs The BOBs** after the next
+run. Until the rows are there, each run emails you a "March bracket" alert.

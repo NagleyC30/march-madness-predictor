@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+import bracket_contest
 import contest as ct
 
 DATA_DIR = "data"
@@ -129,12 +130,13 @@ def is_locked(game_date, tip_et="", at=None):
 
 
 def hidden_game_ids(at=None):
-    """Slate games that haven't tipped: no other page may show any system's pick
-    for them, or it would spoil the blind contest."""
-    slates = load_slates()
+    """Contest games that haven't tipped (the weekly slate, and the round of 64
+    while brackets are open): no other page may show any system's pick for them,
+    or it would spoil the blind contest."""
+    slates, bracket = load_slates(), bracket_contest.blind_game_ids(at)
     if slates.empty:
-        return set()
-    return {g for g, d, t in zip(slates["game_id"], slates["date"], slates["tip_et"])
+        return bracket
+    return bracket | {g for g, d, t in zip(slates["game_id"], slates["date"], slates["tip_et"])
             if not is_locked(d, t, at)}
 
 
