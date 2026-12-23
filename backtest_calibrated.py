@@ -29,7 +29,6 @@ from sklearn.base import clone
 from sklearn.calibration import CalibratedClassifierCV
 
 import mm_model as mm
-import fetch_odds as fo
 import backtest_odds as bo
 
 DATA_DIR = "data"

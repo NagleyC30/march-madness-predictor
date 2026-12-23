@@ -31,7 +31,6 @@ import argparse
 import csv
 import html as htmllib
 import io
-import math
 import os
 import re
 import time as _time

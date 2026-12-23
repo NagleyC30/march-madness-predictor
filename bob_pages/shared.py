@@ -13,6 +13,23 @@ import model_explain as me
 
 DATA_DIR = "data"
 
+
+def mtime(path):
+    """File timestamp (0 if missing): pass it to a cached loader so the daily
+    commit's new data shows up without restarting the app."""
+    return os.path.getmtime(path) if os.path.exists(path) else 0
+
+
+@st.cache_data(max_entries=2)
+def _ratings(stamp):
+    return gm.load_ratings()
+
+
+def load_ratings():
+    """data/ratings.csv, reloaded whenever the file changes."""
+    return _ratings(mtime(gm.RATINGS_FILE))
+
+
 @st.cache_data
 def load_raw():
     df = mm.load_data()
@@ -25,15 +42,10 @@ def load_results():
     out = {}
     for key, fname in {
         "wf": "walk_forward_accuracy.csv",
-        "bet": "betting_simulation.csv",
         "bet_real": "betting_simulation_real.csv",
         "bet_flip": "betting_simulation_spreadflip.csv",
         "bet_real_meta": "betting_real_meta.csv",
         "summary": "window_summary.csv",
-        "bracket2026": "bracket_prediction_2026.csv",
-        "bracket_windows": "bracket_all_windows.csv",
-        "bracket_windows_meta": "bracket_all_windows_meta.csv",
-        "meta": "meta.csv",
     }.items():
         path = os.path.join(DATA_DIR, fname)
         out[key] = pd.read_csv(path) if os.path.exists(path) else None
@@ -101,22 +113,6 @@ def load_bakeoff():
     return out
 
 
-
-
-@st.cache_data
-def load_game_backtest():
-    """Load the precomputed general-model backtest CSVs (from backtest.py)."""
-    out = {}
-    for key, fname in {
-        "summary": "game_backtest_summary.csv",
-        "calib": "game_calibration.csv",
-        "meta": "game_backtest_meta.csv",
-    }.items():
-        path = os.path.join(DATA_DIR, fname)
-        out[key] = pd.read_csv(path) if os.path.exists(path) else None
-    return out
-
-
 @st.cache_data
 def load_game_backtest_pit():
     """Load the point-in-time vs. season-aggregate comparison (backtest_pit.py)."""
@@ -131,14 +127,18 @@ def load_game_backtest_pit():
     return out
 
 
-@st.cache_resource(show_spinner="Loading game model…")
+@st.cache_resource(show_spinner="Loading game model…", max_entries=1)
+def _game_model(stamp):
+    return gm.load_model()
+
+
 def load_game_predictor():
-    """Load the pre-trained general game model + its ratings table (both built by
+    """The pre-trained game model + the current ratings table (built by
     fetch_data.py / game_model.py). Returns (artifact, ratings) or (None, None)."""
-    artifact = gm.load_model()
+    artifact = _game_model(mtime(gm.MODEL_FILE))
     if artifact is None or not os.path.exists(gm.RATINGS_FILE):
         return None, None
-    return artifact, gm.load_ratings()
+    return artifact, load_ratings()
 
 
 # ──────────────────────────────────────────────────────────────
@@ -147,7 +147,3 @@ def load_game_predictor():
 
 def fmt_pct(x):
     return "—" if pd.isna(x) else f"{x:.1%}"
-
-
-def round_label(code):
-    return mm.ROUND_LABELS.get(code, code)

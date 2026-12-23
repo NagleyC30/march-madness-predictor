@@ -1,19 +1,24 @@
-# bob_pages/me_vs_bob.py — Me vs BOB: the weekly 10-game blind contest.
+# bob_pages/me_vs_bob.py — Me vs The BOBs: the weekly 10-game blind contest.
 #
-# Every Sunday the daily job (bob_daily.py) picks next week's 10 games and
-# freezes BOB's picks. Here you lock yours before each tip-off; BOB's pick is
-# revealed only after you lock (or the game tips). Results are filled in
+# Every Sunday the daily job picks next week's 10 games and freezes BOB's picks
+# (bob_daily.py) and BOB-B's and BOB-I's (slate_bobs.py). Here you lock yours
+# before each tip-off; their picks are revealed only after you lock (or the game
+# tips). Results are filled in
 # automatically from the next morning's CBBD finals, so there's nothing to
 # enter by hand. Logic lives in slate_contest.py; picks are stored by
 # contest.py (Postgres in the cloud, a CSV locally).
 
 import hmac
 import os
-from datetime import date
+import time
+from datetime import date, datetime
 
+import pandas as pd
 import streamlit as st
 
 import bob_daily as bd
+import branding as brand
+import cbbd
 import contest as ct
 import slate_contest as sc
 
@@ -32,6 +37,22 @@ STATE_BADGE = {
 # password as the Streamlit secret `owner_password` (or env OWNER_PASSWORD).
 # Fails closed: with Postgres storage and no password set, nobody can pick.
 # Local CSV dev with no password set stays open so tests and dev keep working.
+
+# Guessing is throttled across all visitors: after MAX_FAILS wrong passwords in
+# FAIL_WINDOW seconds, sign-in pauses until the oldest one ages out.
+MAX_FAILS = 5
+FAIL_WINDOW = 300
+
+
+@st.cache_resource
+def _failures():
+    return []                    # timestamps, shared by every session
+
+
+def wait_seconds(fails, now):
+    recent = [t for t in fails if now - t < FAIL_WINDOW]
+    return 0 if len(recent) < MAX_FAILS else int(recent[-MAX_FAILS] + FAIL_WINDOW - now) + 1
+
 
 def _owner_password():
     pw = os.environ.get("OWNER_PASSWORD")
@@ -69,10 +90,16 @@ def _owner_signin():
         with st.form("owner_form", clear_on_submit=True):
             entered = st.text_input("Owner password", type="password")
             if st.form_submit_button("Sign in"):
-                if hmac.compare_digest(entered.encode(), pw.encode()):
+                fails = _failures()
+                wait = wait_seconds(fails, time.time())
+                if wait:
+                    st.error(f"Too many wrong passwords. Try again in {wait} seconds.")
+                elif hmac.compare_digest(entered.encode(), pw.encode()):
                     st.session_state["bob_owner"] = True
                     st.rerun()
                 else:
+                    fails.append(time.time())
+                    del fails[:-MAX_FAILS]
                     st.error("Wrong password.")
 
 
@@ -114,9 +141,10 @@ def _stats_block(g, stats):
         return f"{t['record']} ({t['conf_record']} conf)" if t["conf_record"] else t["record"]
     def rest(t):
         return t["rest"] or "—"
+    # the cached ratings don't always carry win-loss records: no empty row then
+    record = f"| Record | {rec(a)} | {rec(h)} |\n" if a["record"] and h["record"] else ""
     basic = (
-        f"| | {g.away} | {g.home} |\n|---|---|---|\n"
-        f"| Record | {rec(a)} | {rec(h)} |\n"
+        f"| | {g.away} | {g.home} |\n|---|---|---|\n{record}"
         f"| T-Rank | #{a['trank'] or '—'} | #{h['trank'] or '—'} |\n"
         f"| Adj. offense | {_fmt_rank(a['adjoe'], a['adjoe_rank'])} | {_fmt_rank(h['adjoe'], h['adjoe_rank'])} |\n"
         f"| Adj. defense | {_fmt_rank(a['adjde'], a['adjde_rank'])} | {_fmt_rank(h['adjde'], h['adjde_rank'])} |\n"
@@ -135,6 +163,23 @@ def _stats_block(g, stats):
                    "Early in the season these are mostly Barttorvik's preseason projections.")
 
 
+def _dot(system):
+    return f"<span style='color:{brand.SYSTEM_COLORS[system]}'>●</span>"
+
+
+def _revealed(g):
+    """The three systems' picks, one line each, marked once the game is final."""
+    lines = []
+    for s, (pick, prob) in sc.SYSTEMS.items():
+        team = getattr(g, pick)
+        if team is None or pd.isna(team):
+            lines.append(f"{_dot(s)} {s}: no pick frozen for this game")
+            continue
+        mark = "" if g.state != "final" else " ✅" if team == g.winner else " ❌"
+        lines.append(f"{_dot(s)} {s}: **{team}** ({float(getattr(g, prob)):.1%}){mark}")
+    return "  \n".join(lines)
+
+
 def _game_card(g, stats):
     with st.container(border=True):
         top, badge = st.columns([4, 2])
@@ -146,7 +191,7 @@ def _game_card(g, stats):
         _stats_block(g, stats)
 
         if g.state == "open" and not _is_owner():
-            st.caption("👀 View-only. Only the owner can pick. BOB's pick stays "
+            st.caption("👀 View-only. Only the owner can pick. The BOBs' picks stay "
                        "hidden until the owner locks in.")
             return
         if g.state == "open":
@@ -173,18 +218,16 @@ def _game_card(g, stats):
             if draft:
                 st.caption(f"💾 Draft saved: **{draft}**. It's not locked and won't count "
                            "unless you lock it before tip-off.")
-            st.caption("🏀 BOB's pick stays hidden until you lock yours.")
+            st.caption("The BOBs' picks stay hidden until you lock yours.")
             return
 
-        model_line = f"🏀 BOB: **{g.model_pick}** ({g.model_prob_pick:.1%})"
         if g.state in ("picked", "final"):
             you = f"🧑 You: **{g.user_pick}**"
             if g.state == "final":
                 you += " ✅" if g.user_correct else " ❌"
-                model_line += " ✅" if g.model_correct else " ❌"
-            st.markdown(f"{you} &nbsp;·&nbsp; {model_line}")
+            st.markdown(f"{you}  \n{_revealed(g)}", unsafe_allow_html=True)
         else:
-            st.markdown(model_line)
+            st.markdown(_revealed(g), unsafe_allow_html=True)
             if g.state == "missed" and g.draft_pick:
                 st.caption(f"You saved a draft ({g.draft_pick}) but didn't lock it, "
                            "so this game doesn't count.")
@@ -202,29 +245,39 @@ def _scoreboard(board):
         st.info("No results yet. Lock your picks; each game is scored "
                 "automatically the morning after it's played.")
         return
-    c1, c2, c3 = st.columns(3)
-    c1.metric("🧑 You", f"{sb['user_w']}–{sb['n'] - sb['user_w']}",
-              f"{sb['user_w'] / sb['n']:.0%} correct")
-    c2.metric("🏀 BOB", f"{sb['model_w']}–{sb['n'] - sb['model_w']}",
-              f"{sb['model_w'] / sb['n']:.0%} correct")
-    lead = sb["user_w"] - sb["model_w"]
-    c3.metric("Lead", "Even" if lead == 0 else (f"You +{lead}" if lead > 0
-                                                 else f"BOB +{-lead}"))
-    if sb["disagree"]:
-        st.markdown(f"**When you disagreed** ({sb['disagree']} games): you were right "
-                    f"**{sb['dis_user']}**, BOB **{sb['dis_model']}**. "
-                    f"You agreed on {sb['agree']}.")
-    st.caption(f"Missed picks ({sb['missed']}) and postponed games "
-               f"({sb.get('void', 0)}) don't count for either side.")
+    cols = st.columns(4)
+    cols[0].metric("🧑 You", f"{sb['user_w']}–{sb['n'] - sb['user_w']}",
+                   f"{sb['user_w'] / sb['n']:.0%} correct", delta_color="off",
+                   delta_arrow="off")
+    rows = []
+    for col, (s, v) in zip(cols[1:], sb["systems"].items()):
+        if not v["n"]:
+            col.metric(s, "—", help=f"No finished game yet that both you and {s} picked.")
+            continue
+        col.metric(s, f"{v['w']}–{v['n'] - v['w']}", f"{v['w'] / v['n']:.0%} correct",
+                   delta_color="off", delta_arrow="off")
+        lead = v["user_w"] - v["w"]
+        rows.append({
+            "Matchup": f"You vs {s}", "Games": v["n"],
+            "Your record": f"{v['user_w']}–{v['n'] - v['user_w']}",
+            "Its record": f"{v['w']}–{v['n'] - v['w']}",
+            "Lead": "Even" if lead == 0 else f"You +{lead}" if lead > 0 else f"{s} +{-lead}",
+            "You disagreed": v["disagree"],
+            "Then you were right": v["dis_user"], "Then it was right": v["dis_system"]})
+    if rows:
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    st.caption("Each matchup counts only games you both picked; BOB-B and BOB-I joined "
+               f"the week of Dec 21. Missed picks ({sb['missed']}) and postponed games "
+               f"({sb['void']}) count for nobody.")
 
 
 def render():
-    st.title("🧑 Me vs 🏀 BOB")
+    st.title("🧑 Me vs The BOBs 🏀")
     st.markdown(
-        "Every Sunday BOB picks **10 games for the coming week**: a mix of "
-        "coin flips and quality matchups (both teams good, no team twice) and "
-        "freezes its picks. You pick the same games blind. Each game locks at "
-        "**tip-off**; a game you don't pick is dropped from both records. Results "
+        "Every Sunday the job sets **10 games for the coming week**: a mix of "
+        "coin flips and quality matchups (both teams good, no team twice). BOB, "
+        "BOB-B and BOB-I freeze their picks. You pick the same games blind. Each game locks at "
+        "**tip-off**; a game you don't pick is dropped from every record. Results "
         "are scored automatically.")
 
     _owner_signin()
@@ -242,18 +295,19 @@ def render():
 
     results = sc.results_from_predictions(
         bd.load_predictions(int(slates["season"].max())))
+    bobs = sc.load_bobs(slates)
     board = sc.game_board(slates, sc.slate_picks(), drafts_df=sc.drafts(),
-                          results=results)
+                          results=results, bobs=bobs)
     try:
         if sc.sync_results(board):          # keep the picks store in step
             board = sc.game_board(slates, sc.slate_picks(), drafts_df=sc.drafts(),
-                                  results=results)
+                                  results=results, bobs=bobs)
     except Exception:  # noqa: BLE001 — the board is right either way
         pass
     weeks = (board.drop_duplicates("slate_id")[["slate_id", "week_start"]]
              .sort_values("week_start", ascending=False))
     current = sc.current_slate_id(slates)
-    today = date.today().isoformat()
+    today = datetime.now(cbbd.ET).date().isoformat()
     this_week = set(slates[(slates.week_start <= today)
                            & (slates.week_end >= today)].slate_id)
     ids = weeks.slate_id.tolist()
@@ -278,12 +332,12 @@ def render():
                     st.error(e)
                 if n and not errors:
                     st.rerun()
-            st.caption("Locks each open game exactly as drafted. BOB's picks for "
-                       "those games are revealed right after.")
+            st.caption("Locks each open game exactly as drafted. The BOBs' picks "
+                       "for those games are revealed right after.")
     if not snap.empty:
         as_of = date.fromisoformat(str(snap["as_of"].iloc[0]))
         st.caption(f"Team stats are frozen as of {as_of:%a %b} {as_of.day}, the numbers "
-                   "BOB used for its picks. Anything newer (injuries, last night's "
+                   "BOB used for its picks. Anything newer (an injury, last night's "
                    "game) is yours to bring.")
     for g in week.itertuples(index=False):
         _game_card(g, stats)
@@ -297,8 +351,9 @@ def render():
             t = past.assign(
                 Game=past.away + " at " + past.home,
                 You=past.user_pick.fillna("—"),
+                **{s: past[pick].fillna("—") for s, (pick, _) in sc.SYSTEMS.items()},
                 Result=past.winner.fillna("—"),
                 Status=past.state.map(STATE_BADGE),
-            )[["date", "Game", "You", "model_pick", "Result", "Status"]].rename(
-                columns={"date": "Date", "model_pick": "BOB"})
+            )[["date", "Game", "You", *sc.SYSTEMS, "Result", "Status"]].rename(
+                columns={"date": "Date"})
             st.dataframe(t[::-1], hide_index=True, width="stretch")

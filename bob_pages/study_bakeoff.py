@@ -2,20 +2,14 @@
 #
 # Ported from the old single-file app.py.
 
-import numpy as np
+import altair as alt
 import pandas as pd
 import streamlit as st
-import altair as alt
 
-import betting_strategies as bs
-import mm_model as mm
-
-from bob_pages.shared import *  # noqa: F401,F403 — loaders + helpers
+from bob_pages.shared import load_bakeoff
 
 
 def render():
-    results = load_results()
-    meta = results["meta"].iloc[0] if results["meta"] is not None else None
     st.subheader("Model Bake-off")
     bake = load_bakeoff()
     if bake is None:
@@ -112,8 +106,8 @@ def render():
             "overconfident on this small, tabular dataset — the MLP is the worst raw "
             "model — while Random Forest is already well-calibrated because bagging "
             "averages its trees' votes. **Isotonic calibration** sharply improves the "
-            "overconfident models. Next: feed these calibrated probabilities back "
-            "into the betting backtest and see whether the +EV edges survive."
+            "overconfident models. The Betting Lab re-runs its bets with calibrated "
+            "probabilities."
         )
 
         # ── Which model fills the best bracket? ─────────────────────
@@ -200,8 +194,3 @@ def render():
                 "*absolute* numbers are optimistic — but the *relative* comparison, "
                 "which is the point, holds.)"
             )
-
-
-# ──────────────────────────────────────────────────────────────
-# PAGE: HOW THE MODELS WORK
-# ──────────────────────────────────────────────────────────────

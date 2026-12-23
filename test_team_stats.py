@@ -165,15 +165,14 @@ def test_page_team_search_and_conference_table(tmp_path):
         assert len(radio.options) == 4
         n_tables = len(app.dataframe)
 
-        app.selectbox(key="team_lookup_choice").select(team)
-        app.button(key="team_lookup_search").click()
+        app.selectbox(key="team_lookup").select(team)
         app.run(timeout=120)
         assert not app.exception, app.exception
         assert any(team in m.value for m in app.markdown)
         assert len(app.dataframe) == n_tables + 1
         tbl = next(d.value for d in app.dataframe if "Period" in d.value.columns)
         assert tbl["Period"].tolist()[0] == "This season"
-        assert len(tbl) == 4 and "Not available" not in tbl["BOB record"].tolist()
+        assert len(tbl) == 4 and "Not available" not in tbl["Games"].tolist()
 
         radio.set_value(radio.options[-1]).run(timeout=120)
         assert not app.exception, app.exception

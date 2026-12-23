@@ -3,7 +3,7 @@
 # Two sources, put into one shape so every function works on either:
 #   live      data/season/predictions_<season>.csv (bob_daily.py): this season,
 #             frozen before tip-off
-#   history   data/game_backtest_pit_games.csv (backtest_pit.py): past seasons,
+#   history   data/bob_i/compare_backtest.csv (python -m bob_i.compare): past seasons,
 #             walk-forward with point-in-time ratings, the same honest method as
 #             the 2018–26 headline number
 #
@@ -20,9 +20,28 @@ import os
 import numpy as np
 import pandas as pd
 
-HISTORY_FILE = os.path.join("data", "game_backtest_pit_games.csv")
+HISTORY_FILE = os.path.join("data", "bob_i", "compare_backtest.csv")
+# Each system's pick column. BOB's is always there; the others are "" for games
+# that system didn't predict.
+PICKS = {"BOB": "bob_pick", "BOB-B": "bob_b_pick", "BOB-I": "bob_i_pick"}
 WINDOWS = (3, 5, 10)
-COLS = ["season", "date", "home", "away", "p_home", "bob_pick", "winner", "market_pick"]
+CONF_NAMES = {
+    "A10": "Atlantic 10", "AE": "America East", "Amer": "American", "B10": "Big Ten",
+    "B12": "Big 12", "BE": "Big East", "BSky": "Big Sky", "BSth": "Big South",
+    "BW": "Big West", "CUSA": "Conference USA", "Horz": "Horizon", "Ivy": "Ivy League",
+    "MVC": "Missouri Valley", "MWC": "Mountain West", "Metro": "MAAC", "NEC": "Northeast",
+    "OVC": "Ohio Valley", "P12": "Pac-12", "Pat": "Patriot", "SB": "Sun Belt",
+    "SC": "Southern", "Slnd": "Southland", "Sum": "Summit", "ind": "Independent",
+}
+
+
+def conf_name(code):
+    """Barttorvik's conference code as a readable name."""
+    return CONF_NAMES.get(code, code)
+
+
+COLS = ["season", "date", "home", "away", "p_home", "bob_pick", "bob_b_pick",
+        "bob_i_pick", "winner", "market_pick"]
 
 
 def from_live(df):
@@ -32,21 +51,30 @@ def from_live(df):
     f = df[df["status"] == "final"].copy()
     f["season"] = f["season"].astype(int)
     f["p_home"] = f["p_home"].astype(float)
-    f["market_pick"] = f["market_pick"].fillna("").astype(str)
+    for c in ("bob_b_pick", "bob_i_pick", "market_pick"):
+        f[c] = f[c].fillna("").astype(str) if c in f else ""
     return f[COLS].reset_index(drop=True)
 
 
 def load_history(path=None):
     """Past seasons' point-in-time backtest in the common shape (empty frame if
-    backtest_pit.py hasn't written the file yet)."""
+    the file isn't there)."""
     path = path or HISTORY_FILE
     if not os.path.exists(path):
         return pd.DataFrame(columns=COLS)
     return from_history(pd.read_csv(path))
 
 
+def _side(p, home, away):
+    """The team a P(home) picks; "" where there's no forecast."""
+    return np.where(p.isna(), "", np.where(p >= 0.5, home, away))
+
+
 def from_history(h):
-    p = h["P_HOME"].astype(float)
+    """compare_backtest.csv rows (P_BOB, P_BOB_B, P_BOB_I) or backtest_pit.py's
+    BOB-only rows (P_HOME) in the common shape."""
+    p = h["P_BOB" if "P_BOB" in h else "P_HOME"].astype(float)
+    none = pd.Series(np.nan, index=h.index)
     home_win = h["HOME_WIN"].astype(int) == 1
     return pd.DataFrame({
         "season": h["YEAR"].astype(int),
@@ -54,6 +82,8 @@ def from_history(h):
         "home": h["HOME"], "away": h["AWAY"],
         "p_home": p,
         "bob_pick": np.where(p >= 0.5, h["HOME"], h["AWAY"]),
+        "bob_b_pick": _side(h.get("P_BOB_B", none), h["HOME"], h["AWAY"]),
+        "bob_i_pick": _side(h.get("P_BOB_I", none), h["HOME"], h["AWAY"]),
         "winner": np.where(home_win, h["HOME"], h["AWAY"]),
         "market_pick": "",
     })[COLS]
@@ -79,6 +109,11 @@ def _summary(g, team=None):
         # BOB's projected W–L for the team (its picks) next to the real one.
         out["picked_w"] = int((g["bob_pick"] == team).sum())
         out["actual_w"] = int((g["winner"] == team).sum())
+    for s, col in PICKS.items():
+        sub = g[g[col] != ""]
+        out[f"{s}_n"] = len(sub)
+        out[f"{s}_right"] = int((sub[col] == sub["winner"]).sum())
+        out[f"{s}_acc"] = out[f"{s}_right"] / len(sub) if len(sub) else np.nan
     mk = g[g["market_pick"].astype(str) != ""]
     out["market_n"] = len(mk)
     out["market_accuracy"] = (float((mk["market_pick"] == mk["winner"]).mean())
@@ -141,8 +176,11 @@ def conference_table(games):
                      "all_n": a["n"], "all_right": a["right"], "all_acc": a["accuracy"],
                      "all_market_acc": a["market_accuracy"],
                      "conf_n": cg["n"], "conf_right": cg["right"],
-                     "conf_acc": cg["accuracy"]})
+                     "conf_acc": cg["accuracy"],
+                     **{f"{k}_{s}": d[f"{s}_acc"]
+                        for k, d in (("all", a), ("conf", cg)) for s in PICKS}})
     cols = ["conference", "all_n", "all_right", "all_acc", "all_market_acc",
-            "conf_n", "conf_right", "conf_acc"]
+            "conf_n", "conf_right", "conf_acc",
+            *[f"{k}_{s}" for k in ("all", "conf") for s in PICKS]]
     return pd.DataFrame(rows, columns=cols).sort_values(
         "all_acc", ascending=False, na_position="last").reset_index(drop=True)

@@ -11,7 +11,7 @@
 # system predicted.
 
 import os
-from datetime import date
+from datetime import datetime
 
 import altair as alt
 import numpy as np
@@ -19,26 +19,17 @@ import pandas as pd
 import streamlit as st
 
 import bob_daily as bd
+import branding as brand
+import cbbd
+import slate_contest as sc
 from bob_i import compare as cmp
 from bob_i import info
 from bob_i import line_value as lv
 from bob_i import policy as pol
+from bob_pages.shared import fmt_pct as _pct
+from bob_pages.shared import mtime as _mtime
 
-# Categorical slots 1-3 of the validated default palette, fixed per system so a
-# system keeps its colour whichever others are on screen. The market is a
-# neutral reference, never a competitor colour.
-COLORS = {"BOB": "#257de0", "BOB-B": "#f47230", "BOB-I": "#00b894",
-          "Market (reference)": "#8c8c8c"}
-BLURB = {
-    "BOB": "Gradient-boosted trees on 34 Barttorvik rating differences + home court.",
-    "BOB-B": "BOB + who's missing: rotation players absent from recent box scores.",
-    "BOB-I": "Information theory: mutual-information features, a maximum-entropy "
-             "model, locks by entropy and bets by KL divergence from the market.",
-}
-
-
-def _pct(x):
-    return "—" if pd.isna(x) else f"{x:.1%}"
+COLORS = {**brand.SYSTEM_COLORS, "Market (reference)": brand.REFERENCE_COLOR}
 
 
 def _bits(x, sign=False):
@@ -77,10 +68,6 @@ def _backtest_lines(mtime, lines_mtime):
     return lv.attach_backtest_lines(cmp.load_backtest())
 
 
-def _mtime(p):
-    return os.path.getmtime(p) if os.path.exists(p) else 0
-
-
 def _per_season_thresholds(systems, tab):
     """{system: {season: threshold}} from the walk-forward file, else defaults."""
     out = {}
@@ -98,18 +85,11 @@ def _per_season_thresholds(systems, tab):
 # SECTIONS
 # ──────────────────────────────────────────────────────────────
 
-def _roster(available, waiting):
-    cols = st.columns(3)
-    for col, s in zip(cols, cmp.SYSTEMS):
-        with col.container(border=True):
-            st.markdown(f"<span style='color:{COLORS[s]};font-size:1.3rem'>●</span> "
-                        f"**{s}**", unsafe_allow_html=True)
-            st.caption(BLURB[s])
-            if s in available:
-                st.markdown("✅ Competing")
-            else:
-                st.markdown("⏳ Not competing yet")
-                st.caption(waiting.get(s, ""))
+def _waiting(systems, waiting):
+    """Say why a system isn't on the board (normally all three are)."""
+    for s in cmp.SYSTEMS:
+        if s not in systems:
+            st.caption(f"⏳ **{s}** isn't competing yet. {waiting.get(s, '')}")
 
 
 def _standings(df, systems, thresholds):
@@ -123,6 +103,7 @@ def _standings(df, systems, thresholds):
             crown = " 🏆" if len(systems) > 1 and sb.at[s, "bits"] == best_bits else ""
             st.markdown(f"<span style='color:{COLORS[s]}'>●</span> **{s}**{crown}",
                         unsafe_allow_html=True)
+            st.caption(brand.SYSTEM_BLURBS[s])
             a, b = st.columns(2)
             a.metric("Accuracy", _pct(sb.at[s, "acc"]))
             b.metric("Bits / game", _bits(sb.at[s, "bits"]), help="Log loss in bits: the "
@@ -251,8 +232,8 @@ def _arena_h2h(df, systems):
             h = cmp.head_to_head(df, a, b)
             rows.append({"Matchup": h["pair"], "Games": f"{h['games']:,}",
                          "Disagreed": f"{h['disagree']:,}",
-                         f"First right": f"{a}: {h[f'{a} right']:,}",
-                         f"Second right": f"{b}: {h[f'{b} right']:,}"})
+                         "First right": f"{a}: {h[f'{a} right']:,}",
+                         "Second right": f"{b}: {h[f'{b} right']:,}"})
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
 
@@ -281,37 +262,6 @@ def _arena_honesty(df, systems):
         st.dataframe(et.assign(accuracy=et["accuracy"].map(_pct),
                                stated=et["stated"].map(_pct)),
                      hide_index=True, width="stretch")
-
-
-def _today(live, systems_live):
-    """BOB-I's frozen calls for today, with BOB's and BOB-B's next to them."""
-    today = date.today().isoformat()
-    path = os.path.join(bd.SEASON_DIR, f"predictions_i_{bd.season_for(date.today())}.csv")
-    if not os.path.exists(path):
-        return
-    bi = pd.read_csv(path)
-    t = bi[bi["date"] == today]
-    if t.empty:
-        return
-    st.subheader("Today's BOB-I calls")
-    j = t.merge(live[["game_id", "P_BOB", "P_BOB_B"]], on="game_id", how="left")
-    order = {"EDGE": 0, "LOCK": 1, "PASS": 2}
-    j = j.sort_values(by=["tier", "entropy_bits"], key=lambda s: s.map(order) if s.name == "tier"
-                      else s)
-    st.dataframe(pd.DataFrame({
-        "Game": j["away"] + (np.where(j["neutral"], " vs ", " at ")) + j["home"],
-        "Call": j["tier"],
-        "BOB-I pick": j["bob_i_pick"] + " " + j["bob_i_prob"].map(_pct),
-        "Bits": j["entropy_bits"].map("{:.2f}".format),
-        "Bet": np.where(j["tier"] == "EDGE",
-                        j["bet_team"].astype(str) + " " + j["bet_price"].map(
-                            lambda x: "" if pd.isna(x) else f"{x:+.0f}"), ""),
-        "KL vs market": j["kl_bits"].map(lambda x: "—" if pd.isna(x) else f"{x:.3f}"),
-        "BOB P(home)": j["P_BOB"].map(_pct),
-        "BOB-B P(home)": j["P_BOB_B"].map(_pct),
-    }), hide_index=True, width="stretch")
-    st.caption("EDGE = BOB-I bets 1u (KL from the market above its frozen threshold). "
-               "LOCK = at most 0.469 bits of uncertainty. Frozen before tip-off.")
 
 
 def _arena_lines(df, systems, live, bt_lines):
@@ -379,10 +329,12 @@ def _arena_lines(df, systems, live, bt_lines):
     if live:
         w = lv.watch_list(df, systems, curve)
         if not w.empty:
-            w = w[w["DATE"] >= date.today().isoformat()]
+            w = w[(w["DATE"] >= datetime.now(cbbd.ET).date().isoformat())
+                  & ~w["game_id"].isin(sc.hidden_game_ids())]
         if not w.empty:
             st.markdown("**Line watch**: upcoming games where a system disagrees with the "
-                        "8 a.m. line by 5+ win-probability points. Check back after they tip.")
+                        "8 a.m. line by 5+ win-probability points. Games on the Me vs The "
+                        "BOBs slate stay hidden until tip-off.")
             cols = {"Game": w["AWAY"] + np.where(w["NEUTRAL"], " vs ", " at ") + w["HOME"],
                     "Date": w["DATE"],
                     "Open": w["SPREAD_OPEN"].map(lambda x: "—" if pd.isna(x) else f"{x:+g}"),
@@ -445,9 +397,9 @@ def render():
     st.title("BOB vs BOB-B vs BOB-I")
     st.markdown("Three ways to call a college basketball game, graded on the same games. "
                 "Who picks more winners, whose probabilities carry more information, and "
-                "whose bets survive the market?")
+                "whose bets survive the market? Today's picks are on **This Season**.")
 
-    season = bd.season_for(date.today())
+    season = bd.season_for(datetime.now(cbbd.ET).date())
     bt = _backtest(_mtime(cmp.BACKTEST_OUT))
     files = [os.path.join(bd.SEASON_DIR, f"predictions{x}_{season}.csv") for x in ("", "_b", "_i")]
     live = _live(season, tuple(_mtime(f) for f in files))
@@ -486,13 +438,10 @@ def render():
             "BOB-I": "Needs `data/games_pit.csv`, then `python -m bob_i.model_i backtest`.",
         }
 
-    _roster(systems, waiting)
+    _waiting(systems, waiting)
     if df is None or not systems:
         st.info("No graded games yet for this view.")
         return
-
-    if mode.startswith("Live") and live is not None:
-        _today(live, systems)
 
     if df[cmp.Y].notna().sum() == 0 or cmp.common(df, systems).empty:
         st.info("No settled games that every competing system predicted yet.")

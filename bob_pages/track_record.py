@@ -9,11 +9,10 @@
 #   How it works  feature importance, a real decision tree, plain-English guide
 
 import altair as alt
-import pandas as pd
 import streamlit as st
 
 from bob_pages import study_bakeoff, study_explain, study_windows
-from bob_pages.shared import fmt_pct, load_game_backtest, load_game_backtest_pit
+from bob_pages.shared import fmt_pct, load_game_backtest_pit
 
 TYPE_LABELS = {"nonconf": "Non-conference", "conf": "Conference",
                "conf_tourney": "Conf. tournament", "postseason": "Postseason"}
@@ -70,28 +69,8 @@ def _backtest():
                  hide_index=True,
                  column_config={"Accuracy": st.column_config.NumberColumn(format="percent")})
     st.caption("Postseason games are the hardest: by March the teams left are evenly "
-               "matched.")
-
-    agg = load_game_backtest()
-    if agg["calib"] is not None:
-        with st.expander("Calibration (season-aggregate backtest, 2011–2026)"):
-            calib = agg["calib"]
-            cg = calib[calib["group"] == "all"].copy()
-            cg["Predicted"] = cg["sum_pred"] / cg["n"]
-            cg["Actual"] = cg["sum_actual"] / cg["n"]
-            diag = alt.Chart(pd.DataFrame({"x": [0, 1], "y": [0, 1]})).mark_line(
-                strokeDash=[5, 5], color="gray").encode(x="x:Q", y="y:Q")
-            pts = alt.Chart(cg).mark_circle(opacity=0.85).encode(
-                x=alt.X("Predicted:Q", title="Predicted P(home win)",
-                        axis=alt.Axis(format="%")),
-                y=alt.Y("Actual:Q", title="Observed home win rate",
-                        axis=alt.Axis(format="%")),
-                size=alt.Size("n:Q", title="Games"),
-                tooltip=[alt.Tooltip("Predicted:Q", format=".1%"),
-                         alt.Tooltip("Actual:Q", format=".1%"), "n"])
-            st.altair_chart((diag + pts).properties(height=340), width="stretch")
-            st.caption("Points on the diagonal mean the probabilities can be taken "
-                       "at face value. The live-season version is on the home page.")
+               "matched. For BOB-B, BOB-I and calibration, see **BOB vs B vs I** → "
+               "Backtest.")
 
 
 def _study():

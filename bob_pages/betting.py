@@ -2,28 +2,30 @@
 #
 # Ported from the old single-file app.py.
 
-import numpy as np
+import altair as alt
 import pandas as pd
 import streamlit as st
-import altair as alt
 
 import betting_strategies as bs
-import mm_model as mm
+from bob_pages.shared import load_margin_model, load_results, load_strategy_lab
 
-from bob_pages.shared import *  # noqa: F401,F403 — loaders + helpers
+
+def _green_red(v):
+    """Cell colour: profit green, loss red."""
+    if not isinstance(v, (int, float)) or v == 0 or v != v:
+        return ""
+    return "color: #2F9E44" if v > 0 else "color: #D6336C"
 
 
 def render():
     results = load_results()
-    meta = results["meta"].iloc[0] if results["meta"] is not None else None
     st.title("🎰 Betting Lab")
     st.markdown(
         "BOB is a good *predictor*, but a prediction only makes money if it beats "
         "the **price** the sportsbook sets. This lab settles BOB's tournament "
         "picks (2009–2026, the tournament-model study) against **real closing "
-        "lines** and asks, honestly, whether any strategy turns a profit. Live "
-        "2026–27 lines from CBBD are recorded with every daily prediction, so a "
-        "live-season version can be added once enough games settle."
+        "lines** and asks, honestly, whether any strategy turns a profit. For "
+        "regular-season and live bets, see **BOB vs B vs I** → Bets."
     )
 
     _meta = results["bet_real_meta"]
@@ -56,9 +58,7 @@ def render():
         st.dataframe(
             disp.style.format({"Net P&L ($)": "{:+.2f}", "ROI %": "{:+.1f}",
                                "Avg real line": "{:+.0f}"}, na_rep="—")
-            .map(lambda v: "color: #2F9E44" if isinstance(v, (int, float)) and v > 0
-                 else ("color: #D6336C" if isinstance(v, (int, float)) and v < 0 else ""),
-                 subset=["Net P&L ($)", "ROI %"]),
+            .map(_green_red, subset=["Net P&L ($)", "ROI %"]),
             hide_index=True, width="stretch",
         )
 
@@ -78,19 +78,16 @@ def render():
             strokeDash=[4, 4], color="gray").encode(y="y:Q")
         st.altair_chart((line + zero).properties(height=350), width="stretch")
 
-    bet_real, bet_flip, bet_impl = (
-        results["bet_real"], results["bet_flip"], results["bet"])
+    bet_real, bet_flip = results["bet_real"], results["bet_flip"]
     sources = []
     if bet_real is not None:
         sources.append("Real odds — moneyline")
     if bet_flip is not None:
         sources.append("Real odds — flip chalk to spread")
-    if bet_impl is not None:
-        sources.append("Model-implied odds (calibration)")
 
     if not sources:
         st.warning("No precomputed betting data. Run `python backtest_odds.py` "
-                   "(and `python precompute.py`) first.")
+                   "first.")
     else:
         source = st.radio("Strategy", sources, horizontal=True)
         _stake = results["bet_real_meta"].iloc[0]["stake"] \
@@ -101,7 +98,7 @@ def render():
             "very strong favorites). Higher thresholds → fewer, chalkier bets."
         )
         meta = results["bet_real_meta"]
-        yrs = meta.iloc[0]["odds_years"] if meta is not None else "2009–2019, 2021–2026"
+        yrs = "2009–2019 and 2021–2026"
 
         if source == "Real odds — moneyline":
             st.info(
@@ -134,7 +131,7 @@ def render():
                 "closing line. This is exactly the Kelly intuition — on a huge "
                 "favorite there is almost nothing worth betting."
             )
-        elif source == "Real odds — flip chalk to spread":
+        else:
             _spm = results["bet_real_meta"]
             _real_sp = int(_spm.iloc[0]["spread_bets_real_price"]) \
                 if _spm is not None and "spread_bets_real_price" in _spm.columns else 0
@@ -174,26 +171,6 @@ def render():
                 "each one. The market has already priced the favorite fairly on "
                 "both the moneyline and the spread."
             )
-        else:
-            st.warning(
-                "This uses the **model's own implied odds** as a proxy for "
-                "sportsbook lines, so it measures calibration — not real profit."
-            )
-            summ = (bet_impl.groupby(["window", "threshold"]).agg(
-                placed=("placed", "sum"), won=("won", "sum"), lost=("lost", "sum"),
-                net_pnl=("net_pnl", "sum"), wagered=("total_wagered", "sum"),
-            ).reset_index())
-            summ["roi_pct"] = (summ["net_pnl"] / summ["wagered"] * 100).round(1)
-
-            window = st.selectbox("Training window",
-                                  sorted(summ["window"].unique()), index=0)
-            _render_bet_table(summ, window)
-            st.subheader("Cumulative P&L over time")
-            _render_cum_chart(bet_impl, window)
-            st.caption(
-                "Negative ROI across thresholds is expected: betting at fair "
-                "implied odds with no sportsbook edge tends to lose to variance."
-            )
 
     # ── Strategy lab ─────────────────────────────────────────────
     lab = load_strategy_lab()
@@ -205,12 +182,12 @@ def render():
             "it must be. The strategy lab asks the sharper question: decide **per "
             "game** whether the model's probability beats the **real price** "
             "(+EV) — on *either* side — and vary **how you stake**. "
-            f"Bankroll **${bs.START_BANKROLL:,.0f}**, flat unit **${bs.FLAT_UNIT:,.0f}**, "
+            f"Bankroll **\\${bs.START_BANKROLL:,.0f}**, flat unit **\\${bs.FLAT_UNIT:,.0f}**, "
             f"Kelly runs at **¼ / ⅛ / 1⁄10** of full Kelly."
         )
         with st.expander("What the strategies are"):
             st.markdown(
-                "- **Model chalk** — the item-3 baseline: flat-bet the pick's "
+                "- **Model chalk** — the baseline: flat-bet the pick's "
                 "moneyline when the model is ≥ -200 confident.\n"
                 "- **Value (+EV, flat / ¼- / ⅛- / 1⁄10-Kelly)** — bet whichever "
                 "side is positive-EV against the real price; the Kelly variants "
@@ -243,9 +220,7 @@ def render():
             disp.style.format({"Win %": "{:.1f}", "ROI %": "{:+.1f}",
                                "Avg edge %": "{:+.1f}", "End bankroll ($)": "{:,.0f}",
                                "Max drawdown %": "{:.1f}"})
-            .map(lambda v: "color: #2F9E44" if isinstance(v, (int, float)) and v > 0
-                 else ("color: #D6336C" if isinstance(v, (int, float)) and v < 0 else ""),
-                 subset=["ROI %"]),
+            .map(_green_red, subset=["ROI %"]),
             hide_index=True, width="stretch",
         )
 
@@ -310,9 +285,7 @@ def render():
             st.dataframe(
                 sw_disp.style.format({"Edge ≥ (%)": "{:.0f}", "Win %": "{:.1f}",
                                       "ROI %": "{:+.1f}"})
-                .map(lambda v: "color: #2F9E44" if isinstance(v, (int, float)) and v > 0
-                     else ("color: #D6336C" if isinstance(v, (int, float)) and v < 0 else ""),
-                     subset=["ROI %"]),
+                .map(_green_red, subset=["ROI %"]),
                 hide_index=True, width="stretch",
             )
             st.caption(
@@ -341,9 +314,7 @@ def render():
                 st.dataframe(
                     d.style.format({"Win %": "{:.1f}", "ROI %": "{:+.1f}",
                                     "Avg edge %": "{:+.1f}"})
-                    .map(lambda v: "color: #2F9E44" if isinstance(v, (int, float)) and v > 0
-                         else ("color: #D6336C" if isinstance(v, (int, float)) and v < 0 else ""),
-                         subset=["ROI %"]),
+                    .map(_green_red, subset=["ROI %"]),
                     hide_index=True, width="stretch")
 
             c1, c2 = st.columns(2)
@@ -391,9 +362,7 @@ def render():
                 comp.style.format({"ROI % (raw)": "{:+.1f}", "ROI % (calib)": "{:+.1f}",
                                    "ROI Δ": "{:+.1f}", "Edge % (raw)": "{:+.1f}",
                                    "Edge % (calib)": "{:+.1f}"})
-                .map(lambda v: "color: #2F9E44" if isinstance(v, (int, float)) and v > 0
-                     else ("color: #D6336C" if isinstance(v, (int, float)) and v < 0 else ""),
-                     subset=["ROI % (raw)", "ROI % (calib)"]),
+                .map(_green_red, subset=["ROI % (raw)", "ROI % (calib)"]),
                 hide_index=True, width="stretch",
             )
             st.caption(
@@ -426,7 +395,6 @@ def render():
             "looks like.*"
         )
         pit = meta.loc["pit"] if "pit" in meta.index else None
-        agg = meta.loc["agg"] if "agg" in meta.index else None
         if pit is not None:
             c1, c2, c3 = st.columns(3)
             c1.metric("ATS cover (point-in-time)", f"{pit['ats_cover_pct_all']:.1f}%",
@@ -466,7 +434,7 @@ def render():
             "points — the spread analogue of the moneyline lab's +EV threshold. "
             "The **season-aggregate** line sits above the honest one purely because "
             "end-of-season ratings already know the result (the same leakage the "
-            "Backtest & Calibration page measures)."
+            "Track Record page measures)."
         )
         line = alt.Chart(show).mark_line(point=True).encode(
             x=alt.X("edge_pts:Q", title="Minimum edge vs the number (points)"),
@@ -489,9 +457,7 @@ def render():
         st.dataframe(
             disp.style.format({"Edge ≥ (pts)": "{:.0f}", "Cover %": "{:.1f}",
                                "ROI %": "{:+.1f}"})
-            .map(lambda v: "color: #2F9E44" if isinstance(v, (int, float)) and v > 0
-                 else ("color: #D6336C" if isinstance(v, (int, float)) and v < 0 else ""),
-                 subset=["ROI %"]),
+            .map(_green_red, subset=["ROI %"]),
             hide_index=True, width="stretch",
         )
         st.caption(
@@ -500,8 +466,3 @@ def render():
             "from ratings as they stood that morning; the season-aggregate twin is "
             "shown only to expose how much leakage flatters the numbers."
         )
-
-
-# ──────────────────────────────────────────────────────────────
-# PAGE: CUSTOM METRIC
-# ──────────────────────────────────────────────────────────────

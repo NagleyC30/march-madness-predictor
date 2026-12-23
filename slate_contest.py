@@ -25,6 +25,13 @@ import contest as ct
 
 DATA_DIR = "data"
 SLATE_DIR = os.path.join(DATA_DIR, "slates")
+SEASON_DIR = os.path.join(DATA_DIR, "season")
+BOBS_SUBDIR = "bobs"            # data/slates/bobs/<slate_id>.csv, from slate_bobs.py
+SYSTEMS = {"BOB": ("model_pick", "model_prob_pick"),
+           "BOB-B": ("bob_b_pick", "bob_b_prob"),
+           "BOB-I": ("bob_i_pick", "bob_i_prob")}
+BOBS_COLUMNS = ["game_id", "bob_b_pick", "bob_b_prob", "bob_b_utc",
+                "bob_i_pick", "bob_i_prob", "bob_i_utc"]
 STATS_SUBDIR = "stats"          # data/slates/stats/<slate_id>.csv, from weekly_slate.py
 ET = ZoneInfo("America/New_York")
 
@@ -59,6 +66,41 @@ def load_stats(slate_id, slate_dir=None):
     return pd.read_csv(path, keep_default_na=False)
 
 
+def load_bobs(slates, slate_dir=None, season_dir=None):
+    """BOB-B's and BOB-I's frozen pick for each slate game, one row per game.
+
+    First choice is the pick frozen with the slate (slate_bobs.py). Slates from
+    before that existed fall back to the pick each system froze that morning
+    (data/season/predictions_b|i). Games neither covers stay empty: a pick is
+    never made up after the fact."""
+    out = pd.DataFrame(columns=BOBS_COLUMNS)
+    if slates.empty:
+        return out
+    parts = []
+    for sid in slates["slate_id"].unique():
+        path = os.path.join(slate_dir or SLATE_DIR, BOBS_SUBDIR, f"{sid}.csv")
+        if os.path.exists(path):
+            parts.append(pd.read_csv(path))
+    out = slates[["game_id"]].drop_duplicates().set_index("game_id")
+    frozen = (pd.concat(parts).drop_duplicates("game_id").set_index("game_id")
+              if parts else pd.DataFrame(columns=BOBS_COLUMNS[1:]))
+    out = out.join(frozen).astype(object)
+    for x in "bi":
+        for season in slates["season"].unique():
+            path = os.path.join(season_dir or SEASON_DIR, f"predictions_{x}_{season}.csv")
+            if not os.path.exists(path):
+                continue
+            d = pd.read_csv(path).drop_duplicates("game_id").set_index("game_id")
+            p = d[f"p_home_{x}"].astype(float)
+            daily = pd.DataFrame({f"bob_{x}_pick": d[f"bob_{x}_pick"],
+                                  f"bob_{x}_prob": p.where(p >= 0.5, 1 - p),
+                                  f"bob_{x}_utc": d["frozen_utc"]}).reindex(out.index)
+            need = out[f"bob_{x}_pick"].isna()
+            for c in daily:
+                out[c] = out[c].where(~need, daily[c])
+    return out.reset_index()[BOBS_COLUMNS]
+
+
 def lock_time(game_date, tip_et=""):
     """When picks close: the listed tip time (ET) on game day, else midnight ET
     at the start of game day."""
@@ -74,6 +116,16 @@ def lock_time(game_date, tip_et=""):
 
 def is_locked(game_date, tip_et="", at=None):
     return (at or now_utc()) >= lock_time(game_date, tip_et)
+
+
+def hidden_game_ids(at=None):
+    """Slate games that haven't tipped: no other page may show any system's pick
+    for them, or it would spoil the blind contest."""
+    slates = load_slates()
+    if slates.empty:
+        return set()
+    return {g for g, d, t in zip(slates["game_id"], slates["date"], slates["tip_et"])
+            if not is_locked(d, t, at)}
 
 
 def current_slate_id(slates, today=None):
@@ -189,14 +241,17 @@ def results_from_predictions(preds):
                          "result_winner": r["winner"].values})
 
 
-def game_board(slates, picks, at=None, drafts_df=None, results=None):
+def game_board(slates, picks, at=None, drafts_df=None, results=None, bobs=None):
     """One row per slate game with what the page needs:
     state ∈ open | picked | missed | final | void; reveal (may we show the
     model's pick?); correctness once final; draft_pick (saved, not locked —
     never counts and never reveals anything).
 
     ``results`` (see results_from_predictions) settles games automatically; a
-    winner recorded by hand in the picks store still counts for old slates."""
+    winner recorded by hand in the picks store still counts for old slates.
+
+    ``bobs`` (see load_bobs) adds BOB-B's and BOB-I's picks. One frozen at or
+    after the lock is dropped: it might have known the result."""
     at = at or now_utc()
     if slates.empty:
         return slates
@@ -207,6 +262,14 @@ def game_board(slates, picks, at=None, drafts_df=None, results=None):
                 on="game_id", how="left")
     b["draft_pick"] = b["draft_pick"].astype(object).where(b["draft_pick"].notna(), None)
     b["lock_at"] = [lock_time(d, t) for d, t in zip(b["date"], b["tip_et"])]
+    if bobs is None or bobs.empty:
+        bobs = pd.DataFrame(columns=BOBS_COLUMNS)
+    b = b.merge(bobs[BOBS_COLUMNS], on="game_id", how="left")
+    for x in "bi":
+        ok = [isinstance(u, str) and datetime.fromisoformat(u) < lk
+              for u, lk in zip(b[f"bob_{x}_utc"], b["lock_at"])]
+        for c in ("pick", "prob"):
+            b[f"bob_{x}_{c}"] = b[f"bob_{x}_{c}"].astype(object).where(ok, None)
     # the database stamps created_utc; a pick only counts if it beat the lock
     b["picked_in_time"] = [
         isinstance(pu, str) and pu != "" and datetime.fromisoformat(pu) < lk
@@ -237,8 +300,20 @@ def game_board(slates, picks, at=None, drafts_df=None, results=None):
     b["winner"] = winner.where(final, None)
     # plain object comparisons: None/NaN never equal a team, and never raise
     b["model_correct"] = final & (b["winner"] == b["model_pick"].astype(object))
+    for x in "bi":
+        b[f"bob_{x}_correct"] = final & (b["winner"] == b[f"bob_{x}_pick"])
     b["user_correct"] = final & (b["winner"] == b["user_pick"])
     return b
+
+
+def _versus(f, pick_col):
+    """You vs one system on the finished games it has a pick for."""
+    g = f[f[pick_col].notna()]
+    d = g[g["user_pick"] != g[pick_col]]
+    return {"n": len(g), "w": int((g[pick_col] == g["winner"]).sum()),
+            "user_w": int(g["user_correct"].sum()), "disagree": len(d),
+            "dis_user": int(d["user_correct"].sum()),
+            "dis_system": int((d[pick_col] == d["winner"]).sum())}
 
 
 def scoreboard(board):
@@ -258,6 +333,7 @@ def scoreboard(board):
         "disagree": len(dis),
         "dis_user": int(dis["user_correct"].sum()),
         "dis_model": int(dis["model_correct"].sum()),
+        "systems": {s: _versus(f, pick) for s, (pick, _) in SYSTEMS.items()},
         "missed": int((board["state"] == "missed").sum()),
         "void": int((board["state"] == "void").sum()),
     }

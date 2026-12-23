@@ -2,15 +2,13 @@
 #
 # Ported from the old single-file app.py.
 
+import altair as alt
 import numpy as np
 import pandas as pd
 import streamlit as st
-import altair as alt
 
-import betting_strategies as bs
 import mm_model as mm
-
-from bob_pages.shared import *  # noqa: F401,F403 — loaders + helpers
+from bob_pages.shared import load_results
 
 
 def render():
@@ -94,8 +92,3 @@ def render():
             "Early rounds (more games, bigger seed gaps) are easiest; later "
             "rounds have few samples so accuracy is noisier."
         )
-
-
-# ──────────────────────────────────────────────────────────────
-# PAGE: MODEL BAKE-OFF
-# ──────────────────────────────────────────────────────────────

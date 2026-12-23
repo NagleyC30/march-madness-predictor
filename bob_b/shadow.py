@@ -84,22 +84,13 @@ def shadow_rows(todays, state, ratings, model, features, now):
     return pd.DataFrame(out, columns=SHADOW_COLUMNS)
 
 
-def run(today=None, dry_run=False):
-    now = datetime.now(timezone.utc)
-    today = today or now.astimezone(cbbd.ET).date()
-    season = bd.season_for(today)
-    art = mb.load_model_b()
-    if art is None:
-        raise SystemExit(f"No {mb.MODEL_B_FILE}. Train it: python -m bob_b.model_b train")
-    model, features = art["model"], art["meta"]["features"]
-
-    key = cbbd.get_key()
-    if not dry_run:
-        bx.update_season(season, key, through=today - timedelta(days=1))
+def next_game_availability(season, today):
+    """Every team's availability going into its next game, indexed by its
+    Barttorvik name, with today's news overrides applied."""
     box = bx.load_box(season)
-
-    table = av.availability_table(box)
-    state = av.next_game_state(table)
+    if box.empty:
+        return pd.DataFrame()
+    state = av.next_game_state(av.availability_table(box))
     state["override_notes"] = ""
     state, notes = av.apply_overrides(state, load_overrides(today), box)
     for n in notes:
@@ -112,7 +103,22 @@ def run(today=None, dry_run=False):
     matcher = mb.torvik_matcher()
     state = state.reset_index()
     state["team"] = [matcher.match(t) for t in state["team"]]
-    state = state[state["team"].notna()].drop_duplicates("team").set_index("team")
+    return state[state["team"].notna()].drop_duplicates("team").set_index("team")
+
+
+def run(today=None, dry_run=False):
+    now = datetime.now(timezone.utc)
+    today = today or now.astimezone(cbbd.ET).date()
+    season = bd.season_for(today)
+    art = mb.load_model_b()
+    if art is None:
+        raise SystemExit(f"No {mb.MODEL_B_FILE}. Train it: python -m bob_b.model_b train")
+    model, features = art["model"], art["meta"]["features"]
+
+    key = cbbd.get_key()
+    if not dry_run:
+        bx.update_season(season, key, through=today - timedelta(days=1))
+    state = next_game_availability(season, today)
 
     bob = bd.load_predictions(season)
     store = pd.read_csv(shadow_path(season)) if os.path.exists(shadow_path(season)) \

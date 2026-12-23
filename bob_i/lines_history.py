@@ -16,9 +16,8 @@
 
 import os
 import sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, timedelta
 
-import numpy as np
 import pandas as pd
 
 import cbbd

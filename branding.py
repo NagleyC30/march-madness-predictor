@@ -39,6 +39,16 @@ THEMES = {
 }
 DEFAULT_THEME = "Hardwood"
 
+# The three systems. One colour each, everywhere on the site, whatever else is
+# on screen; the market is a neutral reference, never a competitor colour.
+SYSTEM_COLORS = {"BOB": "#257de0", "BOB-B": "#f47230", "BOB-I": "#00b894"}
+REFERENCE_COLOR = "#8c8c8c"
+SYSTEM_BLURBS = {
+    "BOB": "The original: gradient-boosted trees on team ratings.",
+    "BOB-B": "BOB + who's missing: rotation players absent from recent box scores.",
+    "BOB-I": "Information theory: a simpler model on the most informative ratings.",
+}
+
 
 def _first_existing(names):
     for n in names:

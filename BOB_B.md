@@ -1,11 +1,11 @@
-# BOB-B: BOB + player availability (scaffold, 2026-12-21)
+# BOB-B: BOB + player availability (live in shadow since 2026-12-21)
 
 ## Does BOB use injury data today?
 
 **No.** BOB's only inputs are Barttorvik team-season rating differences plus a
 home-court flag (`game_model.py`). Nothing at the player level reaches the model.
-The Me-vs-BOB page even says so: *"Anything newer (injuries, last night's game)
-is yours to bring."* The project notes have flagged injuries as an untested
+The Me vs The BOBs page even says so: *"Anything newer (an injury, last night's
+game) is yours to bring."* The project notes have flagged injuries as an untested
 signal since the bake-off showed the ceiling comes from the information, not the
 algorithm.
 

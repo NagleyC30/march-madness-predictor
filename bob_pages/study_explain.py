@@ -2,15 +2,10 @@
 #
 # Ported from the old single-file app.py.
 
-import numpy as np
-import pandas as pd
-import streamlit as st
 import altair as alt
+import streamlit as st
 
-import betting_strategies as bs
-import mm_model as mm
-
-from bob_pages.shared import *  # noqa: F401,F403 — loaders + helpers
+from bob_pages.shared import load_explainers, load_raw
 
 
 def render():
@@ -20,7 +15,7 @@ def render():
         "A plain-English tour of the classifiers behind the predictions — what "
         "each one actually *does*, why we use several, and whether a neural "
         "network would help. The numbers that rank these models live on the "
-        "**Model Bake-off** page; this page explains the machinery."
+        "**Model study** tab; this one explains the machinery."
     )
 
     st.header("How the model sees a game")
@@ -135,13 +130,8 @@ def render():
         "small, tabular data they **overfit** — exactly what we saw (the MLP's "
         "log-loss blew up to 1.69). Gradient-boosted trees usually *beat* neural "
         "nets in this regime.\n"
-        "- **But \"just add more data\" isn't a free lunch.** We tested it: training "
-        "the same model on the **~90,000-game regular-season log** instead of ~1,000 "
-        "tournament games made tournament predictions **worse**, not better "
-        "(accuracy 0.80 vs 0.86; higher Brier and log-loss). Regular-season games "
-        "are a *different distribution* — blowouts, home courts, mismatches — so the "
-        "extra volume dilutes the tournament signal. More data only helps if it's "
-        "**on-distribution**; see the Bake-off's *\"more data\"* section.\n"
+        "- **More data isn't a free lunch.** Adding ~90,000 regular-season games made "
+        "tournament predictions worse; the **Model study** tab has the numbers.\n"
         "- **Calibration still applies.** Neural nets are miscalibrated out of the "
         "box too, so they'd need the same isotonic/Platt step the trees got.\n"
         "- **Deploy cost.** A real deep net means PyTorch/Keras — heavy for this "
@@ -156,8 +146,3 @@ def render():
         "teams), which we don't have — so it stays a labelled experiment, not the "
         "default."
     )
-
-
-# ──────────────────────────────────────────────────────────────
-# PAGE: BETTING SIMULATION
-# ──────────────────────────────────────────────────────────────

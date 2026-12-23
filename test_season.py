@@ -5,7 +5,6 @@
 #
 #   python -m pytest test_season.py -q
 
-import os
 from datetime import date, datetime, timedelta, timezone
 from unittest import mock
 
@@ -99,7 +98,8 @@ def test_season_page_renders_with_data(tmp_path):
         app = AppTest.from_function(_page)
         app.run(timeout=120)
         assert not app.exception, app.exception
-        labels = [m.label for m in app.metric]
-        assert "🏀 BOB" in labels and "Brier score" in labels
+        cards = " ".join(m.value for m in app.markdown)
+        assert all(f"**{s}**" in cards for s in ss.SYSTEMS)
+        assert [m.label for m in app.metric].count("Record") == 3
         assert any("Today's games" in s.value for s in app.subheader)
         assert len(app.dataframe) >= 2                    # today + recent results

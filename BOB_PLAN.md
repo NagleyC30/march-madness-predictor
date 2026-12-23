@@ -14,7 +14,7 @@ it is with data-mining methodology:
    72.3% on 46,964 games.
 2. **Live season:** every D1 game in 2026–27 is predicted the morning of and
    frozen before tip-off, then scored automatically. Shown next to baselines.
-3. **Me vs BOB:** a weekly 10-game blind contest, me against the model.
+3. **Me vs The BOBs:** a weekly 10-game blind contest, me against all three systems.
 
 Betting is a secondary lens ("can the picks beat the closing line?"), not the
 headline.

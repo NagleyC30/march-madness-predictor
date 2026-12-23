@@ -1,5 +1,5 @@
 # BOB's daily job: settle yesterday's games, freeze today's predictions, and on
-# Sundays build next week's Me-vs-BOB slate. Commits data/ back to main, which
+# Sundays build next week's Me vs The BOBs slate. Commits data/ back to main, which
 # redeploys the Streamlit app. Scheduled runs only fire from the default branch.
 #
 # Needs one repository secret: CBBD_API_KEY (free key from
@@ -82,6 +82,11 @@ jobs:
           DATE: ${{ github.event.inputs.date }}
         run: |
           if [ -n "$DATE" ]; then python -m bob_b.shadow --date "$DATE"; else python -m bob_b.shadow; fi
+      # BOB-B's and BOB-I's picks for the Me vs The BOBs slate (untipped games only).
+      - name: Freeze slate picks (BOB-B, BOB-I)
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        continue-on-error: true
+        run: python slate_bobs.py
       # Runs even when "Run BOB" failed on stale ratings: settled results still count.
       - name: Commit data
         if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' }}

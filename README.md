@@ -10,14 +10,14 @@ of evidence back every number:
   vs 63.4% for "pick the home team".
 - **Live season:** a daily GitHub Action freezes a prediction for every D1 game
   before tip-off and scores it the next morning. The 2026–27 record builds
-  up on the home page, next to three baselines (home team, better-rated team,
-  betting favorite).
+  up on the home page, side by side with BOB-B and BOB-I (live since Dec 21) and
+  the baselines (home team, better-rated team, betting favorite).
 
-And once a week you get to play against it: **Me vs BOB**.
+And once a week you get to play against all three: **Me vs The BOBs**.
 
 See **[BOB_PLAN.md](BOB_PLAN.md)** for the direction, the design decisions and
 the setup checklist, **[BOB_B.md](BOB_B.md)** for BOB-B (BOB + player
-availability inferred from box scores; scaffolded, not live yet) and
+availability inferred from box scores) and
 **[BOB_I.md](BOB_I.md)** for BOB-I (the information-theory system: mutual
 information, maximum entropy, entropy and KL selection).
 
@@ -25,9 +25,9 @@ information, maximum entropy, entropy and KL selection).
 
 | Page | What it does |
 |---|---|
-| **This Season** | BOB's live record vs baselines, today's picks, week-by-week accuracy, calibration, a team lookup (BOB's record in one team's games this season and the previous 3 / 5 / 10 seasons) and a by-conference table. |
+| **This Season** | BOB, BOB-B and BOB-I side by side on the live season: records, today's picks, week-by-week accuracy, recent results, a team lookup (this season and the previous 3 / 5 / 10 seasons), a by-conference table and calibration. One control picks which games count: the ones all three picked, or every BOB game. |
 | **Predict** | Any two teams, any season, home or neutral (tournament games are neutral). |
-| **Me vs BOB** | Each Sunday, 10 games for the week. Pick blind before tip-off, then BOB's pick is revealed. Scored automatically. |
+| **Me vs The BOBs** | Each Sunday, 10 games for the week. Pick blind before tip-off, then the three systems' picks are revealed. Scored automatically, against each one. |
 | **Track Record** | The backtest, the model study (6 algorithms, 5 training windows: why one model), and how it works. |
 | **Betting Lab** | Can the picks beat real closing lines? (Tournament study; secondary.) |
 | **BOB vs B vs I** | BOB, BOB-B and BOB-I on identical games: every game (accuracy, Brier, bits), locks, bets, head to head and calibration by entropy. Backtest 2018–2026 and the live season. |
@@ -48,10 +48,11 @@ GitHub Action (bob-daily.yml, ~8 a.m. ET, Nov–Apr)
        └─ Sundays: pick next week's 10 games → data/slates/
   └─ bob_i/shadow.py (once its model exists) → data/season/predictions_i_2027.csv
   └─ bob_b/shadow.py (once its model exists) → data/season/predictions_b_2027.csv
+  └─ slate_bobs.py → BOB-B's and BOB-I's slate picks → data/slates/bobs/
   └─ commits data/ → Streamlit Cloud redeploys
 ```
 
-The site never calls an API; it reads the committed files. Your Me-vs-BOB picks
+The site never calls an API; it reads the committed files. Your contest picks
 are the only thing written at runtime (Postgres, below).
 
 ## 🗂️ Project layout
@@ -62,12 +63,12 @@ are the only thing written at runtime (Postgres, below).
 | `bob_pages/` | One module per page (+ the study tabs and shared loaders). |
 | `bob_daily.py` | The daily job: ratings → settle → freeze → weekly slate. |
 | `cbbd.py` | CollegeBasketballData.com client + CBBD→Barttorvik team-name matcher. |
-| `season_stats.py` | Scores the live predictions vs baselines (pure pandas). |
-| `team_stats.py` | BOB's record by team and by conference, live season + point-in-time backtest (pure pandas). |
+| `season_stats.py` | Scores the three systems' live predictions vs baselines (pure pandas). |
+| `team_stats.py` | Each system's record by team and by conference, live season + point-in-time backtest (pure pandas). |
 | `game_model.py` | **The** BOB model: gradient boosting on rating differences + home court. |
 | `bob_i/` | BOB-I (information theory) + the three-way comparison behind the BOB vs B vs I page. See BOB_I.md. |
 | `bob_b/` | BOB-B (player availability). See BOB_B.md. |
-| `slate.py` / `slate_contest.py` / `contest.py` | Slate selection, contest rules, pick storage. |
+| `slate.py` / `slate_bobs.py` / `slate_contest.py` / `contest.py` | Slate selection, BOB-B's and BOB-I's slate picks, contest rules, pick storage. |
 | `fetch_data.py`, `backtest_pit.py` | Historical games + the point-in-time backtest. `backtest_pit.py` also writes `data/game_backtest_pit_games.csv` (every scored game), which feeds the past-season team and conference records. Run it on your PC (`python fetch_data.py --pit 2015 2026`, then `python backtest_pit.py`) and commit that file. |
 | `mm_model.py`, `model_bakeoff.py`, `backtest_odds.py`, `betting_strategies.py`, … | The finished tournament/betting studies behind the Track Record and Betting Lab pages. |
 | `update_current_season.py` | Pulls this season's Barttorvik ratings into `data/ratings.csv` and date-stamps them. |
@@ -85,7 +86,7 @@ streamlit run app.py
 python bob_daily.py --dry-run
 ```
 
-Tests: `python -m pytest test_bob_daily.py test_season.py -q`,
+Tests: `python -m pytest -q`,
 `python test_slate_contest.py`, `python test_app.py`.
 
 ## ☁️ Deploy to Streamlit Community Cloud
@@ -96,7 +97,7 @@ optional database URL below.
 
 ## 🗄️ Durable pick storage (Postgres)
 
-The **Me vs BOB** contest writes to a local CSV by default, which a cloud host
+The **Me vs The BOBs** contest writes to a local CSV by default, which a cloud host
 wipes on restart. To make picks permanent, point the app at any Postgres
 database. [Neon](https://neon.tech)'s free tier is the recommended host: its
 database sleeps when idle and wakes on the next connection, so it never needs

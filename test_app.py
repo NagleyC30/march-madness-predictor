@@ -2,7 +2,7 @@
 # no exception is raised.   python test_app.py
 from streamlit.testing.v1 import AppTest
 
-PAGES = ["This Season", "Predict", "Me vs BOB", "Track Record", "Betting Lab",
+PAGES = ["This Season", "Predict", "Me vs The BOBs", "Track Record", "Betting Lab",
          "BOB vs B vs I"]
 
 for page in PAGES:
