@@ -518,7 +518,8 @@ def run(today=None, slate=None, dry_run=False, allow_stale=False):
     hold = not (stale or backdated or allow_stale) and waiting_for_ratings(age, now)
     todays = games[games["date"] == today.isoformat()]
     if hold:
-        todays = todays[[tips_soon(s, now) for s in todays["start_utc"]]]
+        # a bool array, not a list: on a day with no games, df[[]] drops every column
+        todays = todays[np.array([tips_soon(s, now) for s in todays["start_utc"]], dtype=bool)]
         print(f"  waiting for today's ratings: until {HOLD_UNTIL_ET:%H:%M} ET, only "
               f"games within {HOLD_TIP_HOURS} hours of tip-off are frozen", flush=True)
     if not stale:

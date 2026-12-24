@@ -282,6 +282,22 @@ def test_guard_allow_stale_overrides(offline):
     assert ok and len(store) == 1 and store.iloc[0]["ratings_as_of"] == "unknown"
 
 
+def test_no_games_today_while_waiting_for_ratings(offline, monkeypatch):
+    """The overnight run on a day with no games (Dec 24, 2026) used to crash
+    with KeyError: 'home' while holding for the morning's ratings."""
+    class Overnight(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, 24, 6, 30, tzinfo=timezone.utc)      # 1:30 a.m. ET
+
+    offline.block_barttorvik()
+    offline.stamp.write_stamp(2027, as_of=date(2026, 12, 23))
+    monkeypatch.setattr(bd, "datetime", Overnight)
+    monkeypatch.setattr(cbbd, "api_get", lambda *a, **k: [])
+    store, ok = bd.run(slate=False)
+    assert ok and store.empty
+
+
 def test_cli_exit_code_on_stale(offline):
     offline.block_barttorvik()
     with pytest.raises(SystemExit) as e:
