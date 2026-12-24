@@ -21,11 +21,12 @@ availability inferred from box scores) and
 **[BOB_I.md](BOB_I.md)** for BOB-I (the information-theory system: mutual
 information, maximum entropy, entropy and KL selection).
 
-## ✨ The site (7 pages)
+## ✨ The site (8 pages)
 
 | Page | What it does |
 |---|---|
 | **This Season** | BOB, BOB-B and BOB-I side by side on the live season: records, today's picks, who's missing, upset alerts, week-by-week accuracy, recent results, a team lookup (this season and the previous 3 / 5 / 10 seasons), a by-conference table and calibration. One control picks which games count: the ones all three picked, or every BOB game. |
+| **Live Games** | Tonight's scores, updating every minute, with how each BOB's picks (and the family's, once signed in) are doing. Needs one secret: see "Live scores" below. |
 | **Predict** | Any two teams, any season, home or neutral (tournament games are neutral), plus what-if: another court, or players out. |
 | **Me vs The BOBs** | Each Sunday, 10 games for the week. Pick blind before tip-off, then the three systems' picks are revealed. Scored automatically, against each one, with streaks and badges. In March, a full 63-game bracket against theirs (until Selection Sunday, practice on last year's field). Invited family members sign in with Google and play too ([LEAGUE.md](LEAGUE.md)). |
 | **Teams** | Who's hot, rating trends and a sortable table of every team's stats (CBBD data). |
@@ -74,6 +75,7 @@ are the only thing written at runtime (Postgres, below).
 | `bob_i/` | BOB-I (information theory) + the three-way comparison behind the BOB vs B vs I page. See BOB_I.md. |
 | `bob_b/` | BOB-B (player availability). See BOB_B.md. |
 | `slate.py` / `slate_bobs.py` / `slate_contest.py` / `contest.py` | Slate selection, BOB-B's and BOB-I's slate picks, contest rules, pick storage. |
+| `live.py` | Joins tonight's frozen picks to CBBD's live scoreboard. For watching only; nothing is saved. |
 | `league.py` | The invite-only family league: who a visitor is, and the standings (straight up and confidence points). |
 | `recap.py` | Draws the league's weekly recap picture. |
 | `bracket_contest.py` | The March bracket battle: field, the BOBs' brackets (frozen once), results and scoring in `data/brackets/`. |
@@ -145,6 +147,21 @@ locked fields (teams, both picks, lines) can't be edited, a pending game can be
 settled exactly once, and settled games are read-only. Run `python
 test_contest_store.py` for the CSV path; set `TEST_DB` to a scratch Postgres URL to
 test the database path too (it drops the `contest_picks` table).
+
+## 🔴 Live scores
+
+**Live Games** needs a CollegeBasketballData key on Tier 1 or higher (the $5 plan is Tier 2). In
+Streamlit Cloud, open the app's **Settings → Secrets** and add this at the bottom:
+
+```toml
+[cbbd]
+api_key = "your CBBD key"
+```
+
+Everyone watching shares one request a minute, and only while games are on. When tested
+(December 2026) those requests didn't count against the monthly limit. If they ever do,
+the page pauses itself at 3,000 calls left so the daily job keeps working. Without the
+key, the page still lists tonight's games and picks.
 
 ## 🔬 The tournament-model study (historical)
 

@@ -89,7 +89,7 @@ def _retry_after(err, default, cap=60):
         return default
 
 
-def api_get(path, params, key, retries=3):
+def api_get(path, params, key, retries=3, timeout=60):
     """GET a CBBD endpoint and return parsed JSON. Clear errors on 401/429."""
     url = f"{BASE_URL}{path}?{urlencode({k: v for k, v in params.items() if v is not None})}"
     req = Request(url, headers={"Authorization": f"Bearer {key}",
@@ -98,7 +98,7 @@ def api_get(path, params, key, retries=3):
     last = None
     for attempt in range(retries):
         try:
-            with urlopen(req, timeout=60) as resp:
+            with urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read())
         except HTTPError as e:              # noqa: PERF203
             if e.code == 401:
@@ -112,7 +112,8 @@ def api_get(path, params, key, retries=3):
             last = e
         except URLError as e:
             last = e
-        time.sleep(2 * (attempt + 1))
+        if attempt < retries - 1:
+            time.sleep(2 * (attempt + 1))
     raise CBBDError(f"CBBD request failed after {retries} tries: {url} ({last})")
 
 
