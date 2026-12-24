@@ -44,13 +44,13 @@ def names(members, owner_name="Owner"):
 
 
 def valid_picks(slates, picks):
-    """Everyone's slate picks that beat the tip-off: player, game_id, user_pick."""
+    """Everyone's slate picks that beat the tip-off: player, game_id, user_pick, points."""
     lock = {g: sc.lock_time(d, t) for g, d, t in
             zip(slates["game_id"], slates["date"], slates["tip_et"])}
     ok = [g in lock and bool(c) and datetime.fromisoformat(c) < lock[g]
           for g, c in zip(picks["slate_game_id"], picks["created_utc"])]
     p = picks[pd.Series(ok, index=picks.index, dtype=bool)]
-    return p[["player", "slate_game_id", "user_pick"]].rename(columns={"slate_game_id": "game_id"})
+    return p[["player", "slate_game_id", "user_pick", "points"]].rename(columns={"slate_game_id": "game_id"})
 
 
 def weeks_over(slates, results):
@@ -66,26 +66,36 @@ def finished_games(slates, results, bobs, since):
     return f.merge(bobs, on="game_id", how="left") if len(f) else f
 
 
-def standings(finished, picks, who, over=()):
+def standings(finished, picks, who, over=(), bob_points=None):
     """One row per player and BOB, best first: right, games, picked, accuracy and
-    weeks won (most right in a week in ``over``; a tie counts for everyone tied)."""
+    weeks won (most right in a week in ``over``; a tie counts for everyone tied).
+    With ``bob_points`` (slate_contest.bob_points) it's the confidence game: the
+    same table led by points, which also decide the weeks. A pick with no points
+    scores none."""
     won = dict(zip(finished["game_id"], finished["result_winner"]))
     week = dict(zip(finished["game_id"], finished["slate_id"]))
     calls = {name: dict(zip(p["game_id"], p["user_pick"]))
              for pid, name in who.items() for p in [picks[picks["player"] == pid]]}
     calls.update({s: dict(zip(finished["game_id"], finished[c]))
                   for s, (c, _) in sc.SYSTEMS.items() if c in finished})
+    worth = {}
+    if bob_points is not None:
+        worth = {name: dict(zip(p["game_id"], p["points"].fillna(0).astype(int)))
+                 for pid, name in who.items() for p in [picks[picks["player"] == pid]]}
+        worth.update({s: dict(zip(bob_points["game_id"], bob_points[s].fillna(0).astype(int)))
+                      for s in sc.SYSTEMS})
     rows, by_week = [], {}
     for name, c in calls.items():
         mine = {g: t for g, t in c.items() if g in won and isinstance(t, str)}
         right = [g for g, t in mine.items() if t == won[g]]
         for g in right:
             by_week.setdefault(week[g], {}).setdefault(name, 0)
-            by_week[week[g]][name] += 1
-        rows.append({"Player": name, "Right": len(right), "Games": len(won), "Picked": len(mine),
+            by_week[week[g]][name] += worth[name].get(g, 0) if worth else 1
+        points = {"Points": sum(worth[name].get(g, 0) for g in right)} if worth else {}
+        rows.append({"Player": name, **points, "Right": len(right), "Games": len(won), "Picked": len(mine),
                      "Accuracy": 100 * len(right) / len(mine) if mine else None})
-    top = [n for s, w in by_week.items() if s in over for n, k in w.items() if k == max(w.values())]
+    top = [n for s, w in by_week.items() if s in over for n, k in w.items() if k and k == max(w.values())]
     t = pd.DataFrame(rows)
     t["Weeks won"] = t["Player"].map(top.count)
-    return t.sort_values(["Right", "Accuracy"], ascending=False, na_position="last",
+    return t.sort_values(["Points", "Right", "Accuracy"] if worth else ["Right", "Accuracy"], ascending=False, na_position="last",
                          kind="stable").reset_index(drop=True)

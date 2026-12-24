@@ -252,6 +252,26 @@ def _dot(system):
     return f"<span style='color:{brand.SYSTEM_COLORS[system]}'>●</span>"
 
 
+_PTS = {s: "pts_" + s.lower().replace("-", "_") for s in sc.SYSTEMS}
+
+
+def _pts(n):
+    return "" if n is None or pd.isna(n) else f" for {int(n)} point{'s' if n != 1 else ''}"
+
+
+def _choose_points(g, draft, taken, size):
+    """The confidence picker: numbers not on a locked pick this week."""
+    # (the key changes with the saved number, so a swap elsewhere shows up here)
+    free = [n for n in range(size, 0, -1) if n not in taken["locked"]]
+    on = {n: t for n, (gid, t) in taken["drafts"].items() if gid != g.game_id}
+    mine = int(g.draft_points) if draft and pd.notna(g.draft_points) else None
+    return st.selectbox(
+        "Confidence points", free, index=free.index(mine) if mine in free else None,
+        key=f"points_{g.game_id}_{mine}", placeholder=f"{size} = surest",
+        format_func=lambda n: f"{n} (swaps with your {on[n]} draft)" if n in on else str(n),
+        help="What this pick earns if it's right. Each number is used once a week.")
+
+
 def _revealed(g):
     """The three systems' picks, one line each, marked once the game is final."""
     lines = []
@@ -261,7 +281,8 @@ def _revealed(g):
             lines.append(f"{_dot(s)} {s}: no pick frozen for this game")
             continue
         mark = "" if g.state != "final" else " ✅" if team == g.winner else " ❌"
-        lines.append(f"{_dot(s)} {s}: **{team}** ({float(getattr(g, prob)):.1%}){mark}")
+        lines.append(f"{_dot(s)} {s}: **{team}** ({float(getattr(g, prob)):.1%})"
+                     f"{_pts(getattr(g, _PTS[s], None))}{mark}")
     return "  \n".join(lines)
 
 
@@ -274,10 +295,10 @@ def _family(g, family):
         st.caption(f"👪 {len(others)} of the family locked this one.")
         return
     mark = (lambda t: "") if not g.winner else (lambda t: " ✅" if t == g.winner else " ❌")
-    st.markdown("👪 " + " · ".join(f"{x_md(n)}: **{t}**{mark(t)}" for n, t in others))
+    st.markdown("👪 " + " · ".join(f"{x_md(n)}: **{t}**{_pts(k)}{mark(t)}" for n, t, k in others))
 
 
-def _game_card(g, stats, viewer, card=None, family=None):
+def _game_card(g, stats, viewer, card=None, family=None, taken=None, size=10):
     watch = extras.tv().get(g.game_id) or (card or {}).get("tv")
     with st.container(border=True):
         top, badge = st.columns([4, 2])
@@ -303,29 +324,34 @@ def _game_card(g, stats, viewer, card=None, family=None):
             choice = st.radio("Your pick", teams, horizontal=True,
                               key=f"pick_{g.game_id}",
                               index=teams.index(draft) if draft else None)
+            points, ready, same = None, choice is not None, choice == draft
+            if sc.has_points(g.week_start):
+                points = _choose_points(g, draft, taken, size)
+                ready = ready and points is not None
+                same = same and points == (None if pd.isna(g.draft_points) else int(g.draft_points))
             c1, c2, _ = st.columns([1, 1, 2])
             if c1.button("💾 Save draft", key=f"draft_{g.game_id}",
-                         disabled=choice is None or choice == draft):
+                         disabled=choice is None or same):
                 try:
-                    sc.save_draft(g._asdict(), choice, player=viewer.id)
+                    sc.save_draft(g._asdict(), choice, player=viewer.id, points=points, size=size)
                     st.rerun()
                 except ValueError as e:
                     st.error(str(e))
             if c2.button("🔒 Lock my pick", key=f"lock_{g.game_id}",
-                         disabled=choice is None, type="primary"):
+                         disabled=not ready, type="primary"):
                 try:
-                    sc.lock_pick(g._asdict(), choice, player=viewer.id)
+                    sc.lock_pick(g._asdict(), choice, player=viewer.id, points=points, size=size)
                     st.rerun()
                 except ValueError as e:          # incl. contest.AlreadyPicked
                     st.error(str(e))
             if draft:
-                st.caption(f"💾 Draft saved: **{draft}**. It's not locked and won't count "
+                st.caption(f"💾 Draft saved: **{draft}**{_pts(g.draft_points)}. It's not locked and won't count "
                            "unless you lock it before tip-off.")
             st.caption("The BOBs' picks stay hidden until you lock yours.")
             return
 
         if g.state in ("picked", "final"):
-            you = f"🧑 {'You' if viewer else 'Owner'}: **{g.user_pick}**"
+            you = f"🧑 {'You' if viewer else 'Owner'}: **{g.user_pick}**{_pts(g.points)}"
             if g.state == "final":
                 you += " ✅" if g.user_correct else " ❌"
             st.markdown(f"{you}  \n{_revealed(g)}", unsafe_allow_html=True)
@@ -374,6 +400,26 @@ def _scoreboard(board):
                f"({sb['void']}) count for nobody.")
 
 
+def _confidence(slates, results, bobs, pts, viewer):
+    """The viewer (or, for a visitor, the owner) against the BOBs on points."""
+    if not slates["week_start"].map(sc.has_points).any():
+        return
+    st.subheader("🎯 Confidence points")
+    done = lg.finished_games(slates, results, bobs, sc.CONFIDENCE_START)
+    if done.empty:
+        st.info("No results yet. A right pick earns its confidence points.")
+        return
+    who = {viewer.id if viewer else ct.OWNER: "You" if viewer else "Owner"}
+    t = lg.standings(done, lg.valid_picks(slates, ct.load_picks(None)), who,
+                     lg.weeks_over(slates, results), pts).set_index("Player")
+    for col, (name, r) in zip(st.columns(4), t.loc[[*who.values(), *sc.SYSTEMS]].iterrows()):
+        col.metric(name, f"{r['Points']} points", f"{r['Weeks won']} week"
+                   f"{'s' if r['Weeks won'] != 1 else ''} won", delta_color="off", delta_arrow="off")
+    d = date.fromisoformat(sc.CONFIDENCE_START)
+    st.caption(f"Counts every finished game from the week of {d:%b} {d.day} on. A game you didn't pick "
+               "earns nothing, so don't leave points unused.")
+
+
 def _badges(board, market):
     st.subheader("🎖️ Streaks and badges")
     now, best = x.streaks(board)
@@ -403,7 +449,7 @@ def _family_picks(viewer, members, slates):
     out = {}
     for p in lg.valid_picks(slates, ct.load_picks(None)).itertuples(index=False):
         if p.player != viewer.id and p.player in who:
-            out.setdefault(p.game_id, []).append((who[p.player], p.user_pick))
+            out.setdefault(p.game_id, []).append((who[p.player], p.user_pick, p.points))
     return {g: sorted(v) for g, v in out.items()}
 
 
@@ -507,11 +553,22 @@ def render():
                    "BOB used for its picks. Anything newer (an injury, last night's "
                    "game) is yours to bring.")
     family = _family_picks(viewer, members, slates)
+    pts = sc.bob_points(slates, bobs)
+    week = week.merge(pts.rename(columns=_PTS), on="game_id", how="left")
+    mine = week[week.points.notna()] if viewer else week[:0]
+    drafts = week[(week.state == "open") & week.draft_points.notna()]
+    taken = {"locked": set(mine.points.astype(int)),
+             "drafts": {int(g.draft_points): (g.game_id, g.draft_pick) for g in drafts.itertuples()}}
+    if sc.has_points(starts[sel]):
+        st.info(f"**Confidence points:** give each pick a number, {len(week)} for your surest down to "
+                "1, each used once. A right pick earns its points. They lock with your pick. The "
+                "BOBs play too. The straight-up record doesn't use them.")
     for g in week.itertuples(index=False):
-        _game_card(g, stats, viewer, cards.get(g.game_id), family)
+        _game_card(g, stats, viewer, cards.get(g.game_id), family, taken, len(week))
 
     st.divider()
     _scoreboard(board)
+    _confidence(slates, results, bobs, pts, viewer)
     _badges(board, market)
 
     past = board[board.state.isin(["final", "missed", "void"])]

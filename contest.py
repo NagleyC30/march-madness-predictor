@@ -49,7 +49,7 @@ OWNER = "owner"            # you; family-league members are "m<id>" (league_memb
 COLUMNS = ["id", "created_utc", "season", "team_a", "team_b", "location",
            "user_pick", "user_conf", "model_pick", "model_prob_pick",
            "ml_a", "ml_b", "status", "actual_winner", "settled_utc",
-           "slate_game_id", "player"]
+           "slate_game_id", "player", "slate_id", "points"]
 
 
 def _now():
@@ -115,6 +115,12 @@ _SCHEMA = [
     """CREATE UNIQUE INDEX IF NOT EXISTS contest_picks_player_game
        ON contest_picks (player, slate_game_id) WHERE slate_game_id IS NOT NULL""",
     "DROP INDEX IF EXISTS contest_picks_slate_game",      # one pick per game, for everyone
+    # Confidence points: what a right pick is worth, locked with the pick. Each
+    # player uses each number once per weekly slate. Older picks have none.
+    "ALTER TABLE contest_picks ADD COLUMN IF NOT EXISTS slate_id TEXT",
+    "ALTER TABLE contest_picks ADD COLUMN IF NOT EXISTS points INTEGER CHECK (points > 0)",
+    """CREATE UNIQUE INDEX IF NOT EXISTS contest_picks_player_points
+       ON contest_picks (player, slate_id, points) WHERE points IS NOT NULL""",
     # Commit-then-reveal, enforced by the database: the picks, teams and lock time
     # can never change; only a pending row can be settled; settled rows are final.
     """CREATE OR REPLACE FUNCTION contest_picks_guard() RETURNS trigger AS $$
@@ -140,7 +146,9 @@ _SCHEMA = [
            OR NEW.ml_a IS DISTINCT FROM OLD.ml_a
            OR NEW.ml_b IS DISTINCT FROM OLD.ml_b
            OR NEW.slate_game_id IS DISTINCT FROM OLD.slate_game_id
-           OR NEW.player IS DISTINCT FROM OLD.player THEN
+           OR NEW.player IS DISTINCT FROM OLD.player
+           OR NEW.slate_id IS DISTINCT FROM OLD.slate_id
+           OR NEW.points IS DISTINCT FROM OLD.points THEN
             RAISE EXCEPTION 'locked pick fields cannot be changed';
         END IF;
         IF NEW.status = 'settled' THEN
@@ -162,6 +170,8 @@ _SCHEMA = [
     "ALTER TABLE slate_drafts DROP CONSTRAINT IF EXISTS slate_drafts_pkey",
     """CREATE UNIQUE INDEX IF NOT EXISTS slate_drafts_player_game
        ON slate_drafts (player, game_id)""",
+    "ALTER TABLE slate_drafts ADD COLUMN IF NOT EXISTS slate_id TEXT",
+    "ALTER TABLE slate_drafts ADD COLUMN IF NOT EXISTS points INTEGER",
     # The family league's guest list. A removed member keeps their row, so their
     # picks still have a name and coming back restores their record.
     """CREATE TABLE IF NOT EXISTS league_members (
@@ -304,10 +314,11 @@ def _normalize(df):
     # column to object/"" so equality checks and later writes both work.
     str_cols = ["created_utc", "team_a", "team_b", "location", "user_pick",
                 "model_pick", "status", "actual_winner", "settled_utc",
-                "slate_game_id"]
+                "slate_game_id", "slate_id"]
     for c in str_cols:
         df[c] = df[c].fillna("").astype(str).replace({"nan": "", "NaT": ""})
     df["player"] = df["player"].astype(object).where(df["player"].notna(), OWNER)
+    df["points"] = pd.to_numeric(df["points"], errors="coerce").astype(float)
     return df[COLUMNS]
 
 
@@ -341,35 +352,51 @@ class AlreadyPicked(ValueError):
     """A pick for this weekly-slate game is already locked."""
 
 
+class PointsUsed(ValueError):
+    """Another locked pick this week already has these confidence points."""
+
+    def __init__(self, points):
+        super().__init__(f"You already used {points} on another game this week.")
+
+
 def add_pick(season, team_a, team_b, location, user_pick,
              model_pick, model_prob_pick, user_conf=None, ml_a=None, ml_b=None,
-             slate_game_id=None, player=OWNER):
+             slate_game_id=None, player=OWNER, slate_id=None, points=None):
     """Record one game: my pick and the model's pick, captured together and
     timestamped. Returns the new row id. ``slate_game_id`` ties the pick to a
-    weekly-slate game; a second pick for the same game raises AlreadyPicked."""
+    weekly-slate game; a second pick for the same game raises AlreadyPicked, and
+    confidence ``points`` already used in that slate raise PointsUsed."""
     if _use_db():
         try:
             with _get_engine().begin() as con:
                 return int(con.execute(sa.text(
                     """INSERT INTO contest_picks
                        (season, team_a, team_b, location, user_pick, user_conf,
-                        model_pick, model_prob_pick, ml_a, ml_b, slate_game_id, player)
+                        model_pick, model_prob_pick, ml_a, ml_b, slate_game_id, player,
+                        slate_id, points)
                        VALUES (:season, :team_a, :team_b, :location, :user_pick,
-                               :user_conf, :model_pick, :prob, :ml_a, :ml_b, :sg, :player)
+                               :user_conf, :model_pick, :prob, :ml_a, :ml_b, :sg, :player,
+                               :slate, :points)
                        RETURNING id"""),
                     {"season": int(season), "team_a": team_a, "team_b": team_b,
                      "location": location, "user_pick": user_pick,
                      "user_conf": user_conf, "model_pick": model_pick,
                      "prob": round(float(model_prob_pick), 4),
                      "ml_a": ml_a, "ml_b": ml_b, "sg": slate_game_id,
-                     "player": player}).scalar_one())
+                     "player": player, "slate": slate_id,
+                     "points": points}).scalar_one())
         except sa.exc.IntegrityError as e:
             if slate_game_id and "contest_picks_player_game" in str(e):
                 raise AlreadyPicked("You already locked a pick for this game.") from e
+            if points and "contest_picks_player_points" in str(e):
+                raise PointsUsed(points) from e
             raise
     df = load_picks(None)
     if slate_game_id and ((df["slate_game_id"] == slate_game_id) & (df["player"] == player)).any():
         raise AlreadyPicked("You already locked a pick for this game.")
+    if points and ((df["slate_id"] == slate_id) & (df["points"] == points)
+                   & (df["player"] == player)).any():
+        raise PointsUsed(points)
     new_id = 1 if df.empty else int(pd.to_numeric(df["id"]).max()) + 1
     row = {
         "id": new_id, "created_utc": _now(), "season": season,
@@ -379,6 +406,7 @@ def add_pick(season, team_a, team_b, location, user_pick,
         "ml_a": ml_a, "ml_b": ml_b, "status": "pending",
         "actual_winner": "", "settled_utc": "",
         "slate_game_id": slate_game_id or "", "player": player,
+        "slate_id": slate_id or "", "points": points,
     }
     df = pd.concat([df, pd.DataFrame([row])], ignore_index=True)
     save_picks(df)
@@ -477,7 +505,7 @@ def scoreboard(df=None):
 
 # ── Slate drafts (saved, not locked) ────────────────────────────
 
-DRAFT_COLUMNS = ["game_id", "user_pick", "saved_utc", "player"]
+DRAFT_COLUMNS = ["game_id", "user_pick", "saved_utc", "player", "slate_id", "points"]
 
 
 def _drafts_file():
@@ -485,13 +513,14 @@ def _drafts_file():
 
 
 def load_drafts(player=OWNER):
-    """One player's saved-but-unlocked slate picks: game_id, user_pick, saved_utc."""
+    """One player's saved-but-unlocked slate picks (DRAFT_COLUMNS)."""
     if _use_db():
-        df = pd.read_sql(sa.text("SELECT game_id, user_pick, saved_utc, player "
+        df = pd.read_sql(sa.text("SELECT game_id, user_pick, saved_utc, player, slate_id, points "
                                  "FROM slate_drafts WHERE player = :p"),
                          _get_engine(), params={"p": player})
         df["saved_utc"] = pd.to_datetime(df["saved_utc"], utc=True).dt.strftime(
             "%Y-%m-%dT%H:%M:%S+00:00")
+        df["points"] = df["points"].astype(float)
         return df[DRAFT_COLUMNS]
     df = _drafts_csv()
     return df[df["player"] == player].reset_index(drop=True)
@@ -502,25 +531,56 @@ def _drafts_csv():
     df = pd.read_csv(path, dtype=str) if os.path.exists(path) else pd.DataFrame()
     df = df.reindex(columns=DRAFT_COLUMNS).astype(object)
     df["player"] = df["player"].where(df["player"].notna(), OWNER)
+    df["points"] = pd.to_numeric(df["points"]).astype(float)
     return df
 
 
-def save_draft(game_id, user_pick, player=OWNER):
+def save_draft(game_id, user_pick, player=OWNER, slate_id=None, points=None):
     """Save (or change) a draft pick for a slate game. A draft never counts and
-    never reveals the model's pick; only locking does."""
+    never reveals the model's pick; only locking does. Confidence points another
+    draft in the slate holds are swapped with this one's old points."""
+    release_points(game_id, player, slate_id, points)
     if _use_db():
         with _get_engine().begin() as con:
             con.execute(sa.text(
-                """INSERT INTO slate_drafts (game_id, user_pick, player) VALUES (:g, :k, :p)
-                   ON CONFLICT (player, game_id) DO UPDATE
-                   SET user_pick = EXCLUDED.user_pick, saved_utc = now()"""),
-                {"g": game_id, "k": user_pick, "p": player})
+                """INSERT INTO slate_drafts (game_id, user_pick, player, slate_id, points)
+                   VALUES (:g, :k, :p, :s, :n) ON CONFLICT (player, game_id) DO UPDATE
+                   SET user_pick = EXCLUDED.user_pick, slate_id = EXCLUDED.slate_id,
+                       points = EXCLUDED.points, saved_utc = now()"""),
+                {"g": game_id, "k": user_pick, "p": player, "s": slate_id, "n": points})
         return
     df = _drafts_csv()
     df = df[~((df["game_id"] == game_id) & (df["player"] == player))]
-    row = pd.DataFrame([[game_id, user_pick, _now(), player]], columns=DRAFT_COLUMNS)
+    row = pd.DataFrame([[game_id, user_pick, _now(), player, slate_id, points]],
+                       columns=DRAFT_COLUMNS)
     os.makedirs(DATA_DIR, exist_ok=True)
-    pd.concat([df, row], ignore_index=True).to_csv(_drafts_file(), index=False)
+    (row if df.empty else pd.concat([df, row], ignore_index=True)).to_csv(
+        _drafts_file(), index=False)
+
+
+def release_points(game_id, player, slate_id, points):
+    """Another draft in the slate that holds ``points`` gets this game's old
+    points instead (or none)."""
+    if not points:
+        return
+    d = load_drafts(player)
+    old = d.loc[d["game_id"] == game_id, "points"].dropna()
+    old = int(old.iloc[0]) if len(old) else None
+    if old == points:
+        return
+    if _use_db():
+        with _get_engine().begin() as con:
+            con.execute(sa.text(
+                """UPDATE slate_drafts SET points = :old WHERE player = :p
+                   AND slate_id = :s AND points = :n AND game_id <> :g"""),
+                {"old": old, "p": player, "s": slate_id, "n": points, "g": game_id})
+        return
+    df = _drafts_csv()
+    hit = ((df["player"] == player) & (df["slate_id"] == slate_id)
+           & (df["points"] == points) & (df["game_id"] != game_id))
+    if hit.any():
+        df.loc[hit, "points"] = old
+        df.to_csv(_drafts_file(), index=False)
 
 
 def delete_draft(game_id, player=OWNER):

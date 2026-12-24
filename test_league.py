@@ -117,7 +117,7 @@ def test_late_picks_dont_count(store):
     s = _slate(str(store))
     p = pd.DataFrame({"player": "m1", "slate_game_id": s.game_id[:2],
                       "created_utc": ["2026-11-11T00:00:00+00:00", "2026-11-11T00:00:00+00:00"],
-                      "user_pick": ["VCU", "Kansas"]})
+                      "user_pick": ["VCU", "Kansas"], "points": None})
     assert lg.valid_picks(s, p).user_pick.tolist() == ["Kansas"]
 
 
@@ -212,3 +212,116 @@ def test_family_brackets_wait_for_yours(both):
     assert set(bracket_battle._family(2027, me, names, False)) == {"Ann"}     # Ben can still change his
     assert set(bracket_battle._family(2027, me, names, True)) == {"Ann", "Ben"}
     assert bracket_battle._family(2027, None, names, True) == {}
+
+
+# ── Confidence points ───────────────────────────────────────────
+
+@pytest.fixture
+def points_on(monkeypatch):
+    monkeypatch.setattr(sc, "CONFIDENCE_START", "2026-11-09")
+
+
+def test_points_lock_once_a_week(both, points_on):
+    a, b, c = _slate(str(both)).iloc[:3].to_dict("records")
+    kw = dict(at=EARLY, size=5)
+    with pytest.raises(ValueError, match="confidence points first"):
+        sc.lock_pick(a, "Houston", **kw)
+    for bad in (0, 6, 2.5):
+        with pytest.raises(ValueError, match="1 to 5"):
+            sc.lock_pick(a, "Houston", points=bad, **kw)
+    sc.lock_pick(a, "Houston", points=5, **kw)
+    with pytest.raises(ct.PointsUsed):
+        sc.lock_pick(b, "Kansas", points=5, **kw)
+    with pytest.raises(ct.PointsUsed):
+        sc.save_draft(b, "Kansas", points=5, **kw)
+    sc.lock_pick(b, "Kansas", points=5, player="m1", **kw)           # each player has their own
+    sc.save_draft(b, "Kansas", points=3, **kw)
+    sc.save_draft(c, "SMU", points=2, **kw)
+    sc.save_draft(c, "SMU", points=3, **kw)                           # swaps with b
+    held = lambda: sc.drafts().set_index("game_id").draft_points.to_dict()  # noqa: E731
+    assert held() == {b["game_id"]: 2, c["game_id"]: 3}
+    sc.lock_pick(b, "Kansas", points=3, **kw)                         # locking swaps too
+    assert held() == {c["game_id"]: 2} and sc.used_points(a["slate_id"]) == {5, 3}
+    assert sc.used_points(a["slate_id"], "m1") == {5}
+
+
+def test_lock_all_drafts_needs_points(store, points_on):
+    s = _slate(str(store))
+    a, b = s.iloc[:2].to_dict("records")
+    sc.save_draft(a, "Houston", EARLY, points=4, size=5)
+    sc.save_draft(b, "Kansas", EARLY)                                 # no number yet: fine for a draft
+    board = sc.game_board(s, sc.slate_picks(), at=EARLY, drafts_df=sc.drafts())
+    with mock.patch.object(sc, "slate_size", lambda _: 5):
+        n, errors = sc.lock_saved_drafts(board, EARLY)
+    assert n == 1 and "confidence points first" in errors[0]
+    assert sc.slate_picks().points.tolist() == [4]
+
+
+def test_no_points_before_the_start(store):
+    g = _slate(str(store)).iloc[0].to_dict()
+    sc.lock_pick(g, "Houston", EARLY, points=7)
+    assert sc.slate_picks().points.isna().all()
+
+
+def test_bobs_rank_their_own_picks(store, points_on):
+    s = _slate(str(store))
+    s["model_prob_pick"] = [.6, .9, .55, .7, .6]
+    bobs = pd.DataFrame({"game_id": s.game_id, "bob_b_pick": ["VCU", None, "SMU", None, "X"],
+                         "bob_b_prob": [.8, None, .9, None, .5]}).reindex(columns=sc.BOBS_COLUMNS)
+    p = sc.bob_points(s, bobs).set_index("game_id").loc[s.game_id]
+    assert p["BOB"].tolist() == [3, 5, 1, 4, 2]            # the tie at 60% goes by game id
+    assert p["BOB-B"].dropna().tolist() == [4, 5, 3]        # its three picks take the top numbers
+    assert p["BOB-I"].isna().all()
+
+
+def test_points_standings_and_recap(store, points_on):
+    import recap
+    s = _slate(str(store))
+    ids = s.game_id.tolist()
+    results = pd.DataFrame({"game_id": ids, "result_status": ["final"] * 4 + ["void"],
+                            "result_winner": ["VCU", "Kansas", "SMU", "Louisville", None]})
+    bobs = pd.DataFrame({"game_id": ids}).reindex(columns=sc.BOBS_COLUMNS)
+    picks = pd.DataFrame([("owner", ids[0], "VCU", 1), ("owner", ids[1], "Kansas", 2),
+                          ("owner", ids[2], "SMU", None), ("m1", ids[0], "VCU", 5),
+                          ("m1", ids[3], "St. John's", 4)],
+                         columns=["player", "game_id", "user_pick", "points"])
+    who = {"owner": "Chief", "m1": "Ann 🏀"}
+    r = recap.build(s.slate_id[0], s, results, bobs, picks, who, "2026-11-01")
+    t = r["week"].set_index("Player")
+    assert t.loc["Ann 🏀", ["Points", "Right"]].tolist() == [5, 1]
+    assert t.loc["Chief", ["Points", "Right"]].tolist() == [3, 3]
+    assert t.loc["Chief", "Weeks won"] == 0 and r["over"]
+    straight = lg.standings(lg.finished_games(s, results, bobs, "2026-11-01"), picks, who)
+    assert straight.iloc[0]["Player"] == "Chief" and "Points" not in straight
+    assert r["best"]["names"] and r["worst"] == {**r["worst"], "names": ["Ann 🏀"], "pick": "St. John's"}
+    assert recap.draw(r)[:8] == b"\x89PNG\r\n\x1a\n"
+    assert recap.build("nope", s, results, bobs, picks, who, "2026-11-01") is None
+
+
+def test_points_on_the_page(store, points_on):
+    s = _slate(str(store))
+    ct.invite("ann@example.com", "Ann")
+    g0, g1 = s.iloc[0].to_dict(), s.iloc[1].to_dict()
+    sc.lock_pick(g0, "Houston", EARLY, points=5, size=5)
+    with _As(str(store), "ann@example.com") as app:
+        def box(g):
+            return next(b for b in app.selectbox if (b.key or "").startswith(f"points_{g['game_id']}"))
+        lock = f"lock_{g0['game_id']}"
+        assert "Houston** for" not in _text(app)                 # Ann hasn't locked: no peeking
+        app.radio(key=f"pick_{g0['game_id']}").set_value("VCU").run()
+        assert app.button(key=lock).disabled                     # a pick alone isn't enough
+        box(g0).set_value(5).run()
+        app.button(key=f"draft_{g0['game_id']}").click().run()
+        assert "Draft saved: **VCU** for 5 points" in _text(app)
+        app.radio(key=f"pick_{g1['game_id']}").set_value("Kansas").run()
+        box(g1).set_value(5).run()                               # swap the 5 over to Kansas
+        app.button(key=f"lock_{g1['game_id']}").click().run()
+        _text(app)
+    with _As(str(store), "ann@example.com") as app:
+        assert box(g0).value is None and "5" not in box(g0).options      # Kansas has the 5
+        app.radio(key=f"pick_{g0['game_id']}").set_value("VCU").run()
+        box(g0).set_value(2).run()
+        app.button(key=lock).click().run()
+        t = _text(app)
+        assert "You: **VCU** for 2 points" in t and "Owner" not in t and "Chief: **Houston** for 5 points" in t
+        assert sc.slate_picks("m1").set_index("user_pick").points.to_dict() == {"Kansas": 5, "VCU": 2}

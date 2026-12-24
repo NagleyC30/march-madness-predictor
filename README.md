@@ -74,7 +74,8 @@ are the only thing written at runtime (Postgres, below).
 | `bob_i/` | BOB-I (information theory) + the three-way comparison behind the BOB vs B vs I page. See BOB_I.md. |
 | `bob_b/` | BOB-B (player availability). See BOB_B.md. |
 | `slate.py` / `slate_bobs.py` / `slate_contest.py` / `contest.py` | Slate selection, BOB-B's and BOB-I's slate picks, contest rules, pick storage. |
-| `league.py` | The invite-only family league: who a visitor is, and the standings. |
+| `league.py` | The invite-only family league: who a visitor is, and the standings (straight up and confidence points). |
+| `recap.py` | Draws the league's weekly recap picture. |
 | `bracket_contest.py` | The March bracket battle: field, the BOBs' brackets (frozen once), results and scoring in `data/brackets/`. |
 | `fetch_data.py`, `backtest_pit.py` | Historical games + the point-in-time backtest. `backtest_pit.py` also writes `data/game_backtest_pit_games.csv` (every scored game), which feeds the past-season team and conference records. Run it on your PC (`python fetch_data.py --pit 2015 2026`, then `python backtest_pit.py`) and commit that file. |
 | `mm_model.py`, `model_bakeoff.py`, `backtest_odds.py`, `betting_strategies.py`, … | The finished tournament/betting studies behind the Track Record and Betting Lab pages. |

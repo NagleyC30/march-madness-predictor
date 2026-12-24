@@ -65,6 +65,25 @@ if you use it. Save; the site restarts in a minute.
 
 The league starts the day you send the first invite, and standings count from then.
 
+## Confidence points
+
+From the week of January 4, 2027, every pick also gets a number: 10 for the game
+you're surest about, down to 1, each used once a week. A right pick earns its number.
+It's a second game on the same picks, so the straight-up standings don't change.
+
+- The number locks with the pick, because locking shows you the BOBs' picks.
+- Until then you can move numbers around. Giving a game a number that another draft
+  has swaps the two.
+- Each BOB gives its own picks 10 down to 1, from its highest percentage to its lowest.
+- A game you skip, or one that's postponed, earns nothing.
+
+## The weekly recap
+
+The **Family league** tab makes a picture of any week: standings, best call and
+worst miss. Press **Download picture** and drop it in the family chat. It's complete
+once Sunday's games are scored, by Monday morning. The best call is the right pick
+that BOB gave the least chance; the worst miss is the wrong pick BOB gave the least.
+
 ## If something goes wrong
 
 - **"redirect_uri_mismatch"**: the address in Google and in the secrets must match

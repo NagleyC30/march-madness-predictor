@@ -1,7 +1,7 @@
 # bob_pages/league_page.py — the Family league tab on Me vs The BOBs: standings
-# for members, plus the guest list for the owner. Rules live in league.py.
+# and the weekly recap picture for members, plus the guest list for the owner. Rules live in league.py.
 
-from datetime import datetime
+from datetime import date, datetime
 
 import pandas as pd
 import streamlit as st
@@ -10,6 +10,7 @@ import bob_daily as bd
 import cbbd
 import contest as ct
 import league as lg
+import recap
 import slate_contest as sc
 
 
@@ -48,21 +49,69 @@ def _standings(viewer, members, owner_name):
     who = lg.names(members, owner_name)
     who[viewer.id] = "You"
     picks = lg.valid_picks(slates, ct.load_picks(None))
-    done = lg.finished_games(slates, results, sc.load_bobs(slates), began.date().isoformat())
+    bobs = sc.load_bobs(slates)
+    since = began.date().isoformat()
+    done = lg.finished_games(slates, results, bobs, since)
     today = datetime.now(cbbd.ET).date().isoformat()
-    span = st.segmented_control("Standings for", ["Season", "This week"], default="Season",
+    c1, c2 = st.columns(2)
+    span = c1.segmented_control("Standings for", ["Season", "This week"], default="Season",
                                 required=True, key="league_span", label_visibility="collapsed")
+    # the confidence game appears with the first week that has it
+    game = "Straight up"
+    if slates["week_start"].map(sc.has_points).any():
+        game = c2.segmented_control("Game", ["Straight up", "Confidence"], default="Straight up",
+                                    required=True, key="league_game", label_visibility="collapsed")
+    points = game == "Confidence"
+    whole = done
+    if points:
+        done = done[done["week_start"].map(sc.has_points)]
     if span == "This week":
         done = done[(done["week_start"] <= today) & (done["week_end"] >= today)]
     if done.empty:
-        st.info("No finished games yet. The standings start with the first game played after "
-                "the first invite.")
+        st.info("No finished games here yet. " + (
+            f"Confidence points begin the week of {_day(sc.CONFIDENCE_START)}." if points else
+            "The standings start with the first game played after the first invite."))
+        _recap(whole, slates, results, bobs, picks, lg.names(members, owner_name), since)
         return
-    t = lg.standings(done, picks, who, lg.weeks_over(slates, results))
+    t = lg.standings(done, picks, who, lg.weeks_over(slates, results),
+                     sc.bob_points(slates, bobs) if points else None)
     if span == "This week":
         t = t.drop(columns="Weeks won")
     st.dataframe(t, hide_index=True, width="stretch", column_config={
         "Accuracy": st.column_config.NumberColumn(format="%.0f%%", help="Of the games they picked")})
+    if points:
+        st.caption(f"Every contest game since the week of {_day(sc.CONFIDENCE_START)}. A right pick "
+                   "earns its confidence points: 10 for your surest game of the week, down to 1. "
+                   "Each BOB ranks its own picks the same way, by its own percentages. The most "
+                   "points that week wins it; ties count for everyone.")
+    else:
+        _straight_note(began)
+    _recap(whole, slates, results, bobs, picks, lg.names(members, owner_name), since)
+
+
+def _day(iso):
+    d = date.fromisoformat(iso)
+    return f"{d:%b} {d.day}"
+
+
+def _recap(done, slates, results, bobs, picks, who, since):
+    """The week as a picture to download. Names, not "You": it's for everyone."""
+    ids = recap.weeks(done)
+    if not ids:
+        return
+    st.subheader("📸 Weekly recap")
+    starts = done.drop_duplicates("slate_id").set_index("slate_id")["week_start"]
+    sid = st.selectbox("Week", ids, format_func=lambda s: f"Week of {_day(starts[s])}",
+                       key="recap_week")
+    png = recap.draw(recap.build(sid, slates, results, bobs, picks, who, since))
+    st.image(png, width=540)
+    st.download_button("Download picture", png, f"bob-recap-{starts[sid]}.png", "image/png",
+                       type="primary")
+    st.caption("Ready to share by Monday morning, once Sunday's games are scored. On a phone "
+               "you can also press and hold the picture to save or share it.")
+
+
+def _straight_note(began):
     st.caption(f"Every contest game since {began:%b} {began.day}, when the league began. The most "
                "right picks leads. A game you don't pick isn't right, so it pays to pick all 10. "
                "Winning a week means the most right that week; ties count for everyone.")

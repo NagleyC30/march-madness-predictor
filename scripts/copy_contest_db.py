@@ -26,8 +26,8 @@ import contest  # noqa: E402
 PICK_COLS = ["id", "created_utc", "season", "team_a", "team_b", "location",
              "user_pick", "user_conf", "model_pick", "model_prob_pick",
              "ml_a", "ml_b", "status", "actual_winner", "settled_utc",
-             "slate_game_id", "player"]
-DRAFT_COLS = ["game_id", "user_pick", "saved_utc", "player"]
+             "slate_game_id", "player", "slate_id", "points"]
+DRAFT_COLS = ["game_id", "user_pick", "saved_utc", "player", "slate_id", "points"]
 MEMBER_COLS = ["id", "email", "name", "active", "added_utc"]
 
 
