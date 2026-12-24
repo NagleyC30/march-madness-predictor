@@ -1,6 +1,6 @@
 {
  "cbbd:373377": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "away": {
    "at_rim_pct": 66.8,
    "conf_record": "",
@@ -44,7 +44,7 @@
   "venue": "Moody Center, Austin, TX"
  },
  "cbbd:376224": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "away": {
    "at_rim_pct": 70.1,
    "conf_record": "",
@@ -88,7 +88,7 @@
   "venue": "Tucker Center, Tallahassee, FL"
  },
  "cbbd:376243": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "away": {
    "at_rim_pct": 63.1,
    "conf_record": "2\u20130",
@@ -132,15 +132,15 @@
   "venue": "Mackey Arena, West Lafayette, IN"
  },
  "cbbd:376252": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "away": {
-   "at_rim_pct": 59.9,
-   "conf_record": "1\u20130",
+   "at_rim_pct": 58.1,
+   "conf_record": "1\u20131",
    "poll_rank": null,
-   "record": "12\u20131",
-   "three_pct": 33.3,
-   "three_share": 37.6,
-   "top_scorer": "Terry Copeland Jr. (11.1)"
+   "record": "12\u20132",
+   "three_pct": 32.4,
+   "three_share": 37.7,
+   "top_scorer": "Terry Copeland Jr. (10.5)"
   },
   "home": {
    "at_rim_pct": 59.8,
@@ -176,7 +176,7 @@
   "venue": "Wintrust Arena, Chicago, IL"
  },
  "cbbd:376257": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "away": {
    "at_rim_pct": 66.5,
    "conf_record": "",
@@ -220,7 +220,7 @@
   "venue": "Cassell Coliseum, Blacksburg, VA"
  },
  "cbbd:376304": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "away": {
    "at_rim_pct": 63.8,
    "conf_record": "",
@@ -264,7 +264,7 @@
   "venue": "Allen Fieldhouse, Lawrence, KS"
  },
  "cbbd:376311": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "away": {
    "at_rim_pct": 67.8,
    "conf_record": "",
@@ -308,7 +308,7 @@
   "venue": "Hilton Coliseum, Ames, IA"
  },
  "cbbd:376319": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "away": {
    "at_rim_pct": 63.2,
    "conf_record": "2\u20130",
@@ -352,7 +352,7 @@
   "venue": "Pinnacle Bank Arena, Lincoln, NE"
  },
  "cbbd:376376": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "away": {
    "at_rim_pct": 60.5,
    "conf_record": "1\u20131",
@@ -363,12 +363,12 @@
    "top_scorer": "Tyler Perkins (15.2)"
   },
   "home": {
-   "at_rim_pct": 68.3,
-   "conf_record": "0\u20131",
+   "at_rim_pct": 67.0,
+   "conf_record": "0\u20132",
    "poll_rank": null,
-   "record": "9\u20134",
-   "three_pct": 35.5,
-   "three_share": 40.7,
+   "record": "9\u20135",
+   "three_pct": 34.8,
+   "three_share": 39.7,
    "top_scorer": "Jaland Lowe (17.2)"
   },
   "meetings": [
@@ -396,15 +396,15 @@
   "venue": "Capital One Arena, Washington, DC"
  },
  "cbbd:376378": {
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "away": {
-   "at_rim_pct": 61.8,
-   "conf_record": "",
+   "at_rim_pct": 62.7,
+   "conf_record": "1\u20130",
    "poll_rank": 21,
-   "record": "8\u20134",
-   "three_pct": 33.0,
-   "three_share": 46.3,
-   "top_scorer": "Braylon Mullins (17.2)"
+   "record": "9\u20134",
+   "three_pct": 33.4,
+   "three_share": 45.4,
+   "top_scorer": "Braylon Mullins (17.4)"
   },
   "home": {
    "at_rim_pct": 58.6,

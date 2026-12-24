@@ -1,5 +1,4 @@
 game_id,tv
-cbbd:373271,ESPN+
 cbbd:373272,ESPN+
 cbbd:373273,MW+
 cbbd:373274,SEC Network
@@ -61,13 +60,6 @@ cbbd:373329,CBSSN
 cbbd:373330,FloSports / SNY
 cbbd:373331,CBSSN
 cbbd:373332,ESPN+
-cbbd:376165,ESPN+
-cbbd:376166,NEC Front Row
-cbbd:376167,ESPN+
-cbbd:376168,NBCSN
-cbbd:376169,FS1
-cbbd:376170,FS1
-cbbd:376171,USA Net
 cbbd:376172,ESPN+
 cbbd:376173,ESPN+
 cbbd:376174,ESPN+
@@ -179,8 +171,18 @@ cbbd:376281,ESPN+
 cbbd:376282,ESPN+
 cbbd:376283,ESPN+
 cbbd:376284,ESPN+
-cbbd:378286,USA Net
-cbbd:378287,ESPN+
+cbbd:376285,ESPN+
+cbbd:376286,ESPN+
+cbbd:376287,ESPN+
+cbbd:376288,ESPN+
+cbbd:376289,ESPN+
+cbbd:376290,ESPN+
+cbbd:376291,ESPN+
+cbbd:376292,ESPN+
+cbbd:376293,ESPN+
+cbbd:376294,ESPN+
+cbbd:376295,ESPN+
+cbbd:376296,ESPN+
 cbbd:378289,ESPN+
 cbbd:378292,FloSports
 cbbd:378293,FloSports
@@ -212,6 +214,7 @@ cbbd:378318,ESPN+
 cbbd:378319,ESPN+
 cbbd:378320,SWAC TV
 cbbd:378321,Midco Sports Plus / Summit League Network
+cbbd:378322,YouTube
 cbbd:378323,YouTube
 cbbd:378324,ESPNU
 cbbd:378325,ESPNU
