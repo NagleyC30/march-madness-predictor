@@ -6,6 +6,7 @@ from datetime import date, datetime
 import pandas as pd
 import streamlit as st
 
+import branding as brand
 import bob_daily as bd
 import cbbd
 import contest as ct
@@ -79,6 +80,7 @@ def _standings(viewer, members, owner_name):
         t = t.drop(columns="Weeks won")
     st.dataframe(t, hide_index=True, width="stretch", column_config={
         "Accuracy": st.column_config.NumberColumn(format="%.0f%%", help="Of the games they picked")})
+    brand.swipe_hint()
     if points:
         st.caption(f"Every contest game since the week of {_day(sc.CONFIDENCE_START)}. A right pick "
                    "earns its confidence points: 10 for your surest game of the week, down to 1. "

@@ -6,6 +6,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+import branding as brand
 from bob_pages.shared import load_bakeoff
 
 
@@ -74,6 +75,7 @@ def render():
             .apply(_shade_low_good, subset=["Brier", "Log-loss", "ECE"]),
             hide_index=True, width="stretch",
         )
+        brand.swipe_hint()
 
         st.subheader("Reliability — is a stated 70% really a 70%?")
         rel = bake["reliability"]
@@ -88,7 +90,7 @@ def render():
                     scale=alt.Scale(domain=[0, 1])),
             y=alt.Y("obs_freq:Q", title="Actual win frequency",
                     scale=alt.Scale(domain=[0, 1])),
-            color=alt.Color("Calibration:N"),
+            color=alt.Color("Calibration:N", title=None, legend=brand.legend()),
             tooltip=["Calibration", alt.Tooltip("mean_pred:Q", format=".2f"),
                      alt.Tooltip("obs_freq:Q", format=".2f"), "count"],
         )
@@ -128,8 +130,8 @@ def render():
             pool_disp["beats_chalk"] = pool_disp["total"] >= (chalk_total or 0)
             bar = alt.Chart(pool_disp).mark_bar().encode(
                 x=alt.X("total:Q", title="Total pool points (2009–2026)"),
-                y=alt.Y("model:N", sort="-x", title=None),
-                color=alt.Color("beats_chalk:N", title="Beats chalk?",
+                y=alt.Y("model:N", sort="-x", title=None, axis=alt.Axis(labelLimit=200)),
+                color=alt.Color("beats_chalk:N", title="Beats chalk?", legend=brand.legend(),
                                 scale=alt.Scale(domain=[True, False],
                                                 range=["#2F9E44", "#D6336C"])),
                 tooltip=["model", "total", "avg_per_year", "pct_of_max"],
@@ -151,6 +153,7 @@ def render():
                                       **{c: "{:.0f}" for c in round_cols}}),
                 hide_index=True, width="stretch",
             )
+            brand.swipe_hint()
             st.info(
                 "**Takeaway.** **Random Forest** fills the best bracket and beats "
                 "chalk by about 30 points a year; **SVM** edges chalk too. The "
@@ -183,6 +186,7 @@ def render():
                                  "Log-loss": "{:.4f}", "ECE": "{:.4f}"})
                 .apply(_shade_low_good, subset=["Brier", "Log-loss"]),
                 hide_index=True, width="stretch")
+            brand.swipe_hint()
             st.warning(
                 "**Surprise: more data made it *worse*.** Training on the full "
                 "regular-season log **lowered** accuracy (0.80 vs 0.86) and worsened "

@@ -233,6 +233,12 @@ def test_wrong_passwords_are_throttled():
     assert me_vs_bob.wait_seconds(fails, 1010 + me_vs_bob.FAIL_WINDOW) == 0
 
 
+def test_team_names_survive_the_card_title():
+    assert me_vs_bob.x_md("St. John's") == "St. John's"      # not "St. John&#x27;s"
+    assert me_vs_bob.x_md("Texas A&M") == "Texas A&amp;M"
+    assert "<" not in me_vs_bob.x_md("<b>*x*</b>") and "\\*x" in me_vs_bob.x_md("*x*")
+
+
 # ── BOB-I + missing players ─────────────────────────────────────────────────
 
 def _avail_games(effect, n=4000, seed=1):

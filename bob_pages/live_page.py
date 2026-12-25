@@ -159,6 +159,7 @@ def _table(title, b, hidden):
         view["Watch"] = b["game_id"].map(tv).fillna("")
     st.dataframe(pd.DataFrame(view), hide_index=True, width="stretch",
                  height=min(38 + 35 * len(b), 600))
+    brand.swipe_hint()
 
 
 def _board(tonight, viewer, names, ticking):

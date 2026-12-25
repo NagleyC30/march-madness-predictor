@@ -18,6 +18,7 @@ import pandas as pd
 import streamlit as st
 
 import bracket_contest as bc
+import branding as brand
 import mm_model as mm
 
 DATA_DIR = "data"
@@ -171,3 +172,4 @@ def render():
     shown = t if pick == "All" else t[t["Round"] == pick]
     st.dataframe(shown.style.format({"Win prob": "{:.0%}"}), hide_index=True,
                  width="stretch")
+    brand.swipe_hint()
