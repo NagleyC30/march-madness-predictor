@@ -17,6 +17,7 @@
 
 import os
 
+import altair as alt
 import streamlit as st
 
 APP_NAME = "B.O.B."
@@ -82,15 +83,16 @@ def apply_theme(accent):
         <style>
           :root {{ --bob-accent: {accent}; }}
 
-          /* Primary buttons (cover old + new Streamlit selectors) */
-          .stButton > button[kind="primary"],
-          .stButton > button[data-testid="baseButton-primary"],
-          [data-testid="stBaseButton-primary"] {{
+          /* Primary buttons (cover old + new Streamlit selectors). Not while disabled:
+             Streamlit's grey-out is what keeps that label readable. */
+          .stButton > button[kind="primary"]:not(:disabled),
+          .stButton > button[data-testid="baseButton-primary"]:not(:disabled),
+          [data-testid="stBaseButton-primary"]:not(:disabled) {{
               background-color: var(--bob-accent) !important;
               border-color: var(--bob-accent) !important;
           }}
-          .stButton > button[kind="primary"]:hover,
-          [data-testid="stBaseButton-primary"]:hover {{
+          .stButton > button[kind="primary"]:not(:disabled):hover,
+          [data-testid="stBaseButton-primary"]:not(:disabled):hover {{
               filter: brightness(0.92);
               border-color: var(--bob-accent) !important;
           }}
@@ -122,10 +124,71 @@ def apply_theme(accent):
           .stTabs [data-baseweb="tab-highlight"] {{
               background-color: var(--bob-accent) !important;
           }}
+
+          /* ── Fit every screen ─────────────────────────────────────
+             Streamlit cuts a metric that doesn't fit ("736–…"). Here the number
+             shrinks with its column instead, and long text wraps. */
+          [data-testid="stMetric"] {{ container-type: inline-size; }}
+          [data-testid="stMetricValue"] {{ font-size: clamp(1.1rem, 26cqi, 2.25rem); }}
+          [data-testid="stMetricValue"] *, [data-testid="stMetricLabel"] *,
+          [data-testid="stMetricDelta"] * {{
+              white-space: normal !important; overflow: visible !important;
+              text-overflow: clip !important;
+          }}
+
+          /* A tablet with the sidebar open has a phone's worth of room left, but
+             Streamlit only stacks columns by window width. Stack them here too. */
+          @media (min-width: 769px) and (max-width: 1100px) {{
+              [data-testid="stSidebar"][aria-expanded="true"] ~ *
+              [data-testid="stColumn"] {{ min-width: 100%; }}
+          }}
+          /* Columns inside a card (record | accuracy) stay side by side. */
+          [data-testid="stApp"] [data-testid="stColumn"] [data-testid="stColumn"] {{
+              min-width: 5rem !important; flex: 1 1 5rem !important;
+          }}
+
+          .bob-swipe {{ display: none; }}
+          @media (max-width: 1100px) {{
+              .bob-swipe {{ display: block; font-size: .8rem; opacity: .7; }}
+          }}
+          @media (max-width: 640px) {{
+              /* Stat tables: tighter cells, so long team names stay on screen */
+              [data-testid="stMarkdownContainer"] table {{ font-size: .875rem; }}
+              [data-testid="stMarkdownContainer"] :is(th, td) {{
+                  padding: .4rem .45rem; overflow-wrap: anywhere;
+              }}
+              /* A table's toolbar pops up above it: leave room below a button row */
+              [data-testid="stElementContainer"]:has([data-testid="stButtonGroup"])
+              + [data-testid="stElementContainer"]:has([data-testid="stDataFrame"]) {{
+                  margin-top: 1.6rem;
+              }}
+              /* A button row that wraps: give every button its own full outline */
+              [data-testid="stButtonGroup"] [role="radiogroup"] {{ gap: .3rem; }}
+              [data-testid="stButtonGroup"] button[role="radio"] {{
+                  border-width: 1px !important; border-style: solid !important;
+                  border-radius: 10px !important; margin: 0 !important;
+                  padding-left: .7rem; padding-right: .7rem;
+              }}
+              [data-testid="stButtonGroup"] button[role="radio"][aria-checked="false"] {{
+                  border-color: #E2CB9F !important;
+              }}
+          }}
         </style>
         """,
         unsafe_allow_html=True,
     )
+
+
+def legend(columns=2):
+    """A chart legend that fits a phone: above the plot, in short rows. Beside the
+    plot it takes half the width; in one long row the last names are cut off."""
+    return alt.Legend(orient="top", columns=columns, labelLimit=260)
+
+
+def swipe_hint():
+    """Under a table too wide for a phone or tablet; hidden on bigger screens (CSS)."""
+    st.markdown("<div class='bob-swipe'>↔ If any columns are off screen, swipe the table sideways.</div>",
+                unsafe_allow_html=True)
 
 
 def render_brand_header():
@@ -157,7 +220,6 @@ def theme_selector(container=None):
         st.session_state["bob_theme"] = DEFAULT_THEME
     choice = box.selectbox(
         "🎨 Theme", names,
-        format_func=lambda n: f"{n} — {THEMES[n][1]}",
         key="bob_theme",
     )
     accent = THEMES[choice][0]

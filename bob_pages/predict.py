@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+import branding as brand
 import game_model as gm
 import mm_model as mm
 from bob_pages import extras
@@ -170,3 +171,4 @@ def _render_matchup():
         st.markdown(f"Barttorvik rank: **{team_a} #{rank[team_a]}**, "
                     f"**{team_b} #{rank[team_b]}**")
         st.dataframe(tbl.round(3), width="stretch")
+        brand.swipe_hint()

@@ -126,6 +126,7 @@ def _today(df, today, hidden):
                  column_config={"Line (home)": st.column_config.NumberColumn(format="%+.1f"),
                                 "Away": st.column_config.ImageColumn("", width=44),
                                 "Home": st.column_config.ImageColumn("", width=44)})
+    brand.swipe_hint()
     notes = ["⚡ = the three don't all pick the same team.",
              "*Lock* = BOB-I is at least 90% sure; *Bet* = its disagreement with the "
              "market clears its betting threshold."]
@@ -154,6 +155,7 @@ def _upset_alerts(df, today, hidden):
         }), hide_index=True, width="stretch", column_config={
             "": st.column_config.ImageColumn(width=44),
             "Betting line": PCT, "Our systems": PCT})
+        brand.swipe_hint()
     r = x.alert_record(alerts)
     text = (f"An alert is an underdog our systems give at least "
             f"{x.ALERT_GAP * 100:.0f} percentage points more of a chance than the betting line does.")
@@ -195,6 +197,7 @@ def _whos_out(df, today, hidden, season):
         "": st.column_config.ImageColumn(width=44),
         "Minutes": st.column_config.NumberColumn(format="%.1f"),
         "Production": PCT, "BOB": PCT, "BOB-B": PCT})
+    brand.swipe_hint()
     st.caption("*Missed* = games in a row. *Production* = his share of what the team does in "
                "the box score. *BOB* and *BOB-B* = each system's chance for his team; only "
                "BOB-B knows he's out. These are regulars who sat out their team's latest game. BOB-B works from box scores, not injury reports: a player returning "
@@ -208,11 +211,12 @@ def _weekly(df):
     wk = ss.by_week(df, methods)
     names = [m for m in methods if m in set(wk["method"])]
     chart = alt.Chart(wk).mark_line(point=True).encode(
-        x=alt.X("week:O", title="Week of", axis=alt.Axis(labelAngle=0)),
+        x=alt.X("week:O", title="Week of", axis=alt.Axis(
+            labelAngle=0, labelExpr="timeFormat(toDate(datum.value + 'T12:00'), '%b %-d')")),
         y=alt.Y("accuracy:Q", title="Accuracy", axis=alt.Axis(format="%"),
                 scale=alt.Scale(zero=False)),
         color=alt.Color("method:N", title=None, scale=_system_scale(names),
-                        legend=alt.Legend(orient="top")),
+                        legend=brand.legend()),
         strokeDash=alt.condition(alt.datum.method == "Betting favorite",
                                  alt.value([4, 3]), alt.value([1, 0])),
         tooltip=["week", "method", alt.Tooltip("accuracy:Q", format=".1%"),
@@ -253,6 +257,7 @@ def _recent(df, today):
                    f"{'✅' if team == w else '❌'} {max(p, 1 - p):.0%}"
                    for team, p, w in zip(r[pick], r[p_col], r["winner"])]
     st.dataframe(pd.DataFrame(view), hide_index=True, width="stretch")
+    brand.swipe_hint()
     st.caption("✅ picked the winner, ❌ picked the loser, with how sure it was.")
 
 
@@ -289,6 +294,7 @@ def _team_lookup(live, history, ratings, season):
             "Betting favorite": fmt_pct(r["market_accuracy"]) if n else "—",
         })
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    brand.swipe_hint()
     st.caption("Each system's column is how often its pick was right in this team's "
                "games. Past seasons come from the point-in-time backtest (2017–18 on), "
                "which has no betting favorite.")
@@ -324,6 +330,7 @@ def _conference_breakdown(live, history, ratings, season):
         view["Betting favorite"] = tbl["all_market_acc"] * 100
         cfg["Betting favorite"] = PCT
     st.dataframe(view, hide_index=True, width="stretch", column_config=cfg)
+    brand.swipe_hint()
     st.caption("How often each system's pick was right. A game between two conferences "
                "counts once for each. Membership is by season."
                + (f" ▶ marks {team}'s conference." if mine else ""))
@@ -340,7 +347,7 @@ def _calibration(df):
                     axis=alt.Axis(labelAngle=0)),
             xOffset=alt.XOffset("system:N", sort=SYSTEMS),
             color=alt.Color("system:N", title=None, scale=_system_scale(SYSTEMS),
-                            legend=alt.Legend(orient="top")),
+                            legend=brand.legend()),
             tooltip=["system", "bucket", alt.Tooltip("n:Q", title="games"),
                      alt.Tooltip("predicted:Q", format=".1%", title="promised"),
                      alt.Tooltip("actual:Q", format=".1%", title="won")])
@@ -353,6 +360,7 @@ def _calibration(df):
         bt[SYSTEMS] = bt[SYSTEMS] * 100
         st.dataframe(bt, hide_index=True, width="stretch",
                      column_config={s: PCT for s in SYSTEMS})
+        brand.swipe_hint()
         st.caption("Postponed or cancelled games are voided and count for nobody.")
 
 

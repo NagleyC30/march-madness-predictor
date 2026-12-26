@@ -122,8 +122,9 @@ def _signin(viewer):
 
 
 def x_md(text):
-    """Plain text, safe inside st.markdown even with HTML allowed."""
-    return re.sub(r"([\\`*_\[\]$:~#|])", r"\\\1", html.escape(str(text)))
+    """Plain text, safe inside st.markdown even with HTML allowed (not in an attribute).
+    Quotes stay as they are: "&#x27;" would lose its # to the escaping and show as code."""
+    return re.sub(r"([\\`*_\[\]$:~#|])", r"\\\1", html.escape(str(text), quote=False))
 
 
 def _owner_signin():
@@ -173,11 +174,17 @@ def _when(g):
     return f"{_day(g.date)}, {tip} ET" if tip else f"{_day(g.date)} (time TBA)"
 
 
-def _matchup(g):
+def _card_label(g):
+    """A game card's title, which stays on screen when the card is folded: teams, time, status."""
     # today's poll rank only belongs on a game that hasn't been played
     name = (lambda t: t) if g.locked else extras.ranked
-    away, home = (f"{extras.logo_img(t)}**{name(t)}**" for t in (g.away, g.home))
-    return f"{away} vs {home} (neutral)" if g.neutral else f"{away} @ {home}"
+    logos = extras.logos()
+
+    def side(t):
+        return (f"![]({logos[t]}) " if t in logos else "") + f"**{x_md(name(t))}**"
+    teams = f"{side(g.away)} {'vs' if g.neutral else '@'} {side(g.home)}"
+    return (f"{teams}{' (neutral)' if g.neutral else ''} · {_when(g)} · "
+            f"**{STATE_BADGE[g.state]}**")
 
 
 def _fmt_rank(value, rank, fmt="{:.1f}"):
@@ -299,16 +306,17 @@ def _family(g, family):
 
 
 def _game_card(g, stats, viewer, card=None, family=None, taken=None, size=10):
+    """One game, folded or open. Open and locked-in games start open; one that's
+    over starts folded, so the games that still need you stand out."""
     watch = extras.tv().get(g.game_id) or (card or {}).get("tv")
-    with st.container(border=True):
-        top, badge = st.columns([4, 2])
+    with st.expander(_card_label(g), expanded=g.state in ("open", "picked"),
+                     key=f"game_{g.game_id}"):
         lock_note = ("picks close at tip-off" if g.tip_et
                      else "picks close at 12:00 a.m. ET that day")
-        top.markdown(f"{_matchup(g)}  \n<small>{_when(g)}"
-                     + (f" · 📺 {html.escape(watch)}" if watch else "")
-                     + f" · {lock_note}</small>",
-                     unsafe_allow_html=True)
-        badge.markdown(f"**{STATE_BADGE[g.state]}**")
+        note = " · ".join(filter(None, [watch and f"📺 {x_md(watch)}",
+                                        g.state == "open" and lock_note]))
+        if note:
+            st.caption(note[0].upper() + note[1:])
         _stats_block(g, stats)
         if card:
             with st.expander("Form, shooting and history"):
@@ -395,6 +403,7 @@ def _scoreboard(board):
             "Then you were right": v["dis_user"], "Then it was right": v["dis_system"]})
     if rows:
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        brand.swipe_hint()
     st.caption("Each matchup counts only games you both picked; BOB-B and BOB-I joined "
                f"the week of Dec 21. Missed picks ({sb['missed']}) and postponed games "
                f"({sb['void']}) count for nobody.")
@@ -583,3 +592,4 @@ def render():
             )[["date", "Game", "You", *sc.SYSTEMS, "Result", "Status"]].rename(
                 columns={"date": "Date"})
             st.dataframe(t[::-1], hide_index=True, width="stretch")
+            brand.swipe_hint()

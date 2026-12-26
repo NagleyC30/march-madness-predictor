@@ -7,6 +7,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+import branding as brand
 import team_stats as ts
 from bob_pages import extras
 
@@ -50,7 +51,7 @@ def _movers(t):
             st.dataframe(pd.DataFrame({
                 "": d["team"].map(extras.logos()), "Team": d["team"],
                 "Record": d["wins"].astype(str) + "–" + d["losses"].astype(str),
-                "Change": d[col], "Rank now": d["net_rank"]}),
+                "Change": d[col], "Rank": d["net_rank"]}),
                 hide_index=True, width="stretch", column_config={
                     "": st.column_config.ImageColumn(width=44),
                     "Change": st.column_config.NumberColumn(format="%+.1f")})
@@ -72,7 +73,7 @@ def _trend(t):
     st.altair_chart(alt.Chart(d).mark_line().encode(
         x=alt.X("date:T", title=None),
         y=alt.Y("net:Q", title="Net rating", scale=alt.Scale(zero=False)),
-        color=alt.Color("team:N", title=None, sort=pick, legend=alt.Legend(orient="top")),
+        color=alt.Color("team:N", title=None, sort=pick, legend=brand.legend()),
         tooltip=[alt.Tooltip("date:T", format="%b %d"), "team",
                  alt.Tooltip("net:Q", title="net rating")],
     ).properties(height=320), width="stretch")
@@ -102,6 +103,7 @@ def _explorer(t):
         for c, label in cols.items() if c != "ats"}
     cfg[""] = st.column_config.ImageColumn(width=44)
     st.dataframe(out, hide_index=True, width="stretch", height=560, column_config=cfg)
+    brand.swipe_hint()
     st.caption("Click a column to sort. For defense and opponents' eFG %, lower is better.")
 
 

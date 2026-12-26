@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+import branding as brand
 import mm_model as mm
 from bob_pages.shared import load_results
 
@@ -37,6 +38,7 @@ def render():
             s_disp.style.format({"Independent acc": "{:.1%}", "Cascade acc": "{:.1%}"}),
             hide_index=True, width="stretch",
         )
+        brand.swipe_hint()
 
         st.altair_chart(
             alt.Chart(s).mark_bar().encode(
@@ -61,7 +63,7 @@ def render():
             x=alt.X("test_year:O", title="Tournament year"),
             y=alt.Y("accuracy:Q", title="Independent accuracy",
                     scale=alt.Scale(domain=[0.4, 0.95]), axis=alt.Axis(format="%")),
-            color=alt.Color("window:N", title="Window"),
+            color=alt.Color("window:N", title=None, legend=brand.legend()),
             tooltip=["window", "test_year", alt.Tooltip("accuracy:Q", format=".1%")],
         )
         baseline = alt.Chart(pd.DataFrame({"y": [0.5]})).mark_rule(

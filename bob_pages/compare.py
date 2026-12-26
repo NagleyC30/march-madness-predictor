@@ -133,6 +133,7 @@ def _arena_games(df, systems):
         "Gain vs market": sb["gain_vs_market_bits"].map(lambda x: _bits(x, True)),
     })
     st.dataframe(show, hide_index=True, width="stretch")
+    brand.swipe_hint()
     mk = sb.loc[sb["system"] == "Market (reference)", "market_games"]
     if len(mk):
         st.caption(f"Market row and 'gain vs market' use the {int(mk.iloc[0]):,} games with "
@@ -146,7 +147,7 @@ def _arena_games(df, systems):
                 y=alt.Y("bits:Q", title="Bits per game (lower is better)",
                         scale=alt.Scale(zero=False)),
                 color=alt.Color("system:N", scale=_color(systems), title=None,
-                                legend=alt.Legend(orient="top")),
+                                legend=brand.legend(3)),
                 tooltip=["season", "system", alt.Tooltip("n:Q", format=","),
                          alt.Tooltip("acc:Q", format=".1%", title="accuracy"),
                          alt.Tooltip("bits:Q", format=".4f", title="bits/game")])
@@ -168,6 +169,7 @@ def _arena_locks(df, systems):
         "Held": lk["held"].map("{:,}".format), "Hold rate": lk["hold_rate"].map(_pct),
         "Promised": lk["promised"].map(_pct),
     }), hide_index=True, width="stretch")
+    brand.swipe_hint()
     st.caption("Promised = the average confidence on those locks. A hold rate below it "
                "means the system is overconfident at the top end.")
 
@@ -191,6 +193,7 @@ def _arena_bets(df, systems, thresholds, live):
         "Won": [f"{w:,} ({w / b:.1%})" if b else "—" for w, b in zip(summ["won"], summ["bets"])],
         "Units": summ["units"].map("{:+.1f}".format), "ROI": summ["roi"].map(_pct),
     }), hide_index=True, width="stretch")
+    brand.swipe_hint()
     if len(curve):
         zero = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color="#8c8c8c",
                                                             strokeDash=[4, 3]).encode(y="y:Q")
@@ -198,7 +201,7 @@ def _arena_bets(df, systems, thresholds, live):
             x=alt.X("bet_no:Q", title="Bets placed"),
             y=alt.Y("units:Q", title="Cumulative units"),
             color=alt.Color("system:N", scale=_color(systems), title=None,
-                            legend=alt.Legend(orient="top")),
+                            legend=brand.legend(3)),
             tooltip=["system", alt.Tooltip("bet_no:Q", format=",", title="bet #"),
                      "DATE", alt.Tooltip("units:Q", format="+.1f")])
         st.altair_chart(zero + line, width="stretch")
@@ -235,6 +238,7 @@ def _arena_h2h(df, systems):
                          "First right": f"{a}: {h[f'{a} right']:,}",
                          "Second right": f"{b}: {h[f'{b} right']:,}"})
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    brand.swipe_hint()
 
 
 def _arena_honesty(df, systems):
@@ -248,7 +252,7 @@ def _arena_honesty(df, systems):
         x=alt.X("bits:N", title="Uncertainty band (bits)", sort=None),
         xOffset=alt.XOffset("system:N"),
         color=alt.Color("system:N", scale=_color(systems), title=None,
-                        legend=alt.Legend(orient="top")))
+                        legend=brand.legend(3)))
     tip = ["system", "bits", alt.Tooltip("games:Q", format=","),
            alt.Tooltip("accuracy:Q", format=".1%", title="won"),
            alt.Tooltip("stated:Q", format=".1%", title="promised")]
@@ -305,6 +309,7 @@ def _arena_lines(df, systems, live, bt_lines):
                              for a, w, l in zip(t["ats"], t["ats_w"], t["ats_l"])],
         "Units at −110": t["ats_units"].map("{:+.1f}".format),
     }), hide_index=True, width="stretch")
+    brand.swipe_hint()
     corr = t.drop_duplicates("system")
     st.caption("Correlation between disagreement and the move: "
                + ", ".join(f"{s} {c:+.3f}" for s, c in zip(corr["system"], corr["corr"]))
@@ -319,7 +324,7 @@ def _arena_lines(df, systems, live, bt_lines):
                     axis=alt.Axis(labelAngle=0)),
             y=alt.Y("clv_pts:Q", title="Avg CLV (probability points)"),
             color=alt.Color("system:N", scale=_color(systems), title=None,
-                            legend=alt.Legend(orient="top")),
+                            legend=brand.legend(3)),
             tooltip=["system", alt.Tooltip("BIN:N", title="disagreement"),
                      alt.Tooltip("games:Q", format=","),
                      alt.Tooltip("clv_pts:Q", format="+.2f", title="avg CLV"),
@@ -343,6 +348,7 @@ def _arena_lines(df, systems, live, bt_lines):
             for s_ in systems:
                 cols[f"{s_} P(home)"] = w[cmp.PCOL[s_]].map(_pct)
             st.dataframe(pd.DataFrame(cols), hide_index=True, width="stretch")
+            brand.swipe_hint()
             st.caption("Spreads are from the home side (negative = home favored).")
     st.caption("A system can be right about the move and still lose against the spread: "
                "CLV is evidence of an edge, not profit. Educational only.")

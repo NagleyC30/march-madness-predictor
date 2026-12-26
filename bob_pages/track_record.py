@@ -11,6 +11,7 @@
 import altair as alt
 import streamlit as st
 
+import branding as brand
 from bob_pages import study_bakeoff, study_explain, study_windows
 from bob_pages.shared import fmt_pct, load_game_backtest_pit
 
@@ -52,9 +53,9 @@ def _backtest():
         x=alt.X("YEAR:O", title="Season"),
         y=alt.Y("accuracy:Q", title="Accuracy", scale=alt.Scale(domain=[0.6, 0.85]),
                 axis=alt.Axis(format="%")),
-        color=alt.Color("Ratings:N", title=None),
+        color=alt.Color("Ratings:N", title=None, legend=brand.legend(1)),
         tooltip=["YEAR", "Ratings", alt.Tooltip("accuracy:Q", format=".1%")],
-    ).properties(height=300), width="stretch")
+    ).properties(height=360), width="stretch")
     st.caption(
         f"The gap between the lines is leakage: with end-of-season ratings the same "
         f"model looks {pm['acc_agg'] - pm['acc_pit']:+.1%} better than it really is. "

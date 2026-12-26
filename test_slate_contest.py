@@ -308,6 +308,11 @@ def check_page(db=None):
             assert "| Adj. offense | 118.4 (#12) |" in text and "| T-Rank | #7 | #21 |" in text
             assert "— (no games yet)" in text, "preseason SOS/WAB show a dash"
             assert "frozen as of Sun Nov 8" in " ".join(c.value for c in app.caption)
+            # every game folds; one that's over starts folded, one still open doesn't
+            cards = [e for e in app.expander if " · **" in e.label]
+            assert len(cards) == len(slate), [e.label for e in app.expander]
+            assert "Final" in cards[0].label and not cards[0].proto.expanded
+            assert "Open" in cards[1].label and cards[1].proto.expanded
             gid = slate.game_id
             # save a draft through the UI: stays open and keeps the model hidden
             app.radio(key=f"pick_{gid[2]}").set_value("SMU").run()

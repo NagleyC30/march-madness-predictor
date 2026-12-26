@@ -11,6 +11,7 @@ import html
 import pandas as pd
 import streamlit as st
 
+import branding as brand
 import bob_daily as bd
 import bracket_contest as bc
 import cbbd
@@ -135,6 +136,7 @@ def _table(brackets, results, field):
         r: st.column_config.NumberColumn(label, help=f"Right picks, of {size[r]} played",
                                          format=f"%d/{size[r]}")
         for r, label in zip(bc.ROUNDS, ("R64", "R32", "Sweet 16", "Elite 8", "Final 4", "Title"))})
+    brand.swipe_hint()
     st.caption("A pick scores when that team wins that round: 10, 20, 40, 80, 160 and 320 "
                f"points. A perfect bracket is {bc.MAX_POINTS:,}.")
 
